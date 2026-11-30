@@ -2,10 +2,15 @@
 .preview/
 __pycache__/
 *.pyc
+
+# 构建产物（由 product/build_entities.py 生成，不入库）
+product/data/
+
 # 隐私与凭证
 .env
 *.pem
 *.key
+
 # 系统
 Thumbs.db
 desktop.ini
