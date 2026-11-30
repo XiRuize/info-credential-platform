@@ -1,0 +1,11 @@
+# 预览与临时产物
+.preview/
+__pycache__/
+*.pyc
+# 隐私与凭证
+.env
+*.pem
+*.key
+# 系统
+Thumbs.db
+desktop.ini
