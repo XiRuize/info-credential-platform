@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 3.0.1">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>AI 时代信息流凭证平台</title>
+  <title>信息流凭证平台 · 五层工作架构</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -4978,7 +4978,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="蓝图 / 修订 01"
            data-preset-badge-editorial="编辑风格 / 现场笔记">
         <div class="pulse-dot"></div>
-        <h1>AI 时代信息流凭证平台</h1>
+        <h1>信息流凭证平台 · 五层工作架构</h1>
       </div>
     </div>
 
@@ -4987,8 +4987,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / 图版 04">
-      <svg viewBox="0 0 1060 1000" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
-        <title id="archify-diagram-title">AI 时代信息流凭证平台</title>
+      <svg viewBox="0 0 760 1070" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
+        <title id="archify-diagram-title">信息流凭证平台 · 五层工作架构</title>
         <desc id="archify-diagram-description">由 Archify 生成的架构图。</desc>
         <!-- Definitions -->
         <defs>
@@ -5013,325 +5013,349 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="security-group" data-composition-frame-id="0" data-composition-frame-label="凭证内核：只存证与分发，不持资金、不代持账户" x="380" y="280" width="590" height="536" rx="8" class="c-security-group" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="security-group" data-composition-frame-id="0" data-composition-frame-label="凭证内核：只存证与分发，不持资金、不代持账户" x="10" y="400" width="620" height="484" rx="8" class="c-security-group" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 120 92 L 120 123 Q 120 131 128 131 L 220 131 Q 228 131 228 139 L 228 170" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="src_agent" data-edge-to="ad_agent" data-edge-label="推送" data-edge-key="0" data-edge-id="c-agent-in" data-composition-points="120,92;120,131;228,131;228,170" data-composition-crossover="halo" data-composition-independent="true" d="M 120 92 L 120 123 Q 120 131 128 131 L 220 131 Q 228 131 228 139 L 228 170" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 140 90 L 140 160" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="src_agent" data-edge-to="ad_agent" data-edge-label="推送" data-edge-key="0" data-edge-id="c-agent" data-composition-points="140,90;140,160" data-composition-crossover="halo" data-composition-independent="true" d="M 140 90 L 140 160" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 350 92 L 350 123 Q 350 131 342 131 L 250 131 Q 242 131 242 139 L 242 170" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="src_user" data-edge-to="ad_agent" data-edge-label="确认" data-edge-key="1" data-edge-id="c-user-in" data-composition-points="350,92;350,131;242,131;242,170" data-composition-crossover="halo" data-composition-independent="true" d="M 350 92 L 350 123 Q 350 131 342 131 L 250 131 Q 242 131 242 139 L 242 170" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 380 90 L 380 160" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="src_signal" data-edge-to="ad_collect" data-edge-label="抓取" data-edge-key="1" data-edge-id="c-signal" data-composition-points="380,90;380,160" data-composition-crossover="halo" data-composition-independent="true" d="M 380 90 L 380 160" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 680 61 L 685 61 Q 690 61 690 66 L 690 189 Q 690 194 695 194 L 700 194" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="src_portal" data-edge-to="ad_collect" data-edge-label="抓取" data-edge-key="2" data-edge-id="c-portal-in" data-composition-points="680,61;690,61;690,194;700,194" data-composition-crossover="halo" data-composition-independent="true" d="M 680 61 L 685 61 Q 690 61 690 66 L 690 189 Q 690 194 695 194 L 700 194" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 520 60 L 515 60 Q 510 60 510 65 L 510 186 Q 510 191 505 191 L 500 191" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="src_ledger" data-edge-to="ad_collect" data-edge-label="导入" data-edge-key="2" data-edge-id="c-ledger" data-composition-points="520,60;510,60;510,191;500,191" data-composition-crossover="halo" data-composition-independent="true" d="M 520 60 L 515 60 Q 510 60 510 65 L 510 186 Q 510 191 505 191 L 500 191" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 810 92 L 810 170" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="src_ledger" data-edge-to="ad_collect" data-edge-label="导入" data-edge-key="3" data-edge-id="c-ledger-in" data-composition-points="810,92;810,170" data-composition-crossover="halo" data-composition-independent="true" d="M 810 92 L 810 170" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 140 222 L 140 253 Q 140 261 148 261 L 182 261 Q 190 261 190 269 L 190 300" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ad_agent" data-edge-to="norm" data-edge-label="RawEnvelope" data-edge-key="3" data-edge-id="c-ad-a" data-composition-points="140,222;140,261;190,261;190,300" data-composition-crossover="halo" data-composition-independent="true" d="M 140 222 L 140 253 Q 140 261 148 261 L 182 261 Q 190 261 190 269 L 190 300" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 345 201 L 369.5 201 Q 377.5 201 377.5 209 L 377.5 335 Q 377.5 343 385.5 343 L 410 343" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ad_agent" data-edge-to="norm" data-edge-label="CIO" data-edge-key="4" data-edge-id="c-ad-agent-norm" data-composition-points="345,201;377.5,201;377.5,343;410,343" data-composition-crossover="halo" data-composition-independent="true" d="M 345 201 L 369.5 201 Q 377.5 201 377.5 209 L 377.5 335 Q 377.5 343 385.5 343 L 410 343" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 390 222 L 390 238 Q 390 246 382 246 L 372 246 Q 364 246 364 254 L 364 324 Q 364 332 356 332 L 340 332" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ad_collect" data-edge-to="norm" data-edge-label="RawEnvelope" data-edge-key="4" data-edge-id="c-ad-b" data-composition-points="390,222;390,246;364,246;364,332;340,332" data-composition-crossover="halo" data-composition-independent="true" d="M 390 222 L 390 238 Q 390 246 382 246 L 372 246 Q 364 246 364 254 L 364 324 Q 364 332 356 332 L 340 332" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 700 208 L 683 208 Q 675 208 675 216 L 675 335 Q 675 343 667 343 L 650 343" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ad_collect" data-edge-to="norm" data-edge-label="快照" data-edge-key="5" data-edge-id="c-ad-collect-norm" data-composition-points="700,208;675,208;675,343;650,343" data-composition-crossover="halo" data-composition-independent="true" d="M 700 208 L 683 208 Q 675 208 675 216 L 675 335 Q 675 343 667 343 L 650 343" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 190 364 L 190 440" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="norm" data-edge-to="cred" data-edge-label="CanonicalObject" data-edge-key="5" data-edge-id="c-norm-cred" data-composition-points="190,364;190,440" data-composition-crossover="halo" data-composition-independent="true" d="M 190 364 L 190 440" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 530 376 L 530 450" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="norm" data-edge-to="cred" data-edge-label="规范化" data-edge-key="6" data-edge-id="c-norm-cred" data-composition-points="530,376;530,450" data-composition-crossover="halo" data-composition-independent="true" d="M 530 376 L 530 450" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 340 472 L 380 472" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="cred" data-edge-to="anchor" data-edge-label="锚定" data-edge-key="6" data-edge-id="c-cred-anchor" data-composition-points="340,472;380,472" data-composition-crossover="halo" data-composition-independent="true" d="M 340 472 L 380 472" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 650 483 L 760 483" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="cred" data-edge-to="anchor" data-edge-label="锚定" data-edge-key="7" data-edge-id="c-cred-anchor" data-composition-points="650,483;760,483" data-composition-crossover="halo" data-composition-independent="true" d="M 650 483 L 760 483" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 190 504 L 190 580" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="cred" data-edge-to="store" data-edge-label="Credential" data-edge-key="7" data-edge-id="c-cred-store" data-composition-points="190,504;190,580" data-composition-crossover="halo" data-composition-independent="true" d="M 190 504 L 190 580" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 530 516 L 530 590" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="cred" data-edge-to="store" data-edge-label="追加写" data-edge-key="8" data-edge-id="c-cred-store" data-composition-points="530,516;530,590" data-composition-crossover="halo" data-composition-independent="true" d="M 530 516 L 530 590" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 340 598 L 377 598 Q 385 598 385 590 L 385 559 Q 385 551 393 551 L 430 551" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="store" data-edge-to="zone_raw" data-edge-label="原件" data-edge-key="8" data-edge-id="c-store-raw" data-composition-points="340,598;385,598;385,551;430,551" data-composition-crossover="halo" data-composition-independent="true" d="M 340 598 L 377 598 Q 385 598 385 590 L 385 559 Q 385 551 393 551 L 430 551" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 530 656 L 530 730" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="store" data-edge-to="dist" data-edge-label="取数" data-edge-key="9" data-edge-id="c-store-dist" data-composition-points="530,656;530,730" data-composition-crossover="halo" data-composition-independent="true" d="M 530 656 L 530 730" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 340 612 L 377 612 Q 385 612 385 620 L 385 643 Q 385 651 393 651 L 430 651" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="store" data-edge-to="zone_obj" data-edge-label="对象" data-edge-key="9" data-edge-id="c-store-obj" data-composition-points="340,612;385,612;385,651;430,651" data-composition-crossover="halo" data-composition-independent="true" d="M 340 612 L 377 612 Q 385 612 385 620 L 385 643 Q 385 651 393 651 L 430 651" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 410 763 L 332 763 Q 324 763 324 771 L 324 893 Q 324 901 316 901 L 300 901" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="dist" data-edge-to="aud_bank" data-edge-label="证据包" data-edge-key="10" data-edge-id="c-dist-bank" data-composition-points="410,763;324,763;324,901;300,901" data-composition-crossover="halo" data-composition-independent="true" d="M 410 763 L 332 763 Q 324 763 324 771 L 324 893 Q 324 901 316 901 L 300 901" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 176 644 L 176 702 Q 176 710 184 710 L 398 710 Q 406 710 406 718 L 406 743 Q 406 751 414 751 L 430 751" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="store" data-edge-to="zone_chain" data-edge-label="追加" data-edge-key="10" data-edge-id="c-store-chain" data-composition-points="176,644;176,710;406,710;406,751;430,751" data-composition-crossover="halo" data-composition-independent="true" d="M 176 644 L 176 702 Q 176 710 184 710 L 398 710 Q 406 710 406 718 L 406 743 Q 406 751 414 751 L 430 751" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:11">
-          <path data-graph-role="automatic-crossover-underlay" d="M 523 796 L 523 825 Q 523 833 515 833 L 448 833 Q 440 833 440 841 L 440 870" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="dist" data-edge-to="aud_merchant" data-edge-label="归属" data-edge-key="11" data-edge-id="c-dist-merchant" data-composition-points="523,796;523,833;440,833;440,870" data-composition-crossover="halo" data-composition-independent="true" d="M 523 796 L 523 825 Q 523 833 515 833 L 448 833 Q 440 833 440 841 L 440 870" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 190 644 L 190 800" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="store" data-edge-to="dist" data-edge-label="只读查询" data-edge-key="11" data-edge-id="c-store-dist" data-composition-points="190,644;190,800" data-composition-crossover="halo" data-composition-independent="true" d="M 190 644 L 190 800" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 650 763 L 672 763 Q 680 763 680 771 L 680 870" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="dist" data-edge-to="aud_reg" data-edge-label="只读全量" data-edge-key="12" data-edge-id="c-dist-reg" data-composition-points="650,763;680,763;680,870" data-composition-crossover="halo" data-composition-independent="true" d="M 650 763 L 672 763 Q 680 763 680 771 L 680 870" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 176 864 L 176 894 Q 176 902 168 902 L 148 902 Q 140 902 140 910 L 140 940" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="dist" data-edge-to="aud_fin" data-edge-label="证据包" data-edge-key="12" data-edge-id="c-dist-fin" data-composition-points="176,864;176,902;140,902;140,940" data-composition-crossover="halo" data-composition-independent="true" d="M 176 864 L 176 894 Q 176 902 168 902 L 148 902 Q 140 902 140 910 L 140 940" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:13">
-          <path data-graph-role="automatic-crossover-underlay" d="M 650 749 L 788 749 Q 796 749 796 757 L 796 893 Q 796 901 804 901 L 820 901" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="dist" data-edge-to="aud_rm" data-edge-label="画像" data-edge-key="13" data-edge-id="c-dist-rm" data-composition-points="650,749;796,749;796,901;820,901" data-composition-crossover="halo" data-composition-independent="true" d="M 650 749 L 788 749 Q 796 749 796 757 L 796 893 Q 796 901 804 901 L 820 901" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 340 832 L 372 832 Q 380 832 380 840 L 380 940" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="dist" data-edge-to="aud_reg" data-edge-label="只读全量" data-edge-key="13" data-edge-id="c-dist-reg" data-composition-points="340,832;380,832;380,940" data-composition-crossover="halo" data-composition-independent="true" d="M 340 832 L 372 832 Q 380 832 380 840 L 380 940" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:14">
+          <path data-graph-role="automatic-crossover-underlay" d="M 340 818 L 488 818 Q 496 818 496 826 L 496 963 Q 496 971 504 971 L 520 971" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="dist" data-edge-to="aud_rm" data-edge-label="画像" data-edge-key="14" data-edge-id="c-dist-rm" data-composition-points="340,818;496,818;496,971;520,971" data-composition-crossover="halo" data-composition-independent="true" d="M 340 818 L 488 818 Q 496 818 496 826 L 496 963 Q 496 971 504 971 L 520 971" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
-        <g id="node-src_agent" data-node-id="src_agent" data-node-label="Agent 侧" tabindex="0" role="button" aria-label="聚焦Agent 侧，订单 · 服务 · 合同 推送, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="订单 · 服务 · 合同 推送" data-node-context="架构组件">
-          <title>Agent 侧 · 订单 · 服务 · 合同 推送 · 架构组件</title>
-          <rect x="20" y="30" width="200" height="62" rx="6" class="c-mask"/>
-          <rect x="20" y="30" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(26 36) scale(0.6875)">
+        <g id="node-src_agent" data-node-id="src_agent" data-node-label="Agent 商业流" tabindex="0" role="button" aria-label="聚焦Agent 商业流，订单 · 合同 · 确认事件, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="订单 · 合同 · 确认事件" data-node-context="架构组件">
+          <title>Agent 商业流 · 订单 · 合同 · 确认事件 · 架构组件</title>
+          <rect x="40" y="30" width="200" height="60" rx="6" class="c-mask"/>
+          <rect x="40" y="30" width="200" height="60" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(46 36) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="120" y="59" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Agent 侧</text>
-        <text data-detail="context" x="120" y="75" class="t-muted" font-size="9" text-anchor="middle">订单 · 服务 · 合同 推送</text>
+          <text data-node-label="" data-detail-anchor="" x="140" y="58" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Agent 商业流</text>
+        <text data-detail="context" x="140" y="74" class="t-muted" font-size="9" text-anchor="middle">订单 · 合同 · 确认事件</text>
         </g>
 
-        <g id="node-src_user" data-node-id="src_user" data-node-label="人类使用者" tabindex="0" role="button" aria-label="聚焦人类使用者，确认 / 撤销 / 授权, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="确认 / 撤销 / 授权" data-node-context="架构组件">
-          <title>人类使用者 · 确认 / 撤销 / 授权 · 架构组件</title>
-          <rect x="250" y="30" width="200" height="62" rx="6" class="c-mask"/>
-          <rect x="250" y="30" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="person" class="semantic-sigil s-external" transform="translate(256 36) scale(0.6875)">
-            <circle cx="8" cy="4.5" r="2.5"/><path d="M3 14v-2a5 5 0 0 1 10 0v2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="350" y="59" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">人类使用者</text>
-        <text data-detail="context" x="350" y="75" class="t-muted" font-size="9" text-anchor="middle">确认 / 撤销 / 授权</text>
-        </g>
-
-        <g id="node-src_portal" data-node-id="src_portal" data-node-label="公开信号源" tabindex="0" role="button" aria-label="聚焦公开信号源，政府门户 · 标书 · 公告, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="政府门户 · 标书 · 公告" data-node-context="架构组件">
-          <title>公开信号源 · 政府门户 · 标书 · 公告 · 架构组件</title>
-          <rect x="480" y="30" width="200" height="62" rx="6" class="c-mask"/>
-          <rect x="480" y="30" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(486 36) scale(0.6875)">
+        <g id="node-src_signal" data-node-id="src_signal" data-node-label="公开信号源" tabindex="0" role="button" aria-label="聚焦公开信号源，门户 · 公告 · 招标, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="门户 · 公告 · 招标" data-node-context="架构组件">
+          <title>公开信号源 · 门户 · 公告 · 招标 · 架构组件</title>
+          <rect x="280" y="30" width="200" height="60" rx="6" class="c-mask"/>
+          <rect x="280" y="30" width="200" height="60" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(286 36) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="580" y="59" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">公开信号源</text>
-        <text data-detail="context" x="580" y="75" class="t-muted" font-size="9" text-anchor="middle">政府门户 · 标书 · 公告</text>
+          <text data-node-label="" data-detail-anchor="" x="380" y="58" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">公开信号源</text>
+        <text data-detail="context" x="380" y="74" class="t-muted" font-size="9" text-anchor="middle">门户 · 公告 · 招标</text>
         </g>
 
-        <g id="node-src_ledger" data-node-id="src_ledger" data-node-label="存量台账" tabindex="0" role="button" aria-label="聚焦存量台账，企业 · 标的 · 历史记录, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="企业 · 标的 · 历史记录" data-node-context="架构组件">
-          <title>存量台账 · 企业 · 标的 · 历史记录 · 架构组件</title>
-          <rect x="710" y="30" width="200" height="62" rx="6" class="c-mask"/>
-          <rect x="710" y="30" width="200" height="62" rx="6" class="c-database" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(716 36) scale(0.6875)">
+        <g id="node-src_ledger" data-node-id="src_ledger" data-node-label="存量台账" tabindex="0" role="button" aria-label="聚焦存量台账，历史记录导入, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="历史记录导入" data-node-context="架构组件">
+          <title>存量台账 · 历史记录导入 · 架构组件</title>
+          <rect x="520" y="30" width="200" height="60" rx="6" class="c-mask"/>
+          <rect x="520" y="30" width="200" height="60" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(526 36) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="810" y="59" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">存量台账</text>
-        <text data-detail="context" x="810" y="75" class="t-muted" font-size="9" text-anchor="middle">企业 · 标的 · 历史记录</text>
+          <text data-node-label="" data-detail-anchor="" x="620" y="58" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">存量台账</text>
+        <text data-detail="context" x="620" y="74" class="t-muted" font-size="9" text-anchor="middle">历史记录导入</text>
         </g>
 
-        <g id="node-ad_agent" data-node-id="ad_agent" data-node-label="协议适配" tabindex="0" role="button" aria-label="聚焦协议适配，AP2 / 支付宝 / 银联 → CIO, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="AP2 / 支付宝 / 银联 → CIO" data-node-context="架构组件">
-          <title>协议适配 · AP2 / 支付宝 / 银联 → CIO · 架构组件</title>
-          <rect x="125" y="170" width="220" height="62" rx="6" class="c-mask"/>
-          <rect x="125" y="170" width="220" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(131 176) scale(0.6875)">
+        <g id="node-ad_agent" data-node-id="ad_agent" data-node-label="L1 协议适配" tabindex="0" role="button" aria-label="聚焦L1 协议适配，AP2 / 国内报文 → RawEnvelope, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="AP2 / 国内报文 → RawEnvelope" data-node-context="架构组件">
+          <title>L1 协议适配 · AP2 / 国内报文 → RawEnvelope · 架构组件</title>
+          <rect x="40" y="160" width="200" height="62" rx="6" class="c-mask"/>
+          <rect x="40" y="160" width="200" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(46 166) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="235" y="199" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">协议适配</text>
-        <text data-detail="context" x="235" y="215" class="t-muted" font-size="9" text-anchor="middle">AP2 / 支付宝 / 银联 → CIO</text>
+          <text data-node-label="" data-detail-anchor="" x="140" y="189" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">L1 协议适配</text>
+        <text data-detail="context" x="140" y="205" class="t-muted" font-size="9" text-anchor="middle">AP2 / 国内报文 → RawEnvelope</text>
         </g>
 
-        <g id="node-ad_collect" data-node-id="ad_collect" data-node-label="采集适配" tabindex="0" role="button" aria-label="聚焦采集适配，API 直读 · 反代批量 · 浏览器兜底, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="API 直读 · 反代批量 · 浏览器兜底" data-node-context="架构组件">
-          <title>采集适配 · API 直读 · 反代批量 · 浏览器兜底 · 架构组件</title>
-          <rect x="700" y="170" width="220" height="62" rx="6" class="c-mask"/>
-          <rect x="700" y="170" width="220" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(706 176) scale(0.6875)">
+        <g id="node-ad_collect" data-node-id="ad_collect" data-node-label="L1 采集适配" tabindex="0" role="button" aria-label="聚焦L1 采集适配，API / 反代 / 浏览器 三档, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="API / 反代 / 浏览器 三档" data-node-context="架构组件">
+          <title>L1 采集适配 · API / 反代 / 浏览器 三档 · 架构组件</title>
+          <rect x="280" y="160" width="220" height="62" rx="6" class="c-mask"/>
+          <rect x="280" y="160" width="220" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(286 166) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="810" y="199" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">采集适配</text>
-        <text data-detail="context" x="810" y="215" class="t-muted" font-size="9" text-anchor="middle">API 直读 · 反代批量 · 浏览器兜底</text>
+          <text data-node-label="" data-detail-anchor="" x="390" y="189" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">L1 采集适配</text>
+        <text data-detail="context" x="390" y="205" class="t-muted" font-size="9" text-anchor="middle">API / 反代 / 浏览器 三档</text>
         </g>
 
-        <g id="node-norm" data-node-id="norm" data-node-label="归一层" tabindex="0" role="button" aria-label="聚焦归一层，统一对象 · 去重 · 口径判定, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="backend" data-node-sublabel="统一对象 · 去重 · 口径判定" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
-          <title>归一层 · 统一对象 · 去重 · 口径判定 · 凭证内核：只存证与分发，不持资金、不代持账户</title>
-          <rect x="410" y="310" width="240" height="66" rx="6" class="c-mask"/>
-          <rect x="410" y="310" width="240" height="66" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(416 316) scale(0.6875)">
+        <g id="node-norm" data-node-id="norm" data-node-label="L2 归一" tabindex="0" role="button" aria-label="聚焦L2 归一，解析 · 去重 · 实体 · 口径 · 置信度, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="解析 · 去重 · 实体 · 口径 · 置信度" data-node-context="架构组件">
+          <title>L2 归一 · 解析 · 去重 · 实体 · 口径 · 置信度 · 架构组件</title>
+          <rect x="40" y="300" width="300" height="64" rx="6" class="c-mask"/>
+          <rect x="40" y="300" width="300" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(46 306) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="341" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">归一层</text>
-        <text data-detail="context" x="530" y="357" class="t-muted" font-size="9" text-anchor="middle">统一对象 · 去重 · 口径判定</text>
+          <text data-node-label="" data-detail-anchor="" x="190" y="330" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">L2 归一</text>
+        <text data-detail="context" x="190" y="346" class="t-muted" font-size="9" text-anchor="middle">解析 · 去重 · 实体 · 口径 · 置信度</text>
         </g>
 
-        <g id="node-cred" data-node-id="cred" data-node-label="凭证层" tabindex="0" role="button" aria-label="聚焦凭证层，签名声明 · 哈希链 · 包含证明, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="security" data-node-sublabel="签名声明 · 哈希链 · 包含证明" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
-          <title>凭证层 · 签名声明 · 哈希链 · 包含证明 · 凭证内核：只存证与分发，不持资金、不代持账户</title>
-          <rect x="410" y="450" width="240" height="66" rx="6" class="c-mask"/>
-          <rect x="410" y="450" width="240" height="66" rx="6" class="c-security" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(416 456) scale(0.6875)">
+        <g id="node-cred" data-node-id="cred" data-node-label="L3 凭证" tabindex="0" role="button" aria-label="聚焦L3 凭证，JCS · 哈希 · 签名 · 哈希链, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="security" data-node-sublabel="JCS · 哈希 · 签名 · 哈希链" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
+          <title>L3 凭证 · JCS · 哈希 · 签名 · 哈希链 · 凭证内核：只存证与分发，不持资金、不代持账户</title>
+          <rect x="40" y="440" width="300" height="64" rx="6" class="c-mask"/>
+          <rect x="40" y="440" width="300" height="64" rx="6" class="c-security" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(46 446) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="481" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">凭证层</text>
-        <text data-detail="context" x="530" y="497" class="t-muted" font-size="9" text-anchor="middle">签名声明 · 哈希链 · 包含证明</text>
+          <text data-node-label="" data-detail-anchor="" x="190" y="470" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">L3 凭证</text>
+        <text data-detail="context" x="190" y="486" class="t-muted" font-size="9" text-anchor="middle">JCS · 哈希 · 签名 · 哈希链</text>
         </g>
 
-        <g id="node-anchor" data-node-id="anchor" data-node-label="外部锚点" tabindex="0" role="button" aria-label="聚焦外部锚点，RFC 3161 / OpenTimestamps, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="RFC 3161 / OpenTimestamps" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
-          <title>外部锚点 · RFC 3161 / OpenTimestamps · 凭证内核：只存证与分发，不持资金、不代持账户</title>
-          <rect x="760" y="450" width="180" height="66" rx="6" class="c-mask"/>
-          <rect x="760" y="450" width="180" height="66" rx="6" class="c-cloud" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="clock" class="semantic-sigil s-cloud" transform="translate(766 456) scale(0.6875)">
+        <g id="node-anchor" data-node-id="anchor" data-node-label="外部锚点" tabindex="0" role="button" aria-label="聚焦外部锚点，RFC 3161 / OTS, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="RFC 3161 / OTS" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
+          <title>外部锚点 · RFC 3161 / OTS · 凭证内核：只存证与分发，不持资金、不代持账户</title>
+          <rect x="380" y="430" width="170" height="60" rx="6" class="c-mask"/>
+          <rect x="380" y="430" width="170" height="60" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="clock" class="semantic-sigil s-cloud" transform="translate(386 436) scale(0.6875)">
             <circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="850" y="481" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">外部锚点</text>
-        <text data-detail="context" x="850" y="497" class="t-muted" font-size="9" text-anchor="middle">RFC 3161 / OpenTimestamps</text>
+          <text data-node-label="" data-detail-anchor="" x="465" y="458" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">外部锚点</text>
+        <text data-detail="context" x="465" y="474" class="t-muted" font-size="9" text-anchor="middle">RFC 3161 / OTS</text>
         </g>
 
-        <g id="node-store" data-node-id="store" data-node-label="存储层" tabindex="0" role="button" aria-label="聚焦存储层，证据链 + 业务表 + 原始载体, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="database" data-node-sublabel="证据链 + 业务表 + 原始载体" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
-          <title>存储层 · 证据链 + 业务表 + 原始载体 · 凭证内核：只存证与分发，不持资金、不代持账户</title>
-          <rect x="410" y="590" width="240" height="66" rx="6" class="c-mask"/>
-          <rect x="410" y="590" width="240" height="66" rx="6" class="c-database" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(416 596) scale(0.6875)">
+        <g id="node-store" data-node-id="store" data-node-label="L4 存储访问" tabindex="0" role="button" aria-label="聚焦L4 存储访问，唯一写入口 · 索引 · 保留期 · 重放, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="database" data-node-sublabel="唯一写入口 · 索引 · 保留期 · 重放" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
+          <title>L4 存储访问 · 唯一写入口 · 索引 · 保留期 · 重放 · 凭证内核：只存证与分发，不持资金、不代持账户</title>
+          <rect x="40" y="580" width="300" height="64" rx="6" class="c-mask"/>
+          <rect x="40" y="580" width="300" height="64" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(46 586) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="621" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">存储层</text>
-        <text data-detail="context" x="530" y="637" class="t-muted" font-size="9" text-anchor="middle">证据链 + 业务表 + 原始载体</text>
+          <text data-node-label="" data-detail-anchor="" x="190" y="610" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">L4 存储访问</text>
+        <text data-detail="context" x="190" y="626" class="t-muted" font-size="9" text-anchor="middle">唯一写入口 · 索引 · 保留期 · 重放</text>
         </g>
 
-        <g id="node-dist" data-node-id="dist" data-node-label="分发层" tabindex="0" role="button" aria-label="聚焦分发层，按角色裁剪 · 可离线验, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="backend" data-node-sublabel="按角色裁剪 · 可离线验" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
-          <title>分发层 · 按角色裁剪 · 可离线验 · 凭证内核：只存证与分发，不持资金、不代持账户</title>
-          <rect x="410" y="730" width="240" height="66" rx="6" class="c-mask"/>
-          <rect x="410" y="730" width="240" height="66" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(416 736) scale(0.6875)">
+        <g id="node-zone_raw" data-node-id="zone_raw" data-node-label="原始分区" tabindex="0" role="button" aria-label="聚焦原始分区，原始载体 · 只增不改, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="database" data-node-sublabel="原始载体 · 只增不改" data-node-tag="Blob" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
+          <title>原始分区 · 原始载体 · 只增不改 · 凭证内核：只存证与分发，不持资金、不代持账户 · Blob</title>
+          <rect x="430" y="520" width="170" height="62" rx="6" class="c-mask"/>
+          <rect x="430" y="520" width="170" height="62" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(436 526) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="515" y="549" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">原始分区</text>
+        <text data-detail="context" x="515" y="565" class="t-muted" font-size="9" text-anchor="middle">原始载体 · 只增不改</text>
+        <text data-detail="fine" x="515" y="574" class="t-database" font-size="7" text-anchor="middle">Blob</text>
+        </g>
+
+        <g id="node-zone_obj" data-node-id="zone_obj" data-node-label="对象分区" tabindex="0" role="button" aria-label="聚焦对象分区，归一结果 · 可重建, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="database" data-node-sublabel="归一结果 · 可重建" data-node-tag="Object" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
+          <title>对象分区 · 归一结果 · 可重建 · 凭证内核：只存证与分发，不持资金、不代持账户 · Object</title>
+          <rect x="430" y="620" width="170" height="62" rx="6" class="c-mask"/>
+          <rect x="430" y="620" width="170" height="62" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(436 626) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="515" y="649" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">对象分区</text>
+        <text data-detail="context" x="515" y="665" class="t-muted" font-size="9" text-anchor="middle">归一结果 · 可重建</text>
+        <text data-detail="fine" x="515" y="674" class="t-database" font-size="7" text-anchor="middle">Object</text>
+        </g>
+
+        <g id="node-zone_chain" data-node-id="zone_chain" data-node-label="链分区" tabindex="0" role="button" aria-label="聚焦链分区，凭证条目 · 只追加, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="database" data-node-sublabel="凭证条目 · 只追加" data-node-tag="Chain" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
+          <title>链分区 · 凭证条目 · 只追加 · 凭证内核：只存证与分发，不持资金、不代持账户 · Chain</title>
+          <rect x="430" y="720" width="170" height="62" rx="6" class="c-mask"/>
+          <rect x="430" y="720" width="170" height="62" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(436 726) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="515" y="749" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">链分区</text>
+        <text data-detail="context" x="515" y="765" class="t-muted" font-size="9" text-anchor="middle">凭证条目 · 只追加</text>
+        <text data-detail="fine" x="515" y="774" class="t-database" font-size="7" text-anchor="middle">Chain</text>
+        </g>
+
+        <g id="node-dist" data-node-id="dist" data-node-label="L5 分发" tabindex="0" role="button" aria-label="聚焦L5 分发，角色裁剪 · 证据包 · 离线验, 凭证内核：只存证与分发，不持资金、不代持账户" aria-pressed="false" data-node-kind="backend" data-node-sublabel="角色裁剪 · 证据包 · 离线验" data-node-context="凭证内核：只存证与分发，不持资金、不代持账户">
+          <title>L5 分发 · 角色裁剪 · 证据包 · 离线验 · 凭证内核：只存证与分发，不持资金、不代持账户</title>
+          <rect x="40" y="800" width="300" height="64" rx="6" class="c-mask"/>
+          <rect x="40" y="800" width="300" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(46 806) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="761" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">分发层</text>
-        <text data-detail="context" x="530" y="777" class="t-muted" font-size="9" text-anchor="middle">按角色裁剪 · 可离线验</text>
+          <text data-node-label="" data-detail-anchor="" x="190" y="830" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">L5 分发</text>
+        <text data-detail="context" x="190" y="846" class="t-muted" font-size="9" text-anchor="middle">角色裁剪 · 证据包 · 离线验</text>
         </g>
 
-        <g id="node-aud_bank" data-node-id="aud_bank" data-node-label="银行 · 支付机构" tabindex="0" role="button" aria-label="聚焦银行 · 支付机构，结算 / 拒付 / 合规, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="结算 / 拒付 / 合规" data-node-context="架构组件">
+        <g id="node-aud_fin" data-node-id="aud_fin" data-node-label="银行 · 支付机构" tabindex="0" role="button" aria-label="聚焦银行 · 支付机构，结算 / 拒付 / 合规, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="结算 / 拒付 / 合规" data-node-context="架构组件">
           <title>银行 · 支付机构 · 结算 / 拒付 / 合规 · 架构组件</title>
-          <rect x="100" y="870" width="200" height="62" rx="6" class="c-mask"/>
-          <rect x="100" y="870" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(106 876) scale(0.6875)">
+          <rect x="40" y="940" width="200" height="62" rx="6" class="c-mask"/>
+          <rect x="40" y="940" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(46 946) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="200" y="899" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">银行 · 支付机构</text>
-        <text data-detail="context" x="200" y="915" class="t-muted" font-size="9" text-anchor="middle">结算 / 拒付 / 合规</text>
-        </g>
-
-        <g id="node-aud_merchant" data-node-id="aud_merchant" data-node-label="商户 · 中介" tabindex="0" role="button" aria-label="聚焦商户 · 中介，订单归属 / 履约, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="订单归属 / 履约" data-node-context="架构组件">
-          <title>商户 · 中介 · 订单归属 / 履约 · 架构组件</title>
-          <rect x="340" y="870" width="200" height="62" rx="6" class="c-mask"/>
-          <rect x="340" y="870" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(346 876) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="440" y="899" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">商户 · 中介</text>
-        <text data-detail="context" x="440" y="915" class="t-muted" font-size="9" text-anchor="middle">订单归属 / 履约</text>
+          <text data-node-label="" data-detail-anchor="" x="140" y="969" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">银行 · 支付机构</text>
+        <text data-detail="context" x="140" y="985" class="t-muted" font-size="9" text-anchor="middle">结算 / 拒付 / 合规</text>
         </g>
 
         <g id="node-aud_reg" data-node-id="aud_reg" data-node-label="监管 · 审计" tabindex="0" role="button" aria-label="聚焦监管 · 审计，争议定责 / 报备, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="争议定责 / 报备" data-node-context="架构组件">
           <title>监管 · 审计 · 争议定责 / 报备 · 架构组件</title>
-          <rect x="580" y="870" width="200" height="62" rx="6" class="c-mask"/>
-          <rect x="580" y="870" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="flag" class="semantic-sigil s-external" transform="translate(586 876) scale(0.6875)">
+          <rect x="280" y="940" width="200" height="62" rx="6" class="c-mask"/>
+          <rect x="280" y="940" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="flag" class="semantic-sigil s-external" transform="translate(286 946) scale(0.6875)">
             <path d="M3 14V2h10l-2 3 2 3H3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="680" y="899" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">监管 · 审计</text>
-        <text data-detail="context" x="680" y="915" class="t-muted" font-size="9" text-anchor="middle">争议定责 / 报备</text>
+          <text data-node-label="" data-detail-anchor="" x="380" y="969" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">监管 · 审计</text>
+        <text data-detail="context" x="380" y="985" class="t-muted" font-size="9" text-anchor="middle">争议定责 / 报备</text>
         </g>
 
         <g id="node-aud_rm" data-node-id="aud_rm" data-node-label="客户经理 · 风控" tabindex="0" role="button" aria-label="聚焦客户经理 · 风控，企业画像 / 需求匹配, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="企业画像 / 需求匹配" data-node-context="架构组件">
           <title>客户经理 · 风控 · 企业画像 / 需求匹配 · 架构组件</title>
-          <rect x="820" y="870" width="200" height="62" rx="6" class="c-mask"/>
-          <rect x="820" y="870" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="briefcase" class="semantic-sigil s-external" transform="translate(826 876) scale(0.6875)">
+          <rect x="520" y="940" width="200" height="62" rx="6" class="c-mask"/>
+          <rect x="520" y="940" width="200" height="62" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="briefcase" class="semantic-sigil s-external" transform="translate(526 946) scale(0.6875)">
             <rect x="2" y="5" width="12" height="9" rx="2"/><path d="M5 5V2h6v3M2 9h12M7 9v2h2V9"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="920" y="899" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">客户经理 · 风控</text>
-        <text data-detail="context" x="920" y="915" class="t-muted" font-size="9" text-anchor="middle">企业画像 / 需求匹配</text>
+          <text data-node-label="" data-detail-anchor="" x="620" y="969" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">客户经理 · 风控</text>
+        <text data-detail="context" x="620" y="985" class="t-muted" font-size="9" text-anchor="middle">企业画像 / 需求匹配</text>
         </g>
 
         <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="src_agent" data-edge-to="ad_agent" data-edge-label="推送" data-edge-key="0" data-edge-id="c-agent-in">
-          <rect x="159" y="111" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="174" y="121" class="t-edge-default" font-size="8" text-anchor="middle">推送</text>
+        <g data-detail="context" data-edge-from="src_agent" data-edge-to="ad_agent" data-edge-label="推送" data-edge-key="0" data-edge-id="c-agent">
+          <rect x="104" y="118" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="119" y="128" class="t-edge-default" font-size="8" text-anchor="middle">推送</text>
         </g>
-        <g data-detail="context" data-edge-from="src_user" data-edge-to="ad_agent" data-edge-label="确认" data-edge-key="1" data-edge-id="c-user-in">
-          <rect x="281" y="111" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="296" y="121" class="t-edge-default" font-size="8" text-anchor="middle">确认</text>
+        <g data-detail="context" data-edge-from="src_signal" data-edge-to="ad_collect" data-edge-label="抓取" data-edge-key="1" data-edge-id="c-signal">
+          <rect x="344" y="118" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="359" y="128" class="t-edge-default" font-size="8" text-anchor="middle">抓取</text>
         </g>
-        <g data-detail="context" data-edge-from="src_portal" data-edge-to="ad_collect" data-edge-label="抓取" data-edge-key="2" data-edge-id="c-portal-in">
-          <rect x="675" y="107.5" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="690" y="117.5" class="t-edge-default" font-size="8" text-anchor="middle">抓取</text>
+        <g data-detail="context" data-edge-from="src_ledger" data-edge-to="ad_collect" data-edge-label="导入" data-edge-key="2" data-edge-id="c-ledger">
+          <rect x="495" y="105.5" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="510" y="115.5" class="t-edge-default" font-size="8" text-anchor="middle">导入</text>
         </g>
-        <g data-detail="context" data-edge-from="src_ledger" data-edge-to="ad_collect" data-edge-label="导入" data-edge-key="3" data-edge-id="c-ledger-in">
-          <rect x="774" y="124" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="789" y="134" class="t-edge-default" font-size="8" text-anchor="middle">导入</text>
+        <g data-detail="context" data-edge-from="ad_agent" data-edge-to="norm" data-edge-label="RawEnvelope" data-edge-key="3" data-edge-id="c-ad-a">
+          <rect x="133.6" y="241" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="165" y="251" class="t-edge-emphasis" font-size="8" text-anchor="middle">RawEnvelope</text>
         </g>
-        <g data-detail="context" data-edge-from="ad_agent" data-edge-to="norm" data-edge-label="CIO" data-edge-key="4" data-edge-id="c-ad-agent-norm">
-          <rect x="362.5" y="252" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="377.5" y="262" class="t-edge-default" font-size="8" text-anchor="middle">CIO</text>
+        <g data-detail="context" data-edge-from="ad_collect" data-edge-to="norm" data-edge-label="RawEnvelope" data-edge-key="4" data-edge-id="c-ad-b">
+          <rect x="345.6" y="226" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="377" y="236" class="t-edge-emphasis" font-size="8" text-anchor="middle">RawEnvelope</text>
         </g>
-        <g data-detail="context" data-edge-from="ad_collect" data-edge-to="norm" data-edge-label="快照" data-edge-key="5" data-edge-id="c-ad-collect-norm">
-          <rect x="660" y="255.5" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="675" y="265.5" class="t-edge-default" font-size="8" text-anchor="middle">快照</text>
+        <g data-detail="context" data-edge-from="norm" data-edge-to="cred" data-edge-label="CanonicalObject" data-edge-key="5" data-edge-id="c-norm-cred">
+          <rect x="102" y="376" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="143" y="386" class="t-edge-emphasis" font-size="8" text-anchor="middle">CanonicalObject</text>
         </g>
-        <g data-detail="context" data-edge-from="norm" data-edge-to="cred" data-edge-label="规范化" data-edge-key="6" data-edge-id="c-norm-cred">
-          <rect x="485.20000000000005" y="406" width="38.8" height="14" rx="3" class="c-mask"/>
-          <text x="504.6" y="416" class="t-edge-emphasis" font-size="8" text-anchor="middle">规范化</text>
+        <g data-detail="context" data-edge-from="cred" data-edge-to="anchor" data-edge-label="锚定" data-edge-key="6" data-edge-id="c-cred-anchor">
+          <rect x="345" y="452" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="360" y="462" class="t-edge-dashed" font-size="8" text-anchor="middle">锚定</text>
         </g>
-        <g data-detail="context" data-edge-from="cred" data-edge-to="anchor" data-edge-label="锚定" data-edge-key="7" data-edge-id="c-cred-anchor">
-          <rect x="690" y="463" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="705" y="473" class="t-edge-dashed" font-size="8" text-anchor="middle">锚定</text>
+        <g data-detail="context" data-edge-from="cred" data-edge-to="store" data-edge-label="Credential" data-edge-key="7" data-edge-id="c-cred-store">
+          <rect x="126" y="535" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="155" y="545" class="t-edge-emphasis" font-size="8" text-anchor="middle">Credential</text>
         </g>
-        <g data-detail="context" data-edge-from="cred" data-edge-to="store" data-edge-label="追加写" data-edge-key="8" data-edge-id="c-cred-store">
-          <rect x="485.20000000000005" y="546" width="38.8" height="14" rx="3" class="c-mask"/>
-          <text x="504.6" y="556" class="t-edge-emphasis" font-size="8" text-anchor="middle">追加写</text>
+        <g data-detail="context" data-edge-from="store" data-edge-to="zone_raw" data-edge-label="原件" data-edge-key="8" data-edge-id="c-store-raw">
+          <rect x="370" y="554.5" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="385" y="564.5" class="t-edge-default" font-size="8" text-anchor="middle">原件</text>
         </g>
-        <g data-detail="context" data-edge-from="store" data-edge-to="dist" data-edge-label="取数" data-edge-key="9" data-edge-id="c-store-dist">
-          <rect x="494" y="686" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="509" y="696" class="t-edge-default" font-size="8" text-anchor="middle">取数</text>
+        <g data-detail="context" data-edge-from="store" data-edge-to="zone_obj" data-edge-label="对象" data-edge-key="9" data-edge-id="c-store-obj">
+          <rect x="370" y="611.5" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="385" y="621.5" class="t-edge-default" font-size="8" text-anchor="middle">对象</text>
         </g>
-        <g data-detail="context" data-edge-from="dist" data-edge-to="aud_bank" data-edge-label="证据包" data-edge-key="10" data-edge-id="c-dist-bank">
-          <rect x="304.6" y="812" width="38.8" height="14" rx="3" class="c-mask"/>
-          <text x="324" y="822" class="t-edge-default" font-size="8" text-anchor="middle">证据包</text>
+        <g data-detail="context" data-edge-from="store" data-edge-to="zone_chain" data-edge-label="追加" data-edge-key="10" data-edge-id="c-store-chain">
+          <rect x="276" y="690" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="291" y="700" class="t-edge-default" font-size="8" text-anchor="middle">追加</text>
         </g>
-        <g data-detail="context" data-edge-from="dist" data-edge-to="aud_merchant" data-edge-label="归属" data-edge-key="11" data-edge-id="c-dist-merchant">
-          <rect x="466.5" y="813" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="481.5" y="823" class="t-edge-default" font-size="8" text-anchor="middle">归属</text>
+        <g data-detail="context" data-edge-from="store" data-edge-to="dist" data-edge-label="只读查询" data-edge-key="11" data-edge-id="c-store-dist">
+          <rect x="135.60000000000002" y="715" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="159.8" y="725" class="t-edge-default" font-size="8" text-anchor="middle">只读查询</text>
         </g>
-        <g data-detail="context" data-edge-from="dist" data-edge-to="aud_reg" data-edge-label="只读全量" data-edge-key="12" data-edge-id="c-dist-reg">
-          <rect x="655.8" y="796.5" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="680" y="806.5" class="t-edge-default" font-size="8" text-anchor="middle">只读全量</text>
+        <g data-detail="context" data-edge-from="dist" data-edge-to="aud_fin" data-edge-label="证据包" data-edge-key="12" data-edge-id="c-dist-fin">
+          <rect x="138.6" y="882" width="38.8" height="14" rx="3" class="c-mask"/>
+          <text x="158" y="892" class="t-edge-default" font-size="8" text-anchor="middle">证据包</text>
         </g>
-        <g data-detail="context" data-edge-from="dist" data-edge-to="aud_rm" data-edge-label="画像" data-edge-key="13" data-edge-id="c-dist-rm">
-          <rect x="781" y="805" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="796" y="815" class="t-edge-default" font-size="8" text-anchor="middle">画像</text>
+        <g data-detail="context" data-edge-from="dist" data-edge-to="aud_reg" data-edge-label="只读全量" data-edge-key="13" data-edge-id="c-dist-reg">
+          <rect x="355.8" y="866" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="380" y="876" class="t-edge-default" font-size="8" text-anchor="middle">只读全量</text>
+        </g>
+        <g data-detail="context" data-edge-from="dist" data-edge-to="aud_rm" data-edge-label="画像" data-edge-key="14" data-edge-id="c-dist-rm">
+          <rect x="481" y="874.5" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="496" y="884.5" class="t-edge-default" font-size="8" text-anchor="middle">画像</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
         <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="security-group" data-composition-frame-label="凭证内核：只存证与分发，不持资金、不代持账户">
-          <rect data-graph-role="structural-frame-label-mask" x="384" y="290" width="247.6" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="388" y="303" class="t-security" font-size="9" font-weight="600">凭证内核：只存证与分发，不持资金、不代持账户</text>
+          <rect data-graph-role="structural-frame-label-mask" x="14" y="410" width="247.6" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="18" y="423" class="t-security" font-size="9" font-weight="600">凭证内核：只存证与分发，不持资金、不代持账户</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="964" class="t-primary" font-size="12" font-weight="650">图例</text>
-          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="后端" data-legend-x="40" data-legend-baseline="984" data-legend-width="63">
-            <rect x="40" y="975" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="62" y="984" class="t-muted" font-size="10" font-weight="500">后端</text>
+          <text x="40" y="1034" class="t-primary" font-size="12" font-weight="650">图例</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="后端" data-legend-x="40" data-legend-baseline="1054" data-legend-width="63">
+            <rect x="40" y="1045" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="62" y="1054" class="t-muted" font-size="10" font-weight="500">后端</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="数据库" data-legend-x="125" data-legend-baseline="984" data-legend-width="73">
-            <rect x="125" y="975" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="147" y="984" class="t-muted" font-size="10" font-weight="500">数据库</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="数据库" data-legend-x="125" data-legend-baseline="1054" data-legend-width="73">
+            <rect x="125" y="1045" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="147" y="1054" class="t-muted" font-size="10" font-weight="500">数据库</text>
           </g>
-          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="云服务" data-legend-x="220" data-legend-baseline="984" data-legend-width="73">
-            <rect x="220" y="975" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
-            <text x="242" y="984" class="t-muted" font-size="10" font-weight="500">云服务</text>
+          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="云服务" data-legend-x="220" data-legend-baseline="1054" data-legend-width="73">
+            <rect x="220" y="1045" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
+            <text x="242" y="1054" class="t-muted" font-size="10" font-weight="500">云服务</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="安全" data-legend-x="315" data-legend-baseline="984" data-legend-width="63">
-            <rect x="315" y="975" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
-            <text x="337" y="984" class="t-muted" font-size="10" font-weight="500">安全</text>
+          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="安全" data-legend-x="315" data-legend-baseline="1054" data-legend-width="63">
+            <rect x="315" y="1045" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="337" y="1054" class="t-muted" font-size="10" font-weight="500">安全</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="外部系统" data-legend-x="400" data-legend-baseline="984" data-legend-width="83">
-            <rect x="400" y="975" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
-            <text x="422" y="984" class="t-muted" font-size="10" font-weight="500">外部系统</text>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="外部系统" data-legend-x="400" data-legend-baseline="1054" data-legend-width="83">
+            <rect x="400" y="1045" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="422" y="1054" class="t-muted" font-size="10" font-weight="500">外部系统</text>
           </g>
         </g>
       </svg>
@@ -5513,49 +5537,50 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="card">
         <div class="card-header">
           <div class="card-dot cyan"></div>
-          <h3>三条共同机制</h3>
+          <h3>层间契约（只传这四个对象）</h3>
         </div>
         <ul>
-          <li>哈希与签名：哈希前先做 JCS 规范化，否则同内容算出不同哈希</li>
-          <li>口径与置信度：把「这条能不能用」做成数据字段，不靠事后声明</li>
-          <li>选择性披露：同一事实对银行、商户、监管各给一个切片，且各自能独立验</li>
+          <li>L1→L2 RawEnvelope：raw_id · source_id · channel_tier · fetched_at · content_hash · blob_ref</li>
+          <li>L2→L3 CanonicalObject：obj_id · type · version · koujing · confidence · source_refs</li>
+          <li>L3→L4 Credential：cred_id · obj_hash · jcs_version · sig · chain_seq · prev_hash</li>
+          <li>L4→L5 View / EvidencePackage：字段子集 + 签名 + 包含证明 + 锚点引用</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot emerald"></div>
-          <h3>两个面，同一内核</h3>
+          <h3>不冲突的三条纪律</h3>
         </div>
         <ul>
-          <li>A 商业流：用户授权 / 模型决策 / 支付指令 / 风险控制 四类节点</li>
-          <li>B 情报流：抓取快照 / 解析结果 / 口径判定 / 置信度 / 更正记录 五元组</li>
-          <li>两条流的差别只在事件源与受众，存证、索引、披露是同一套</li>
+          <li>写入口唯一：三个分区只能经 L4 写入，L1/L2/L3 调接口，L5 只读</li>
+          <li>分区可变性不同：原始只增、对象可重建、链只追加——混表就等于重跑解析改证据</li>
+          <li>schema 是唯一真源：改字段先升版本，下游按版本分支，不允许各自加字段</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot amber"></div>
-          <h3>三档接入，按可达性降级</h3>
+          <h3>失败语义（每层怎么退）</h3>
         </div>
         <ul>
-          <li>API 直读：ADGPG、世行 procnotices、TenderBoard 哈希复现</li>
-          <li>反代批量：本地出口被 WAF/DNS/TLS 挡住的门户，标注「待核原件」</li>
-          <li>浏览器兜底：登录墙与 JS 壳，人工在场，截图与 HTML 即为原始载体</li>
+          <li>L1 抓不到：写失败记录进重试队列，界面显示为缺失项，不静默跳过</li>
+          <li>L2 解析不了：进隔离区，原文保留，不丢失不猜测</li>
+          <li>L3 不可用：fail-closed 拒收，绝不降级为不签名</li>
+          <li>L5 裁剪失败：默认拒绝，绝不放宽到全量</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot rose"></div>
-          <h3>只自研四样</h3>
+          <h3>并行开工的前提</h3>
         </div>
         <ul>
-          <li>跨源统一事件对象（CIO）与实体解析</li>
-          <li>四节点 / 五元组的领域 schema</li>
-          <li>34 条 → 控制项 → 检查器的映射（面向报备）</li>
-          <li>按角色裁剪与阈值释放的披露策略</li>
+          <li>先交 schema 与 mock，五层各自对着契约开发，不必等上游跑通</li>
+          <li>契约变更只在周一的接口会上定，周三之后改需 PR 说明</li>
+          <li>每层自带契约测试：只验自己收到的对象，不验上游实现</li>
         </ul>
       </div>
     </div>

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "信息流凭证平台 · 五层工作架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-layers-20261130-150500/layers-architecture.html"
+  },
+  "components": [
+    { "id": "src_agent", "type": "external", "label": "Agent 商业流", "sublabel": "订单 · 合同 · 确认事件", "pos": [40, 30], "size": [200, 60] },
+    { "id": "src_signal", "type": "external", "label": "公开信号源", "sublabel": "门户 · 公告 · 招标", "pos": [280, 30], "size": [200, 60] },
+    { "id": "src_ledger", "type": "database", "label": "存量台账", "sublabel": "历史记录导入", "pos": [520, 30], "size": [200, 60] },
+
+    { "id": "ad_agent", "type": "backend", "label": "L1 协议适配", "sublabel": "AP2 / 国内报文 → RawEnvelope", "pos": [40, 160], "size": [200, 62] },
+    { "id": "ad_collect", "type": "backend", "label": "L1 采集适配", "sublabel": "API / 反代 / 浏览器 三档", "pos": [280, 160], "size": [220, 62] },
+
+    { "id": "norm", "type": "backend", "label": "L2 归一", "sublabel": "解析 · 去重 · 实体 · 口径 · 置信度", "pos": [40, 300], "size": [300, 64] },
+
+    { "id": "cred", "type": "security", "label": "L3 凭证", "sublabel": "JCS · 哈希 · 签名 · 哈希链", "pos": [40, 440], "size": [300, 64] },
+    { "id": "anchor", "type": "cloud", "label": "外部锚点", "sublabel": "RFC 3161 / OTS", "pos": [380, 430], "size": [170, 60], "icon": "clock" },
+
+    { "id": "store", "type": "database", "label": "L4 存储访问", "sublabel": "唯一写入口 · 索引 · 保留期 · 重放", "pos": [40, 580], "size": [300, 64] },
+    { "id": "zone_raw", "type": "database", "label": "原始分区", "sublabel": "原始载体 · 只增不改", "pos": [430, 520], "size": [170, 62], "tag": "Blob" },
+    { "id": "zone_obj", "type": "database", "label": "对象分区", "sublabel": "归一结果 · 可重建", "pos": [430, 620], "size": [170, 62], "tag": "Object" },
+    { "id": "zone_chain", "type": "database", "label": "链分区", "sublabel": "凭证条目 · 只追加", "pos": [430, 720], "size": [170, 62], "tag": "Chain" },
+
+    { "id": "dist", "type": "backend", "label": "L5 分发", "sublabel": "角色裁剪 · 证据包 · 离线验", "pos": [40, 800], "size": [300, 64] },
+
+    { "id": "aud_fin", "type": "external", "label": "银行 · 支付机构", "sublabel": "结算 / 拒付 / 合规", "pos": [40, 940], "size": [200, 62] },
+    { "id": "aud_reg", "type": "external", "label": "监管 · 审计", "sublabel": "争议定责 / 报备", "pos": [280, 940], "size": [200, 62], "icon": "flag" },
+    { "id": "aud_rm", "type": "external", "label": "客户经理 · 风控", "sublabel": "企业画像 / 需求匹配", "pos": [520, 940], "size": [200, 62], "icon": "briefcase" }
+  ],
+  "boundaries": [
+    { "kind": "security-group", "label": "凭证内核：只存证与分发，不持资金、不代持账户", "wraps": ["cred", "anchor", "store", "zone_raw", "zone_obj", "zone_chain", "dist"] }
+  ],
+  "connections": [
+    { "id": "c-agent", "from": "src_agent", "to": "ad_agent", "label": "推送" },
+    { "id": "c-signal", "from": "src_signal", "to": "ad_collect", "label": "抓取" },
+    { "id": "c-ledger", "from": "src_ledger", "to": "ad_collect", "label": "导入" },
+
+    { "id": "c-ad-a", "from": "ad_agent", "to": "norm", "label": "RawEnvelope", "variant": "emphasis" },
+    { "id": "c-ad-b", "from": "ad_collect", "to": "norm", "label": "RawEnvelope", "variant": "emphasis" },
+
+    { "id": "c-norm-cred", "from": "norm", "to": "cred", "label": "CanonicalObject", "variant": "emphasis" },
+    { "id": "c-cred-anchor", "from": "cred", "to": "anchor", "label": "锚定", "variant": "dashed" },
+    { "id": "c-cred-store", "from": "cred", "to": "store", "label": "Credential", "variant": "emphasis" },
+
+    { "id": "c-store-raw", "from": "store", "to": "zone_raw", "label": "原件" },
+    { "id": "c-store-obj", "from": "store", "to": "zone_obj", "label": "对象" },
+    { "id": "c-store-chain", "from": "store", "to": "zone_chain", "label": "追加" },
+
+    { "id": "c-store-dist", "from": "store", "to": "dist", "label": "只读查询" },
+    { "id": "c-dist-fin", "from": "dist", "to": "aud_fin", "label": "证据包" },
+    { "id": "c-dist-reg", "from": "dist", "to": "aud_reg", "label": "只读全量" },
+    { "id": "c-dist-rm", "from": "dist", "to": "aud_rm", "label": "画像" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "层间契约（只传这四个对象）",
+      "items": [
+        "L1→L2 RawEnvelope：raw_id · source_id · channel_tier · fetched_at · content_hash · blob_ref",
+        "L2→L3 CanonicalObject：obj_id · type · version · koujing · confidence · source_refs",
+        "L3→L4 Credential：cred_id · obj_hash · jcs_version · sig · chain_seq · prev_hash",
+        "L4→L5 View / EvidencePackage：字段子集 + 签名 + 包含证明 + 锚点引用"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "不冲突的三条纪律",
+      "items": [
+        "写入口唯一：三个分区只能经 L4 写入，L1/L2/L3 调接口，L5 只读",
+        "分区可变性不同：原始只增、对象可重建、链只追加——混表就等于重跑解析改证据",
+        "schema 是唯一真源：改字段先升版本，下游按版本分支，不允许各自加字段"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "失败语义（每层怎么退）",
+      "items": [
+        "L1 抓不到：写失败记录进重试队列，界面显示为缺失项，不静默跳过",
+        "L2 解析不了：进隔离区，原文保留，不丢失不猜测",
+        "L3 不可用：fail-closed 拒收，绝不降级为不签名",
+        "L5 裁剪失败：默认拒绝，绝不放宽到全量"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "并行开工的前提",
+      "items": [
+        "先交 schema 与 mock，五层各自对着契约开发，不必等上游跑通",
+        "契约变更只在周一的接口会上定，周三之后改需 PR 说明",
+        "每层自带契约测试：只验自己收到的对象，不验上游实现"
+      ]
+    }
+  ]
+}
