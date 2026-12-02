@@ -1,4 +1,6 @@
 {
   "project_name": "海外设备采购项目",
-  "company_name": "甲有限公司"
+  "company_name": "甲有限公司",
+  "source_url": "https://example.com/notice/001",
+  "captured_at": "2026-12-02T02:00:00Z"
 }

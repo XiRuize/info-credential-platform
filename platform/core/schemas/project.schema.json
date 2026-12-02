@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "中标项目记录规则",
-  "description": "第一版：检查项目名称和中标企业是否填写。",
+  "description": "检查项目、企业、信息来源和采集时间。",
   "type": "object",
   "properties": {
     "project_name": {
@@ -13,11 +13,25 @@
       "description": "公告中的中标企业名称",
       "type": "string",
       "minLength": 1
+    },
+    "source_url": {
+      "description": "原始公告的具体网页地址",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "captured_at": {
+      "description": "采集时间，使用以 Z 结尾的 UTC 时间",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
     }
   },
   "required": [
     "project_name",
-    "company_name"
+    "company_name",
+    "source_url",
+    "captured_at"
   ],
   "additionalProperties": false
 }
