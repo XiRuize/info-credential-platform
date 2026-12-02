@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "中标项目记录规则",
+  "description": "第一版：检查项目名称和中标企业是否填写。",
+  "type": "object",
+  "properties": {
+    "project_name": {
+      "description": "公告中的项目名称",
+      "type": "string",
+      "minLength": 1
+    },
+    "company_name": {
+      "description": "公告中的中标企业名称",
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "project_name",
+    "company_name"
+  ],
+  "additionalProperties": false
+}

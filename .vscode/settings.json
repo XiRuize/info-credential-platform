@@ -1,0 +1,10 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/examples/project.example.json"
+      ],
+      "url": "./platform/core/schemas/project.schema.json"
+    }
+  ]
+}
