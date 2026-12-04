@@ -43,6 +43,7 @@ class LocalHmacAnchor:
             {k: record[k] for k in ("date", "tree_size", "root", "alg")},
             sort_keys=True,
             ensure_ascii=False,
+            separators=(",", ":"),  # 紧凑分隔，跨语言（JS 端 JSON.stringify）逐字节一致
         ).encode("utf-8")
         return hmac.new(self._key, payload, hashlib.sha256).hexdigest()
 
@@ -57,6 +58,7 @@ def verify_anchor_record(record: dict[str, Any], key: bytes) -> bool:
             {k: record[k] for k in ("date", "tree_size", "root", "alg")},
             sort_keys=True,
             ensure_ascii=False,
+            separators=(",", ":"),
         ).encode("utf-8")
         return hmac.compare_digest(
             mac, hmac.new(key, payload, hashlib.sha256).hexdigest()
