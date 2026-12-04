@@ -58,6 +58,15 @@ CREATE TABLE IF NOT EXISTS audit_log (
     detail     TEXT NOT NULL,               -- JSON
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS object_provenance (
+    obj_id        TEXT NOT NULL,
+    version       INTEGER NOT NULL,
+    raw_id        TEXT NOT NULL,
+    source_id     TEXT NOT NULL,
+    snapshot_hash TEXT NOT NULL,            -- raw content_hash（接入层原始字节哈希）
+    created_at    TEXT NOT NULL,
+    PRIMARY KEY (obj_id, version, snapshot_hash)
+);
 """
 
 
@@ -174,6 +183,32 @@ class Store:
             )
             self._audit("object.put", {"obj_id": obj_id, "version": version, "obj_hash": content_hash})
         return {"obj_id": obj_id, "version": version, "obj_hash": content_hash}
+
+    def add_provenance(self, obj_id: str, version: int, raw_id: str, source_id: str, snapshot_hash: str) -> None:
+        """登记对象出处（L2 归一层调用；与对象写入同事务由调用方保证）。"""
+        with self._lock, self._tx():
+            self._conn.execute(
+                "INSERT OR IGNORE INTO object_provenance (obj_id, version, raw_id, source_id, snapshot_hash, created_at)"
+                " VALUES (?, ?, ?, ?, ?, ?)",
+                (obj_id, version, raw_id, source_id, snapshot_hash, _utc()),
+            )
+            self._audit("provenance.add", {"obj_id": obj_id, "version": version, "raw_id": raw_id})
+
+    def get_provenance(self, obj_id: str, version: int | None = None) -> list[dict[str, Any]]:
+        """取对象出处。version=None 时合并全部版本（按 snapshot_hash 去重）。"""
+        if version is None:
+            rows = self._conn.execute(
+                "SELECT raw_id, source_id, snapshot_hash, MAX(created_at) FROM object_provenance"
+                " WHERE obj_id = ? GROUP BY snapshot_hash ORDER BY created_at",
+                (obj_id,),
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT raw_id, source_id, snapshot_hash FROM object_provenance"
+                " WHERE obj_id = ? AND version = ?",
+                (obj_id, version),
+            ).fetchall()
+        return [{"raw_id": r[0], "source_id": r[1], "snapshot_hash": r[2]} for r in rows]
 
     def get_object(self, obj_id: str, version: int | None = None) -> dict[str, Any]:
         if version is None:
