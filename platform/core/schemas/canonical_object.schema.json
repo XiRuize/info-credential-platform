@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citicup-2027.local/schemas/canonical_object.schema.json",
+  "title": "CanonicalObject",
+  "description": "L2 归一层 → L3 凭证层的层间对象（设计说明 3.4）。归一成对象后才做 JCS 规范化与哈希。",
+  "type": "object",
+  "required": ["obj_id", "type", "version", "koujing", "confidence", "source_refs"],
+  "properties": {
+    "obj_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "ULID"
+    },
+    "type": {
+      "enum": ["tender", "project", "entity", "disclosure", "order", "contract", "authorization", "payment_instruction"]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "对象版本；解析器升级可全量重跑并升版本，不污染链"
+    },
+    "koujing": {
+      "type": "object",
+      "description": "口径判定（在招/已截标/预告/通道核验……），把「能不能用」做成字段",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["active", "closed", "preview", "channel_verified", "other"] },
+        "detail": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "confidence": {
+      "enum": ["high", "medium", "low"],
+      "description": "置信度三级"
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["raw_id", "snapshot_hash"],
+        "properties": {
+          "raw_id": { "type": "string" },
+          "snapshot_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "payload": {
+      "type": "object",
+      "description": "归一后的领域字段；金额一律整数最小单位（分），缺失单列不补零"
+    }
+  },
+  "additionalProperties": false
+}

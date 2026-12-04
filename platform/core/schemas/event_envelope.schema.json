@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citicup-2027.local/schemas/event_envelope.schema.json",
+  "title": "EventEnvelope",
+  "description": "所有跨模块传递的唯一外层信封（README 第六节接口契约）。schema 是唯一真源，改字段必须升版本。",
+  "type": "object",
+  "required": ["event_id", "type", "occurred_at", "actor", "subject", "payload_hash"],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "ULID，全局唯一"
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "description": "领域事件名，如 payment.authorized / tender.discovered"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "一律 UTC，ISO 8601"
+    },
+    "actor": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["agent", "user", "system"] },
+        "id": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "subject": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["order", "tender", "entity", "contract", "authorization", "payment_instruction", "disclosure", "project"] },
+        "id": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "payload_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "归一层算，JCS（RFC 8785）之后"
+    },
+    "payload_ref": {
+      "type": "string",
+      "description": "大对象只给引用，如 s3:// 或 blob: 内容寻址引用"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "captured_at", "snapshot_hash"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "captured_at": { "type": "string", "format": "date-time" },
+          "snapshot_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citicup-2027.local/schemas/raw_envelope.schema.json",
+  "title": "RawEnvelope",
+  "description": "L1 接入层 → L2 归一层的层间对象（设计说明 3.4）。接入层只证明「我什么时候、从哪、拿到了什么字节」；哈希在归一后才算。",
+  "type": "object",
+  "required": ["raw_id", "source_id", "channel_tier", "fetched_at", "content_hash", "blob_ref"],
+  "properties": {
+    "raw_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "ULID"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "信源注册 ID，对应 docs/ 信源清单"
+    },
+    "channel_tier": {
+      "enum": ["api", "proxy", "browser"],
+      "description": "三档接入：API 直读 / 反代批量 / 浏览器兜底"
+    },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "对原始字节的哈希（接入层可对整块字节算哈希，因为它不决定对象边界）"
+    },
+    "blob_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Blob 区内容寻址引用（sha256 寻址，只增不改）"
+    },
+    "capture_context": {
+      "type": "object",
+      "description": "采集上下文：出口、代理标识、浏览器在场记录等；浏览器档必须含人工在场记录",
+      "properties": {
+        "operator_present": { "type": "boolean" },
+        "egress": { "type": "string" },
+        "user_agent": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "degradation": {
+      "type": "object",
+      "description": "降级声明（反代/浏览器档必填的降级说明）",
+      "properties": {
+        "level": { "enum": ["none", "mirror", "manual"] },
+        "reason": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

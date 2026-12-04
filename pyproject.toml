@@ -1,0 +1,20 @@
+[project]
+name = "citicup-2027-platform"
+version = "0.1.0"
+description = "信息流凭证平台 —— 花旗杯第22届参赛主仓（五层架构：接入/归一/凭证/存储/分发）"
+requires-python = ">=3.12"
+dependencies = [
+    "rfc8785>=0.1",
+    "ulid>=2.0",
+    "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["platform/tests"]
+addopts = "-q"
+
+[tool.setuptools]
+packages = []
