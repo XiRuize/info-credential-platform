@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>ICP 证据包 · 离线验真</title>
+<style>
+  :root { --ink:#1a1a1a; --bg:#fafaf7; --line:#ddd; --ok:#0a7d43; --bad:#b3261e; --skip:#8a6d00; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink);
+         max-width: 860px; margin: 0 auto; padding: 24px; line-height: 1.5; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #666; font-size: 13px; margin-bottom: 16px; }
+  textarea { width: 100%; height: 200px; font-family: Consolas, monospace; font-size: 12px;
+             border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: #fff; }
+  .row { display: flex; gap: 10px; margin: 10px 0; align-items: center; }
+  input[type=text] { flex: 1; font-family: Consolas, monospace; border: 1px solid var(--line);
+                     border-radius: 6px; padding: 8px 10px; background: #fff; }
+  button { padding: 8px 22px; border: 0; border-radius: 6px; background: #1a1a1a; color: #fff;
+           font-size: 14px; cursor: pointer; }
+  button:disabled { background: #999; cursor: wait; }
+  #verdict { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin-top: 16px; background: #fff; }
+  .pass { color: var(--ok); font-weight: 700; }
+  .fail { color: var(--bad); font-weight: 700; }
+  .skip { color: var(--skip); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  td, th { border-top: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+  th { font-weight: 600; background: #f2f1ec; }
+  .note { font-size: 12px; color: #666; margin-top: 12px; }
+  code { background: #eee; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>ICP 证据包 · 离线验真</h1>
+  <div class="sub">把证据包 JSON 粘贴到下方，本地复算，全程不联网、不上传。本页是"不必信任平台"的证明。</div>
+
+  <textarea id="pkg" placeholder='{"format":"icp-evidence-package","version":1,"subject":{...},"chain_segment":{...},"anchor":{...}}'></textarea>
+
+  <div class="row">
+    <input type="text" id="key" placeholder="锚点密钥（hex，64 个十六进制字符）——由平台公示渠道获取">
+    <button id="go">本地验证</button>
+  </div>
+
+  <div id="verdict" hidden>
+    <div id="headline"></div>
+    <table id="checks"></table>
+    <div id="subj"></div>
+  </div>
+
+  <div class="note">
+    本页在浏览器本地完成 7 项复算：包格式 · 链段完整性（entry_hash 重算）· 主体上链 · RFC 6962
+    包含证明 · 根一致 · 尺寸一致（截断检测）· 锚点承诺（HMAC）。其中
+    <span class="skip">subject_hash 全量复算依赖完整 RFC 8785 JCS，浏览器端暂不实现</span>——
+    该项以 Python CLI（<code>python -m core.verifier.cli verify</code>）为准；其余项网页端与 CLI 结论一致。
+  </div>
+
+<script>
+// ===== 以下与 core/verifier/web/verify.js 保持同步（内嵌以支持 file:// 离线打开） =====
+const FORMAT = "icp-evidence-package", VERSION = 1;
+const ANCHOR_ALGS = ["hmac-sha256", "rfc3161+ots"];
+const te = new TextEncoder();
+
+async function sha256Hex(bytes) {
+  const d = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function hexToBytes(hex) {
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i*2, i*2+2), 16);
+  return out;
+}
+function miniJcsEntry(e) {
+  return `{"payload_hash":${JSON.stringify(e.payload_hash)},"prev_hash":${JSON.stringify(e.prev_hash)},"seq":${e.seq}}`;
+}
+function splitK(n) { let k = 1; while (k * 2 < n) k *= 2; return k; }
+function expectedPathLen(index, treeSize) {
+  if (treeSize <= 1) return 0;
+  const k = splitK(treeSize);
+  if (index < k) return 1 + expectedPathLen(index, k);
+  return 1 + expectedPathLen(index - k, treeSize - k);
+}
+function calcRoot(leafHash, index, treeSize, proof) {
+  function calc(i, n, path) {
+    if (n === 1) {
+      const leaf = new Uint8Array(leafHash.length + 1);
+      leaf[0] = 0; leaf.set(leafHash, 1);
+      return crypto.subtle.digest("SHA-256", leaf);
+    }
+    const k = splitK(n);
+    if (i < k) {
+      return calc(i, k, path.slice(0, -1)).then(left => {
+        const buf = new Uint8Array(1 + left.byteLength + path[path.length-1].byteLength);
+        buf[0] = 1; buf.set(new Uint8Array(left), 1);
+        buf.set(new Uint8Array(path[path.length-1]), 1 + left.byteLength);
+        return crypto.subtle.digest("SHA-256", buf);
+      });
+    }
+    return calc(i - k, n - k, path.slice(0, -1)).then(right => {
+      const p = path[path.length-1];
+      const buf = new Uint8Array(1 + p.byteLength + right.byteLength);
+      buf[0] = 1; buf.set(new Uint8Array(p), 1);
+      buf.set(new Uint8Array(right), 1 + p.byteLength);
+      return crypto.subtle.digest("SHA-256", buf);
+    });
+  }
+  return calc(index, treeSize, proof);
+}
+const toHex = (buf) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+
+async function verifyEvidencePackage(pkg, anchorKeyHex) {
+  const checks = [];
+  const add = (name, ok, detail = "", skipped = false) => { checks.push({check: name, ok, detail, skipped}); return ok; };
+
+  if (pkg.format !== FORMAT || pkg.version !== VERSION) {
+    add("package_format", false, `format=${pkg.format} version=${pkg.version}`);
+    return { status: "fail", checks, subject: null };
+  }
+  add("package_format", true);
+
+  const subject = pkg.subject, seg = pkg.chain_segment, anchor = pkg.anchor;
+
+  // subject_hash：完整 JCS 未在浏览器实现 → 标记 skipped，CLI 兜底
+  add("subject_hash", true, "网页端不实现完整 JCS；以 CLI 复算为准", true);
+
+  let chainOk = true, why = "", prev = "genesis";
+  for (let idx = 0; idx < seg.entries.length; idx++) {
+    const e = seg.entries[idx];
+    if (e.seq !== idx) { chainOk = false; why = `seq 断档于位置 ${idx}`; break; }
+    if (e.prev_hash !== prev) { chainOk = false; why = `prev_hash 断链于 seq=${e.seq}`; break; }
+    const h = await sha256Hex(te.encode(miniJcsEntry(e)));
+    if ("sha256:" + h !== e.entry_hash) { chainOk = false; why = `entry_hash 复算不符于 seq=${e.seq}`; break; }
+    prev = e.entry_hash;
+  }
+  if (chainOk) why = `${seg.entries.length} 条连续`;
+  const ok2 = add("chain_segment", chainOk, why);
+
+  const ok3 = ok2 && seg.leaf_index >= 0 && seg.leaf_index < seg.entries.length &&
+    add("subject_on_chain", seg.entries[seg.leaf_index].payload_hash === subject.obj_hash, `leaf_index=${seg.leaf_index}`);
+
+  let ok4 = false;
+  try {
+    const lenOk = seg.inclusion_proof.length === expectedPathLen(seg.leaf_index, seg.tree_size);
+    if (!lenOk) { ok4 = add("inclusion_proof", false, "证明长度不符"); }
+    else {
+      const root = await calcRoot(hexToBytes(seg.entries[seg.leaf_index].entry_hash.slice(7)), seg.leaf_index, seg.tree_size, seg.inclusion_proof.map(hexToBytes));
+      ok4 = add("inclusion_proof", "sha256:" + toHex(root) === seg.root, `tree_size=${seg.tree_size} proof_len=${seg.inclusion_proof.length}`);
+    }
+  } catch (e) { ok4 = add("inclusion_proof", false, String(e)); }
+
+  const ok5 = add("root_consistency", seg.root === anchor.root);
+  const ok6 = add("tree_size_consistency",
+    anchor.tree_size === seg.tree_size && seg.tree_size === seg.entries.length,
+    `anchor=${anchor.tree_size} segment=${seg.tree_size} entries=${seg.entries.length}`);
+
+  let ok7 = false;
+  if (ANCHOR_ALGS.includes(anchor.alg)) {
+    const ordered = { alg: anchor.alg, date: anchor.date, root: anchor.root, tree_size: anchor.tree_size };
+    const key = await crypto.subtle.importKey("raw", hexToBytes(anchorKeyHex), {name:"HMAC", hash:"SHA-256"}, false, ["sign"]);
+    const mac = toHex(await crypto.subtle.sign("HMAC", key, te.encode(JSON.stringify(ordered))));
+    ok7 = add("anchor_commitment", mac === anchor.mac, `alg=${anchor.alg} date=${anchor.date}`);
+  } else {
+    ok7 = add("anchor_commitment", false, `未知锚点算法 ${anchor.alg}`);
+  }
+
+  const decisive = checks.filter(c => !c.skipped).map(c => c.ok);
+  return { status: decisive.every(Boolean) ? "pass" : "fail", checks, subject };
+}
+
+// ===== 以下是页面交互 =====
+document.getElementById("go").addEventListener("click", async () => {
+  const btn = document.getElementById("go");
+  btn.disabled = true;
+  try {
+    const pkg = JSON.parse(document.getElementById("pkg").value);
+    const keyHex = document.getElementById("key").value.trim();
+    const r = await verifyEvidencePackage(pkg, keyHex);
+    const v = document.getElementById("verdict");
+    v.hidden = false;
+    const headline = document.getElementById("headline");
+    headline.innerHTML = r.status === "pass"
+      ? '<span class="pass">✓ 验证通过</span> —— 该证据包可独立复算，无需信任平台。'
+      : '<span class="fail">✗ 验证失败</span> —— 下方任一 FAIL 项即为理由。';
+    const rows = r.checks.map(c =>
+      `<tr><td>${c.skipped ? '<span class="skip">SKIP</span>' : c.ok ? '<span class="pass">PASS</span>' : '<span class="fail">FAIL</span>'}</td>` +
+      `<td>${c.check}</td><td>${c.detail || ""}</td></tr>`).join("");
+    document.getElementById("checks").innerHTML =
+      `<tr><th style="width:70px">结果</th><th>检查项</th><th>说明</th></tr>` + rows;
+    document.getElementById("subj").innerHTML = r.subject
+      ? `主体：<code>${r.subject.obj_id}</code>（${r.subject.obj_type}）<br>对象哈希：<code>${r.subject.obj_hash}</code>`
+      : "";
+  } catch (e) {
+    const v = document.getElementById("verdict");
+    v.hidden = false;
+    document.getElementById("headline").innerHTML = `<span class="fail">✗ 解析失败</span> —— ${e.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
