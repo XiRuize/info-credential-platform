@@ -14,3 +14,5 @@ product/data/
 # 系统
 Thumbs.db
 desktop.ini
+.venv/
+.DS_Store
