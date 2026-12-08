@@ -33,12 +33,56 @@
     },
     "capture_context": {
       "type": "object",
-      "description": "采集上下文：出口、代理标识、浏览器在场记录等；浏览器档必须含人工在场记录",
+      "description": "采集上下文：出口、连接证据（借鉴 dataroom meta.json 口径）、浏览器在场记录等；浏览器档必须含人工在场记录",
       "properties": {
         "operator_present": { "type": "boolean" },
         "egress": { "type": "string" },
         "user_agent": { "type": "string" },
-        "notes": { "type": "string" }
+        "notes": { "type": "string" },
+        "http_status": {
+          "type": "integer",
+          "description": "HTTP 状态码（抓取证据）"
+        },
+        "final_url": {
+          "type": "string",
+          "description": "重定向后的最终 URL"
+        },
+        "redirects": {
+          "type": "array",
+          "description": "重定向链 [{code, url}]",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "integer" },
+              "url": { "type": "string" }
+            },
+            "required": ["code", "url"]
+          }
+        },
+        "duration_sec": {
+          "type": "number",
+          "description": "抓取耗时（秒）"
+        },
+        "tls": {
+          "oneOf": [
+            { "type": "null", "description": "http 连接：明文，无 TLS 证据（明示缺失）" },
+            {
+              "type": "object",
+              "description": "TLS 叶证书证据（默认上下文已过链校验）",
+              "properties": {
+                "verified": { "type": "boolean" },
+                "leaf_sha256": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "subject": { "type": "string" },
+                "issuer": { "type": "string" },
+                "not_after": { "type": ["string", "null"] }
+              },
+              "required": ["verified", "leaf_sha256"]
+            }
+          ]
+        }
       }
     },
     "degradation": {
