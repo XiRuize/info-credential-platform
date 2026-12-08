@@ -137,6 +137,10 @@ class NormalizeService:
             if doc.get(key) is not None:
                 payload[key] = doc[key]
                 break
+        # 提及字段透传（B3 实体解析的结构化输入；名字原文形态不在此层改写）
+        for key in ("buyer", "winner", "supplier", "contractor"):
+            if doc.get(key) is not None:
+                payload[key] = doc[key]
         if doc.get("amount") is not None:
             currency = doc.get("currency", "USD")
             decimals = MINOR_UNITS.get(currency, 2)

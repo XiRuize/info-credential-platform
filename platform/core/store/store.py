@@ -67,6 +67,17 @@ CREATE TABLE IF NOT EXISTS object_provenance (
     created_at    TEXT NOT NULL,
     PRIMARY KEY (obj_id, version, snapshot_hash)
 );
+CREATE TABLE IF NOT EXISTS object_links (
+    src_obj_id  TEXT NOT NULL,              -- 提及方（如 tender）
+    src_version INTEGER NOT NULL,
+    role        TEXT NOT NULL,              -- 提及角色：buyer/winner/supplier/contractor
+    dst_obj_id  TEXT NOT NULL,              -- 被提及实体（type=entity）
+    dst_version INTEGER NOT NULL,
+    alias_used  TEXT NOT NULL,              -- 原文里的名字形态（未规范化）
+    match_kind  TEXT NOT NULL CHECK (match_kind IN ('exact','review')),
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (src_obj_id, src_version, role, alias_used, dst_obj_id)
+);
 """
 
 
@@ -230,6 +241,38 @@ class Store:
         out["payload"] = json.loads(out["payload"])
         out["koujing"] = json.loads(out["koujing"]) if out["koujing"] else None
         return out
+
+    def add_link(self, src_obj_id: str, src_version: int, role: str,
+                 dst_obj_id: str, dst_version: int, alias_used: str, match_kind: str) -> None:
+        """登记对象间提及关系（B3 实体解析层调用）。同键重复幂等。"""
+        with self._lock, self._tx():
+            self._conn.execute(
+                "INSERT OR IGNORE INTO object_links"
+                " (src_obj_id, src_version, role, dst_obj_id, dst_version, alias_used, match_kind, created_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (src_obj_id, src_version, role, dst_obj_id, dst_version, alias_used, match_kind, _utc()),
+            )
+            self._audit("link.add", {"src": src_obj_id, "role": role, "dst": dst_obj_id,
+                                     "match": match_kind})
+
+    def get_links(self, *, src_obj_id: str | None = None,
+                  dst_obj_id: str | None = None) -> list[dict[str, Any]]:
+        """按提及方或被提及方查链接（至少给一个方向）。"""
+        if src_obj_id is None and dst_obj_id is None:
+            raise ValueError("src_obj_id / dst_obj_id 至少指定一个")
+        keys = ["src_obj_id", "src_version", "role", "dst_obj_id", "dst_version",
+                "alias_used", "match_kind", "created_at"]
+        if src_obj_id is not None:
+            rows = self._conn.execute(
+                "SELECT src_obj_id, src_version, role, dst_obj_id, dst_version, alias_used,"
+                " match_kind, created_at FROM object_links WHERE src_obj_id = ?", (src_obj_id,)
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT src_obj_id, src_version, role, dst_obj_id, dst_version, alias_used,"
+                " match_kind, created_at FROM object_links WHERE dst_obj_id = ?", (dst_obj_id,)
+            ).fetchall()
+        return [dict(zip(keys, r)) for r in rows]
 
     # ------------------------------------------------------------------
     # 链区（只追加）
