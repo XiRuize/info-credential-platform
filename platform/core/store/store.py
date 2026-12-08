@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS object_links (
     dst_obj_id  TEXT NOT NULL,              -- 被提及实体（type=entity）
     dst_version INTEGER NOT NULL,
     alias_used  TEXT NOT NULL,              -- 原文里的名字形态（未规范化）
-    match_kind  TEXT NOT NULL CHECK (match_kind IN ('exact','review')),
+    match_kind  TEXT NOT NULL CHECK (match_kind IN ('exact','review','group')),
     created_at  TEXT NOT NULL,
     PRIMARY KEY (src_obj_id, src_version, role, alias_used, dst_obj_id)
 );

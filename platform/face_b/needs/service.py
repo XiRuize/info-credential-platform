@@ -1,4 +1,4 @@
-"""B4 需求映射服务 —— 实体（B3 产物）× 标的板块 → 产品线强度 + 敞口区间。
+"""B4 需求映射服务 —— 实体/集团 × 标的板块 → 产品线强度 + 敞口区间。
 
 事实与估算严格分离（老管线设计约束，移植）：
 - 板块、金额取自标的 payload（事实，L2 已上链）；板块归类器是确定性关键词匹配（可复算）；
@@ -7,7 +7,8 @@
 - 多币种不折算：敞口按币种分组各自成区间（不发明汇率——G3 口径：敞口只能排序，不能做授信）；
 - cash_mgmt 系数为 (0,0)：不折金额、按项目数定性 → 敞口输出空列表（与 basis 文本一致）。
 
-实体 → 标的的关联走 B3 的 object_links（dst=entity），所以本服务是 B3 的下游消费方。
+实体 → 标的的关联走 B3 的 object_links（dst=entity）；集团聚合走 B3.5 的 member_of 链接
+（成员实体的标的全部收拢到集团，去重后聚合——集团层不改变成员层的写法级证据）。
 """
 
 from __future__ import annotations
@@ -25,10 +26,27 @@ class NeedsService:
 
     # ------------------------------------------------------------------
     def needs_for_entity(self, entity_id: str) -> dict[str, Any]:
-        """对单个实体做需求映射。"""
+        """对单个（成员层）实体做需求映射。"""
         entity = self.store.get_object(entity_id)
-        links = self.store.get_links(dst_obj_id=entity_id)
+        tender_ids = sorted({l["src_obj_id"] for l in self.store.get_links(dst_obj_id=entity_id)})
+        return self._compute(entity, tender_ids)
 
+    def needs_for_group(self, group_entity_id: str) -> dict[str, Any]:
+        """对集团实体做需求映射：聚合全部成员实体的标的（去重）+ 集团直属标的。"""
+        group = self.store.get_object(group_entity_id)
+        if group["payload"].get("entity_kind") != "group":
+            raise ValueError(f"不是集团实体: {group_entity_id}")
+        # 集团直属标的（直连提及，排除 member_of——那是成员实体不是标的）+ 成员标的
+        tender_ids = {l["src_obj_id"] for l in self.store.get_links(dst_obj_id=group_entity_id)
+                      if l["role"] != "member_of"}
+        for l in self.store.get_links(dst_obj_id=group_entity_id):
+            if l["role"] == "member_of":
+                for ml in self.store.get_links(dst_obj_id=l["src_obj_id"]):
+                    tender_ids.add(ml["src_obj_id"])
+        return self._compute(group, sorted(tender_ids))
+
+    # ------------------------------------------------------------------
+    def _compute(self, subject: dict[str, Any], tender_ids: list[str]) -> dict[str, Any]:
         weight: dict[str, int] = {}
         sector_counts: dict[str, int] = {}
         unclassified = 0
@@ -37,12 +55,12 @@ class NeedsService:
         amounts_by_ccy: dict[str, int] = {}
         tenders: list[dict[str, Any]] = []
 
-        for link in links:
-            tender = self.store.get_object(link["src_obj_id"])
+        for tid in tender_ids:
+            tender = self.store.get_object(tid)
             payload = tender["payload"]
             sector = classify_sector(payload.get("title", ""))
             tenders.append({"obj_id": tender["obj_id"], "version": tender["version"],
-                            "sector": sector, "alias_used": link["alias_used"]})
+                            "sector": sector})
             if sector:
                 sector_counts[sector] = sector_counts.get(sector, 0) + 1
             else:
@@ -99,9 +117,10 @@ class NeedsService:
             })
 
         return {
-            "entity_id": entity_id,
-            "entity_version": entity["version"],
-            "canonical_name": entity["payload"]["canonical_name"],
+            "entity_id": subject["obj_id"],
+            "entity_version": subject["version"],
+            "canonical_name": subject["payload"]["canonical_name"],
+            "entity_kind": subject["payload"].get("entity_kind", "operating"),
             "sector_counts": dict(sorted(sector_counts.items())),
             "unclassified": unclassified,
             "amount_missing": amount_missing,

@@ -111,24 +111,32 @@ def main() -> None:
     print(f"[B3] 实体数={len(ents)}  合并升版本事件={merge_events}  "
           f"复核队列={len(resolver.review_queue)}")
 
-    # 对照真值：集团归属（G2：15 个主体）vs 解析出的实体聚类（按 winner 归一形态）
-    truth_groups = defaultdict(set)
-    for rec in rows:
-        g, w = txt(rec.get("集团归属")), txt(rec.get("合约方（签约主体）"))
+    # ---------- B3.5 集团层（真值 = 台账「集团归属」列） ----------
+    from face_b.entity.groups import GroupRegistryService
+    from face_b.entity.rules import normalize_name as _nn
+    reg: dict[str, set[str]] = {}
+    for rec_row in rows:
+        g, w = txt(rec_row.get("集团归属")), txt(rec_row.get("合约方（签约主体）"))
         if g and w:
-            truth_groups[g].add(normalize_name(w))
-    n_truth_names = sum(len(v) for v in truth_groups.values())
-    print(f"[真值] 集团归属 {len(truth_groups)} 家 × 不同写法 {n_truth_names} 个")
-    for g, names in sorted(truth_groups.items(), key=lambda kv: -len(kv[1]))[:8]:
-        print(f"       {g}: {len(names)} 种写法 → e.g. {sorted(names)[:3]}")
+            reg.setdefault(g, set()).add(w)
+    register = {"groups": [{"group": g, "members": sorted(members)}
+                           for g, members in sorted(reg.items())]}
+    grp_svc = GroupRegistryService(store, resolver)
+    grec = grp_svc.ingest_and_build(register)
+    groups_n = len(grp_svc._group_index)
+    print(f"[B3.5] 集团实体={groups_n}  新建={grec['created']}  "
+          f"成员链接={grec['member_links']}  未命中别名={len(grec['unresolved'])}")
+    if grec["unresolved"]:
+        for u in grec["unresolved"][:5]:
+            print(f"       未命中: {u['group']} ← {u['alias']}")
 
-    # ---------- B4 抽样（按标的数取前 3 个实体） ----------
+    # ---------- B4 抽样（集团层聚合，按标的数取前 3 家集团） ----------
     needs = NeedsService(store)
-    ent_counts = Counter(l["dst_obj_id"]
-                         for tid in tender_ids for l in store.get_links(src_obj_id=tid))
-    for ent_id, _c in ent_counts.most_common(3):
-        out = needs.needs_for_entity(ent_id)
-        print(f"[B4] {out['canonical_name']}: 标的×{len(out['tenders'])} "
+    gids = sorted(grp_svc._group_index.items(),
+                  key=lambda kv: -len(needs.needs_for_group(kv[1])["tenders"]))
+    for gname, gid in gids[:3]:
+        out = needs.needs_for_group(gid)
+        print(f"[B4·集团] {out['canonical_name']}: 标的×{len(out['tenders'])} "
               f"板块={out['sector_counts']} 未分类={out['unclassified']} "
               f"缺金额={out['amount_missing']}")
         for n in out["needs"][:4]:
