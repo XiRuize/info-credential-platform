@@ -3,8 +3,13 @@
 __pycache__/
 *.pyc
 
-# 构建产物（由 product/build_entities.py 生成，不入库）
+# 构建产物（由 product/build_entities.py 生成，含台账派生数据，不入库）
+# 注意：product/web/index.html 是内联数据的单文件 demo，作为交付物保留跟踪，
+# 重跑 build_entities.py 后需一并提交改动——不要加进本文件。
 product/data/
+
+# 本地工具与代理身份配置
+.gh/
 
 # 隐私与凭证
 .env
