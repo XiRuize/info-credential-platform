@@ -1,15 +1,30 @@
+# 临时工作目录（整理过程中的旧快照、草稿、测试临时文件；可清理）
+临时工作目录/
+
 # 预览与临时产物
-.preview/
 __pycache__/
 *.pyc
 
-# 构建产物（由 product/build_entities.py 生成，含台账派生数据，不入库）
-# 注意：product/web/index.html 是内联数据的单文件 demo，作为交付物保留跟踪，
+# 构建产物（由 数据分析模块/product_builders/build_entities.py 生成，含台账派生数据，不入库）
+# 注意：前端模块/v0_demo/index.html 是内联数据的单文件 demo，作为交付物保留跟踪，
 # 重跑 build_entities.py 后需一并提交改动——不要加进本文件。
-product/data/
+数据分析模块/data/
 
 # 本地工具与代理身份配置
 .gh/
+.gh-home/
+.git-home/
+
+# v4 数据平台：采集原文、缓存、SQLite 库与导出快照不入库（只跟踪代码、schema 与文档）
+数据存储模块/raw/
+数据存储模块/cache/
+数据存储模块/exports/
+数据存储模块/database/*.sqlite3*
+数据存储模块/database/*.json
+数据存储模块/database/build.log
+数据存储模块/legacy_v3/*.sqlite3*
+数据存储模块/legacy_v3/*.sqlite3-wal
+数据存储模块/legacy_v3/*.sqlite3-shm
 
 # 隐私与凭证
 .env

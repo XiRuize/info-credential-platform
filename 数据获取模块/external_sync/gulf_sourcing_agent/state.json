@@ -1,0 +1,1593 @@
+{
+ "generated_at": "2026-12-17T12:37:47+08:00",
+ "source_root": "C:\\Users\\生升\\Documents\\deepseek-harness\\default-workspace\\gulf-sourcing-agent",
+ "git": {
+  "head": "c57ddbec88e879c850356d2fc3ba8d23c6e37586",
+  "last_commit": "2026-12-17 12:37 c57ddbe feat(P1 数据): 剔除 ST/退市风险公司（清理 23 家）+ cninfo 公告扩充至 7,830 条",
+  "branch": "main",
+  "dirty": false
+ },
+ "stats": {
+  "files": 312,
+  "bytes": 111833667
+ },
+ "sqlite": {
+  "path": "data/gulf_sourcing.sqlite3",
+  "size": 81809408,
+  "sha256": "ce911cb79b26da6e1b759de4fed20a4458533f7bc7e338a4c3ee268793e1207b",
+  "mtime": "2026-12-17T12:36:36+08:00"
+ },
+ "files": {
+  ".env": {
+   "size": 207,
+   "mtime": "2026-12-14T14:57:17+08:00",
+   "sha256": "f9f41a3e7f7cae5c85ebbd5d62ffc46aca987826098a4440cd8963004748b2c2"
+  },
+  ".env.example": {
+   "size": 1449,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "f036962116d4130f295fd6d46709106f77ae896398c627a2230fce5355f14ae9"
+  },
+  ".github/workflows/tests.yml": {
+   "size": 525,
+   "mtime": "2026-12-16T15:56:02+08:00",
+   "sha256": "a738974efdfe53d59384c6ac885ed5b08133456f723c79fa18b0832c590d275c"
+  },
+  ".gitignore": {
+   "size": 793,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "97192822c865a9f36cfc4e68217a446800a8c8633b314f8677d40af724f84569"
+  },
+  "bench/fixtures/suppliers_v1.json": {
+   "size": 1785,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "29e32f24d0703dd83704cd113b205956c49c223a1c611e5e9a582c16c07505f5"
+  },
+  "bench/fixtures/suppliers_v2.json": {
+   "size": 4167,
+   "mtime": "2026-12-16T15:47:14+08:00",
+   "sha256": "d4211a5a26d5de2cbc0797e7c4b254e93ba4fb79d0989df907504a31ee4344fe"
+  },
+  "bench/match_eval_v1.json": {
+   "size": 1165,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "74f60f5a5f0ac43a1eeb05de664048f4436b7b49ff3365fb9df848cba337ab2d"
+  },
+  "bench/match_eval_v2.json": {
+   "size": 7223,
+   "mtime": "2026-12-16T15:48:31+08:00",
+   "sha256": "b9ef6155336737a1908c028135d0344f1d46870c328644c2650550e199537a8a"
+  },
+  "bench/scenarios/mvs-8504-demo.json": {
+   "size": 1886,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "025305937c13d0a0be7df239aa2ead416a30e3b954dd98f00a17ae996f469f11"
+  },
+  "bench/snapshots/aeo-demo-synthetic.csv": {
+   "size": 190,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "e9de6f3e87aa3d21d1627c0f7199b031c57ad524f35043573050a573bd061a13"
+  },
+  "bench/snapshots/certs-demo-synthetic.csv": {
+   "size": 250,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a40995dc88f17d5a2764f46ceb658f5942ca956813d19f8802f19e7ddaf17e34"
+  },
+  "collab/discussions/2026-12-14_下一步方向.md": {
+   "size": 3823,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "081c48ee55d723a7f5ce10fe946da5902cbf74833ee9ed27c9f23debe7bf013d"
+  },
+  "collab/discussions/2026-12-14_下一步方向_gemini.md": {
+   "size": 3552,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "3b050575f376e6fe8ebc2b104234d0e5f7f0def4187fe6ce78d618e8fc574468"
+  },
+  "collab/discussions/2026-12-16_圆桌_claude-opus-5-5.md": {
+   "size": 0,
+   "mtime": "2026-12-16T15:40:50+08:00",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collab/discussions/2026-12-16_圆桌_gemini-4-argon.md": {
+   "size": 4862,
+   "mtime": "2026-12-16T15:35:16+08:00",
+   "sha256": "cac701d8fb7d1285a862d2c906b1ac01f5aafbe78c17220bbc82e7b03ce43916"
+  },
+  "collab/discussions/2026-12-16_圆桌_gpt-6.2-astra.md": {
+   "size": 2279,
+   "mtime": "2026-12-16T15:35:39+08:00",
+   "sha256": "f66a3db97d6ba2f68b00e9ffa9e722a6bebd3155f255aa34d0196260454c1d93"
+  },
+  "collab/discussions/2026-12-16_圆桌_gpt-6.2-sol.md": {
+   "size": 2430,
+   "mtime": "2026-12-16T15:41:13+08:00",
+   "sha256": "d4fc2a0808bb5a4a4cc7c0fc8d450448d2eab2990c09e8fc155ef3341914f515"
+  },
+  "collab/discussions/2026-12-16_数据圆桌_gemini-4-argon.md": {
+   "size": 7655,
+   "mtime": "2026-12-16T16:25:28+08:00",
+   "sha256": "217c5dd6b8c44a8fd7f4bd62a8b3e567557cd9ae0434dd212b35c7ad46b60f9a"
+  },
+  "collab/discussions/2026-12-16_数据圆桌_gpt-6.2-astra.md": {
+   "size": 3230,
+   "mtime": "2026-12-16T16:25:59+08:00",
+   "sha256": "89bd90eaa11d36b7e9b972764c7286890a04f2df658f59aa2bf93c4ab97367bb"
+  },
+  "collab/discussions/2026-12-16_数据圆桌_gpt-6.2-sol.md": {
+   "size": 3063,
+   "mtime": "2026-12-16T16:26:23+08:00",
+   "sha256": "c38d36854a9321145d86fb186d13cd13c8ebe62431aad0c1f4925ed086bc5493"
+  },
+  "collab/ledger.md": {
+   "size": 32063,
+   "mtime": "2026-12-17T12:37:05+08:00",
+   "sha256": "32b9edfda48adacbdde40bbfd11906122bb384fc2759e38707c53349477d4864"
+  },
+  "collab/patches/20261214_153341_pipeline-verify-aeo-batc/001_aeo_batch.py": {
+   "size": 5323,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "5fc289f8562754aea16a39d8d59b22c5977997dd5f6fa951bd2b2966a6fb484e"
+  },
+  "collab/patches/20261214_153341_pipeline-verify-aeo-batc/meta.json": {
+   "size": 1626,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "c002329086101d6602004794fe5e6f9176895f72094947f535151a2d6a9fd0ef"
+  },
+  "collab/patches/20261214_155748_pipeline-verify-cert-bat/001_cert_batch.py": {
+   "size": 6899,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "452ea54622e67298a963871954d7511a10d65585204edeadd24fc48ee932dc0d"
+  },
+  "collab/patches/20261214_155748_pipeline-verify-cert-bat/meta.json": {
+   "size": 1956,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "74d7c40d381be189a512b128aec08220d8320e589fda1f01f4238c9a7605ea59"
+  },
+  "collab/patches/20261214_162411_tools-validate-hs-mappin/001_validate_hs_mapping.py": {
+   "size": 6680,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "e6c3b3d3858453e73b730f0bc230e6d22bfa013da6f1e8f54e03dd5ac1532be8"
+  },
+  "collab/patches/20261214_162411_tools-validate-hs-mappin/meta.json": {
+   "size": 1859,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "171d86b43bb4a1bf30cbf37514d0ad2504643985da8a9d4d64f868e7acc913cf"
+  },
+  "collab/patches/20261214_165836_data-sources-comtrade-fe/RAW_UNPARSED.txt": {
+   "size": 15643,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a856deccc3a23555a74fae39a9b4b83c1fc12dd239ab5053e5028f9698bd3983"
+  },
+  "collab/patches/20261214_165931_data-sources-comtrade-fe/001_fetch_trade.py": {
+   "size": 7461,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "ef1583ce0c41c952ee0cabd3b2c1040af5b908f29c19a5696fb67c3d13479498"
+  },
+  "collab/patches/20261214_165931_data-sources-comtrade-fe/meta.json": {
+   "size": 3187,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "6467a0acb6c131eec6ecdc8064c8ae5e7b51280fba5b957cb061502368ced97e"
+  },
+  "collab/patches/20261214_171340_data-load-dataroom-py-da/RAW_UNPARSED.txt": {
+   "size": 15831,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "7c3b169a6718db7990ac9bf2e10e72704a6f26c2e7acad746521c56cf4de2147"
+  },
+  "collab/patches/20261214_171619_data-load-dataroom-py-te/001_load_dataroom.py": {
+   "size": 4875,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "896d603c706cfedabcf0bbb1a7cdd6350376c6d2f0c268dff931bd21fff94e1d"
+  },
+  "collab/patches/20261214_171619_data-load-dataroom-py-te/meta.json": {
+   "size": 1641,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "87649a1e357da9fa75a592815c3f8b2527335598ee9f25f8894973487f32c65a"
+  },
+  "collab/patches/20261214_172446_pipeline-tender-deadline/001_deadline.py": {
+   "size": 3770,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "6bb48d172cf8e4a8d0d237dcf4636f2a7ce5a0d6a6cf4ef03ba8d16e8887ab47"
+  },
+  "collab/patches/20261214_172446_pipeline-tender-deadline/meta.json": {
+   "size": 2624,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "7d35a0fe1a6814b4c6bcf67f51d28c51460f97533c7833888c5b27a91e9f9f86"
+  },
+  "collab/patches/20261214_173738_pipeline-tender-watch-py/001_watch.py": {
+   "size": 3459,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "24ea594db54caaa9ed7127fcf97efc748743713bd66203f4d1b8898ae075cdb6"
+  },
+  "collab/patches/20261214_173738_pipeline-tender-watch-py/meta.json": {
+   "size": 2692,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "146522bf3d4efdfa4c841a07aef6b66ce372ca705b55877f0c23014920585d5e"
+  },
+  "collab/patches/20261215_145445_data-sources-worldbank-a/001_adapter.py": {
+   "size": 8253,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "1aafbde9dbd9aa03e2a8e8e824718226ddcde67e5adb262cbc8d9dba6609b290"
+  },
+  "collab/patches/20261215_145445_data-sources-worldbank-a/meta.json": {
+   "size": 2426,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "1a1a4b09742e3bc3ac4bc4228520ece119bc15871226598f15988fe0359cb71e"
+  },
+  "collab/patches/20261215_151330_pipeline-match-engine-py/001_engine.py": {
+   "size": 7901,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "cc68855904f5859915b50d14f97e84cc75b6a4915db521308a407276ca1d3418"
+  },
+  "collab/patches/20261215_151330_pipeline-match-engine-py/meta.json": {
+   "size": 1251,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "a4ef3738a77a9f73f7b1d1dc299c56d4751ccb23e64761c1a0e442da60d32e68"
+  },
+  "collab/patches/20261215_151422_tools-run-daily-py-sched/001_run_daily.py": {
+   "size": 5864,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "44d9f829e9bd8eebd6bb9e6ce4cdbc555f7de0c5aa6ea86bfbf7193a583d3218"
+  },
+  "collab/patches/20261215_151422_tools-run-daily-py-sched/meta.json": {
+   "size": 939,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "992453a89539ec04052ce275e772bb22902bcde8f55720f176a4768fea1fc10c"
+  },
+  "collab/patches/20261215_161212_pipeline-resolve-loader/001_loader.py": {
+   "size": 6227,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "dfab5a973b63b0dae5e9fd977ded0a0588e0148e655f0558eaf4f16c2ab1bcc1"
+  },
+  "collab/patches/20261215_161212_pipeline-resolve-loader/meta.json": {
+   "size": 2832,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "7d3a13bc5c610a21fac72cfac200e727843aa1f631a10aac28710fea9e381620"
+  },
+  "collab/patches/20261215_162059_tools-eval-match-py-CLI/001_eval_match.py": {
+   "size": 8039,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "32d0eac4b39b19f410a639b2b6c5cfe8dc20e093a229b538783e8450fba769ba"
+  },
+  "collab/patches/20261215_162059_tools-eval-match-py-CLI/meta.json": {
+   "size": 2376,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "d4c865b592103a93e614e92a4e5a2a4a483de74a403963fe95f57e6fc8d0df7f"
+  },
+  "collab/patches/20261215_162150_pipeline-resolve-loader/001_loader.py": {
+   "size": 9641,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "59f69f6a7df07a5c02b843ad96ef85dffa778431cd91b6c058349f26b3b4de9c"
+  },
+  "collab/patches/20261215_162150_pipeline-resolve-loader/meta.json": {
+   "size": 2678,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "f944fab80bbcdee62f0fcd9b632e44cec2fff4154e2dd8e423b68eae67707ba3"
+  },
+  "collab/patches/20261215_162239_pipeline-match-recall-py/001_recall.py": {
+   "size": 5128,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "9938dc5d1862c7bf627f6fad07ce69fa3aa3851a5bd633455d99803f95f30483"
+  },
+  "collab/patches/20261215_162239_pipeline-match-recall-py/meta.json": {
+   "size": 790,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "88b1ed9f0dcf27e6721d08d0861d8f08ff95a6b7b28aa5f9132403523205f500"
+  },
+  "collab/patches/20261215_162331_pipeline-match-engine-v2/001_engine_v2.py": {
+   "size": 10061,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "292ca756184087526c99b09a5ee182105b086126d35804f6aeae7ed0d2204310"
+  },
+  "collab/patches/20261215_162331_pipeline-match-engine-v2/meta.json": {
+   "size": 950,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "79c1c5e836e8521a546f818fbd6516d304d7bc9d4bc35286d7399c0ed2d139b3"
+  },
+  "collab/patches/20261216_154548_pipeline-match-engine-v2/001_engine_v2.py": {
+   "size": 11587,
+   "mtime": "2026-12-16T15:45:48+08:00",
+   "sha256": "97b1ef8ad424e56c8217801a6b2b8c5ede115190ab462112294bb9452458d0f8"
+  },
+  "collab/patches/20261216_154548_pipeline-match-engine-v2/meta.json": {
+   "size": 1747,
+   "mtime": "2026-12-16T15:45:48+08:00",
+   "sha256": "f68452e81bd7b48fe610f656ae91601535c0888738331d43be76e1ca48ff433a"
+  },
+  "collab/patches/20261216_154800_tools-eval-match-py-engi/001_eval_match.py": {
+   "size": 8701,
+   "mtime": "2026-12-16T15:50:43+08:00",
+   "sha256": "dc2ba523963957f62ffee5ea59560853362b61ab5ad78ad80cb0ce1337792d17"
+  },
+  "collab/patches/20261216_154800_tools-eval-match-py-engi/meta.json": {
+   "size": 890,
+   "mtime": "2026-12-16T15:50:43+08:00",
+   "sha256": "ea4424a33316b1ec1eea19ce824f5cbe05e91712ebd3956b62b54f18de46c389"
+  },
+  "collab/patches/20261216_154938_pipeline-match-engine-v2/001_engine_v2.py": {
+   "size": 12126,
+   "mtime": "2026-12-16T15:49:38+08:00",
+   "sha256": "823372c825418abb4f7c10810d1450d051a072d0051207d2b545432783e02936"
+  },
+  "collab/patches/20261216_154938_pipeline-match-engine-v2/meta.json": {
+   "size": 1513,
+   "mtime": "2026-12-16T15:49:38+08:00",
+   "sha256": "c272fda7a3e944197a963d09743f09e4cee5f2902a1afe47798c7ff802530038"
+  },
+  "collab/patches/20261216_155229_pipeline-match-engine-v2/001_engine_v2.py": {
+   "size": 12565,
+   "mtime": "2026-12-16T15:52:29+08:00",
+   "sha256": "fc0ceba18096c010b09a512648c794d9367483800b2860d0c7fad24f0b788466"
+  },
+  "collab/patches/20261216_155229_pipeline-match-engine-v2/meta.json": {
+   "size": 1416,
+   "mtime": "2026-12-16T15:52:29+08:00",
+   "sha256": "9c5cb3480cb6a245c0a22f5807f3be32b08a5c0136a3f533302b4ffe7128b4c3"
+  },
+  "collab/patches/20261216_155422_pipeline-resolve-track-r/001_track_record.py": {
+   "size": 4887,
+   "mtime": "2026-12-16T15:54:22+08:00",
+   "sha256": "9e00defdc79f8c4eddd374cbf39f3b93d11e428f8fec24cb5e9895448928ec4a"
+  },
+  "collab/patches/20261216_155422_pipeline-resolve-track-r/meta.json": {
+   "size": 2287,
+   "mtime": "2026-12-16T15:54:22+08:00",
+   "sha256": "0d7879c207c8aeef21d72513177a91c0c01ec7a72e0c86fe5ec67e8ff251b436"
+  },
+  "collab/patches/20261216_155503_tools-match-suppliers-py/001_match_suppliers.py": {
+   "size": 2747,
+   "mtime": "2026-12-16T15:55:03+08:00",
+   "sha256": "420db9c1abb2b27021928d9717352766cfcd8f7f4efdcfb67d8122f7fe4acbc9"
+  },
+  "collab/patches/20261216_155503_tools-match-suppliers-py/meta.json": {
+   "size": 1740,
+   "mtime": "2026-12-16T15:55:03+08:00",
+   "sha256": "fb39a2293b918ca214b123be4417618077ac917d149776f19243c8c9da83660e"
+  },
+  "collab/patches/20261216_155541_tools-run-daily-py-main/001_run_daily.py": {
+   "size": 6174,
+   "mtime": "2026-12-16T15:55:41+08:00",
+   "sha256": "ecba40c9d1a7ef752fd9eb7af8b2a9fd927fdbc4659482cc0546013ffe93add8"
+  },
+  "collab/patches/20261216_155541_tools-run-daily-py-main/meta.json": {
+   "size": 746,
+   "mtime": "2026-12-16T15:55:41+08:00",
+   "sha256": "5c9e4c80affd49762ec26e50797ccec7828d69b8539bbb28f4e79734aede8182"
+  },
+  "collab/patches/20261216_163035_data-sources-cninfo-adap/001_adapter.py": {
+   "size": 7132,
+   "mtime": "2026-12-16T16:30:35+08:00",
+   "sha256": "223a7100f2b7abe3f6bd79f42f6caa294aec400bcc417f659dcb5b7bb82090d1"
+  },
+  "collab/patches/20261216_163035_data-sources-cninfo-adap/meta.json": {
+   "size": 1930,
+   "mtime": "2026-12-16T16:30:35+08:00",
+   "sha256": "33351207673c3cce5e4e14c2c25d1b5ffd4bd880824500e4c9980383272ac949"
+  },
+  "collab/patches/20261216_163313_data-sources-ted-adapter/001_adapter.py": {
+   "size": 10191,
+   "mtime": "2026-12-16T16:33:13+08:00",
+   "sha256": "052d13d437349c2b3d547209dc6594d1dcf6639d467889aa3686285a482aaf3d"
+  },
+  "collab/patches/20261216_163313_data-sources-ted-adapter/meta.json": {
+   "size": 3486,
+   "mtime": "2026-12-16T16:33:13+08:00",
+   "sha256": "11de4ee0fb445e83c1c8a290ba5696d940082fb8d94c1618a6f130a3279c4f37"
+  },
+  "collab/patches/20261216_164024_pipeline-resolve-listed/001_listed_link.py": {
+   "size": 4766,
+   "mtime": "2026-12-16T16:40:24+08:00",
+   "sha256": "b3bb203259421a6df9eb16ebe86b1508183f47f241b199506d05a4d0b6862378"
+  },
+  "collab/patches/20261216_164024_pipeline-resolve-listed/meta.json": {
+   "size": 1804,
+   "mtime": "2026-12-16T16:40:24+08:00",
+   "sha256": "e2e5e6d67e33b80352baa1f1370197b6cf724fa62dd2ef8ae3425ace2859de3c"
+  },
+  "collab/patches/20261216_164242_data-sources-un-sanction/001_adapter.py": {
+   "size": 7027,
+   "mtime": "2026-12-16T16:42:42+08:00",
+   "sha256": "ea1d0b64bb791fcb4a70bb1115351a4734300fae0a8eb2ebc79a1b05f5d574a9"
+  },
+  "collab/patches/20261216_164242_data-sources-un-sanction/meta.json": {
+   "size": 2351,
+   "mtime": "2026-12-16T16:42:42+08:00",
+   "sha256": "b06ccb315f69ba323d1b72b9d9ec73599e1fbfca81369181be23114952306b20"
+  },
+  "collab/patches/20261216_164500_data-sources-comtrade-ad/001_adapter.py": {
+   "size": 7179,
+   "mtime": "2026-12-16T16:45:00+08:00",
+   "sha256": "d6b2b6ca2a4cefea71e94bb5b97c90efccad785e322a6392b96b1389fea822cf"
+  },
+  "collab/patches/20261216_164500_data-sources-comtrade-ad/meta.json": {
+   "size": 2325,
+   "mtime": "2026-12-16T16:45:00+08:00",
+   "sha256": "14b67e78ed291424cc51e8f8b528f9c2555fe54b2c11d67c33ec95a8cf8aafc4"
+  },
+  "collab/patches/20261217_122458_pipeline-verify-sanction/001_sanctions.py": {
+   "size": 3759,
+   "mtime": "2026-12-17T12:24:58+08:00",
+   "sha256": "4d67ec5b3f15bbd35189899352f345772041a5500667366db2730ac2b9cb22e1"
+  },
+  "collab/patches/20261217_122458_pipeline-verify-sanction/meta.json": {
+   "size": 1923,
+   "mtime": "2026-12-17T12:24:58+08:00",
+   "sha256": "fb3744a266c61b34568745a50ab24b612b2f56a65296a00320a8d25902cc0920"
+  },
+  "collab/patches/20261217_122723_data-sources-cninfo-anno/001_announcement_adapter.py": {
+   "size": 11348,
+   "mtime": "2026-12-17T12:27:23+08:00",
+   "sha256": "bfdb698e3524d946f77d20a271640b9b76c9e889796317d6b04d11e8487ed7ed"
+  },
+  "collab/patches/20261217_122723_data-sources-cninfo-anno/meta.json": {
+   "size": 2932,
+   "mtime": "2026-12-17T12:27:23+08:00",
+   "sha256": "f544823dafefd52075f4f664faf0351476c0f95a35a3251ae5ef0a450062a5eb"
+  },
+  "collab/patches/20261217_123146_pipeline-resolve-listed/001_listed_profile.py": {
+   "size": 9776,
+   "mtime": "2026-12-17T12:31:46+08:00",
+   "sha256": "d251d5530b6aa41b3f9e51224f32e54df639709f86a8f2428262b61af89de1de"
+  },
+  "collab/patches/20261217_123146_pipeline-resolve-listed/meta.json": {
+   "size": 2900,
+   "mtime": "2026-12-17T12:31:46+08:00",
+   "sha256": "3dbe68857e2563465c448e35753dc12617da29f10c6da87b0d72bb163e21afaf"
+  },
+  "collab/patches/20261217_123529_pipeline-resolve-listed/001_listed_profile.py": {
+   "size": 11477,
+   "mtime": "2026-12-17T12:35:29+08:00",
+   "sha256": "e45ab099d89107fb475f205d1558cf23dc4bca2028902b1aa11de5feaf138765"
+  },
+  "collab/patches/20261217_123529_pipeline-resolve-listed/meta.json": {
+   "size": 1194,
+   "mtime": "2026-12-17T12:35:29+08:00",
+   "sha256": "1d6613e36ef28450b959aa29bb9fca589a2f3bbde7bd799169b06cadb1f0e507"
+  },
+  "collab/patches/20261217_engine_v2_sanctions/001_engine_v2.py": {
+   "size": 13704,
+   "mtime": "2026-12-17T12:29:43+08:00",
+   "sha256": "35e54332847a16369e2f6bc0956e843c96e678eab2a5f8e2dbea084bc591d463"
+  },
+  "collab/patches/20261217_engine_v2_sanctions/meta.json": {
+   "size": 1161,
+   "mtime": "2026-12-17T12:29:43+08:00",
+   "sha256": "345efdbd9970434b91777efa44488418f5a4ebfcce8f4266a745d5d586844099"
+  },
+  "collab/README.md": {
+   "size": 2473,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a3bcb349c1d1c8c8b0a4f4c797e9c5d144fb324e602b7f11e4915b9d10a66950"
+  },
+  "collab/reviews/2026-12-14_8504-draft-mappings_raw.md": {
+   "size": 2156,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "cffb8788e1be393586132cd0edc4e137ff60ef097db668032562322ca713a835"
+  },
+  "collab/reviews/2026-12-14_8504-draft-mappings_verdicts.md": {
+   "size": 3646,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "3dd06bfbdca525a0d9e0ba67c2492d57c20caf85c599e068f159201714a4c827"
+  },
+  "collab/reviews/2026-12-14_rules-validator_r1.json": {
+   "size": 4919,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "8ee1df43b1cfbbc877b99c9a9a0e511cc9b5edd323ff50baa40b6773c8c4a63d"
+  },
+  "collab/reviews/2026-12-14_rules-validator_r2.json": {
+   "size": 5618,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "7c5c3cf0ec552f89e5465e8e6e2b9d0cff3df078c7e5c7bb489b584f2437ccc3"
+  },
+  "collab/reviews/20261215_match_daily_gemini.json": {
+   "size": 9477,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "ef6d345257cacc799d387f1e39297ec74ca648c2b779b0b6108b696aa581e7ff"
+  },
+  "collab/reviews/20261215_match_v2_gemini.json": {
+   "size": 9887,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "0add585b6a170691885f7366454dc7111642ed5fc6aecda907acb008cc0c57c9"
+  },
+  "collab/reviews/20261215_wb_adapter_claude.json": {
+   "size": 488,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "f9aeea60200b9d001967d194cb53eebc583c9f031599452a03bd82f873a2e364"
+  },
+  "collab/reviews/20261215_wb_adapter_gpt.json": {
+   "size": 7528,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "346793805083f1df0d938efc31c8b0997009882d3a7a36828e718bb0b2a6fc02"
+  },
+  "collab/reviews/20261216_engine_v2_hard_gemini.json": {
+   "size": 14514,
+   "mtime": "2026-12-16T15:51:29+08:00",
+   "sha256": "3be17e0ee9322c167b3c9b8cb3d186b6e08d524d1683e8a836e0ac329154a8d6"
+  },
+  "collab/reviews/20261217_sanctions_gemini.json": {
+   "size": 11104,
+   "mtime": "2026-12-17T12:28:37+08:00",
+   "sha256": "fcf9053a3aa6819624b502e4be9a742877b3c6b35fcc800faea1e7f68f3a7ca8"
+  },
+  "data/dataroom/chamber_email.csv": {
+   "size": 21213,
+   "mtime": "2026-12-14T17:19:46+08:00",
+   "sha256": "1b3dd360bb8780d9923fc0671705e5f735a20ce08f01aeb44c9b79ac76db5cba"
+  },
+  "data/dataroom/company_email.csv": {
+   "size": 2812142,
+   "mtime": "2026-12-14T17:19:46+08:00",
+   "sha256": "431f7417c9e5fdbe2a33d74a4b172ae9624314c409161b7ab62baffd141116e8"
+  },
+  "data/dataroom/estimate_anchor.csv": {
+   "size": 23355,
+   "mtime": "2026-12-14T17:19:46+08:00",
+   "sha256": "c4a9d198b57c89f6f37a143f2a262147c149e7bec7265ec94da388864dadaaea"
+  },
+  "data/dataroom/manifest.json": {
+   "size": 1473,
+   "mtime": "2026-12-14T17:19:47+08:00",
+   "sha256": "8bfb3885ba3d201540f6df34a819d88f82afd304588d47b10b747badbf97a374"
+  },
+  "data/dataroom/source_portal.csv": {
+   "size": 89279,
+   "mtime": "2026-12-14T17:19:46+08:00",
+   "sha256": "c5f4905b56d986e7136596d5e31331cad69893ae3335ee1541e5876c89e715cd"
+  },
+  "data/dataroom/sovereign_channel.csv": {
+   "size": 31683,
+   "mtime": "2026-12-14T17:19:46+08:00",
+   "sha256": "fe39d95ca027a3d3bf98d3ca4eb6636acba3b0bdb05dedb77bf0fb927a78f75e"
+  },
+  "data/dataroom/tender_estimate.csv": {
+   "size": 96223,
+   "mtime": "2026-12-14T17:19:46+08:00",
+   "sha256": "96a87a1320d3690eba25f0fc09865cb85776d3e519317edf9681d4218624e26e"
+  },
+  "data/dataroom/tender_notice.csv": {
+   "size": 23468252,
+   "mtime": "2026-12-14T17:19:46+08:00",
+   "sha256": "4d89a67b6f9692c49f07b72790eed210843c58e91c828cd91f909ca9a02c2986"
+  },
+  "data/db.py": {
+   "size": 20866,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "f1a898e7e868525aa921fa6e8f1d385ec9b01a0fe6664cd77154c829b866e974"
+  },
+  "data/gulf_sourcing.sqlite3": {
+   "size": 81809408,
+   "mtime": "2026-12-17T12:36:36+08:00",
+   "sha256": "ce911cb79b26da6e1b759de4fed20a4458533f7bc7e338a4c3ee268793e1207b"
+  },
+  "data/leads/candidate-pool-v0.csv": {
+   "size": 4911,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "f8ca183d54d1ef77456eea34df94118c37fac8c5accc831c03b77375d2d63892"
+  },
+  "data/leads/companies-gcc-v1.csv": {
+   "size": 2627,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "d1182309aab4c6135fc00827662abeca47d3139b87d276c026101b4dc340337b"
+  },
+  "data/leads/pool-v0.csv": {
+   "size": 6723,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "8e9c9d7c1d9374fe0cc0d427bd9472eb59e364a831eeeb71eeedf54c17ad1e23"
+  },
+  "data/leads/resolve-v1.json": {
+   "size": 18184,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "471da906e26244164cb4b2381b07d1043b3b9063edbc52add6ed57b3d339c610"
+  },
+  "data/leads/saudi-8544-sweep-2026-12-11.json": {
+   "size": 8064,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "8bb07f6c4fada666279d733a10e6568188f89b4ec523534f1f3b5aaf8303c69f"
+  },
+  "data/leads/sweep-gcc-v0.json": {
+   "size": 35306,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "5d3499c5dd68f3c7af4968daf6c78bd820277bd9ac36fc4f42bc65b9756aa368"
+  },
+  "data/load_dataroom.py": {
+   "size": 4875,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "896d603c706cfedabcf0bbb1a7cdd6350376c6d2f0c268dff931bd21fff94e1d"
+  },
+  "data/load_seeds.py": {
+   "size": 7100,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a39d2f58f18e245996e3000b7071d1159f7ab858ee8b6ab8133de3c60e509718"
+  },
+  "data/manifests/dataroom-2026-12-14.json": {
+   "size": 1473,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "8bfb3885ba3d201540f6df34a819d88f82afd304588d47b10b747badbf97a374"
+  },
+  "data/outreach-state/state-2026-12-14.json": {
+   "size": 69692,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "03cea393500a51882c6c1c68f9912f61b040ad807716eb7f47d7646ec04839e0"
+  },
+  "data/outreach-state/state-2026-12-15.json": {
+   "size": 62056,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "14c0bb7e0238e800f5f53710c32fa127062d0baceb16e461c91a6867a4859b1d"
+  },
+  "data/README.md": {
+   "size": 2969,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "d486488ccd1e747700a545c81f776f0ab3dc3fdeda31bf668c7330a801221588"
+  },
+  "data/schema/001_core_tables.sql": {
+   "size": 10752,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "e289c61cf14a35a588ae8f66f733126010166fcdd75591fcd8d3cefa535045ff"
+  },
+  "data/schema/002_core_tables.sqlite.sql": {
+   "size": 10733,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "ae75d168ea675091cc96a758b5df5a10a3ce064ac96a03f0634779603a2a01c3"
+  },
+  "data/schema/003_dataroom.sqlite.sql": {
+   "size": 6352,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "f413e0e3d2d55e49b9b12b609abce6d1344246b07417411f2f93f4dd9858f730"
+  },
+  "data/schema/004_entities.sqlite.sql": {
+   "size": 1459,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "c2ef1a36ce02b3af476047a223751dbb842fc3eba3d1252902eddb9aad9a4dba"
+  },
+  "data/schema/005_entity_graph_v2.sqlite.sql": {
+   "size": 1703,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "c66877c1205976e091c55bd2e656944fa7b0535015691cee96140ac7d521b08e"
+  },
+  "data/schema/006_cninfo.sqlite.sql": {
+   "size": 649,
+   "mtime": "2026-12-16T16:29:41+08:00",
+   "sha256": "41cca9958c029eb5e48a6de8476b976c0389e07169b6c059969735643fd13b5d"
+  },
+  "data/schema/007_listed_contacts.sqlite.sql": {
+   "size": 709,
+   "mtime": "2026-12-16T16:39:50+08:00",
+   "sha256": "d72c8e81cb874784dd132af4dc686cd7a049abcc400b43baa62831a91ec995bb"
+  },
+  "data/schema/008_sanctions.sqlite.sql": {
+   "size": 898,
+   "mtime": "2026-12-16T16:42:04+08:00",
+   "sha256": "12606043e57c6bfc24533b520603c826934b27fb2eb24194e94863d2b59167f9"
+  },
+  "data/schema/009_trade_flow.sqlite.sql": {
+   "size": 892,
+   "mtime": "2026-12-16T16:43:44+08:00",
+   "sha256": "55e697562bdcb0ac68945703b6b665b65ac4900a493ebcc79116c7cd238b413c"
+  },
+  "data/schema/010_cninfo_announcements.sqlite.sql": {
+   "size": 838,
+   "mtime": "2026-12-17T12:26:15+08:00",
+   "sha256": "3ba8533a9869f4e893b9c70de2cebf0054f8f410e998e2b2d8093561ebc10eae"
+  },
+  "data/schema/011_listed_profile.sqlite.sql": {
+   "size": 790,
+   "mtime": "2026-12-17T12:30:46+08:00",
+   "sha256": "e9a4c21c6a3f33276a0643ef4edfa56fea8dfd976dc96170d0f652588221b8fe"
+  },
+  "data/schema/README.md": {
+   "size": 3028,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "db6bac36ea41cc93507f55db6a3da024bbc76e77641d50561359bcd7fca7104d"
+  },
+  "data/sources/aeo/verify_company.py": {
+   "size": 5938,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "d1079211d2421bd277b676f2b0a7b745f693c52d7880a7b9b0d464ca8fa13ad1"
+  },
+  "data/sources/cninfo/__init__.py": {
+   "size": 47,
+   "mtime": "2026-12-16T16:29:48+08:00",
+   "sha256": "4c2fe21068ee137be97324b8d70de3f2d7b7202b3872b451529fe313468c54d9"
+  },
+  "data/sources/cninfo/adapter.py": {
+   "size": 7132,
+   "mtime": "2026-12-16T16:30:35+08:00",
+   "sha256": "223a7100f2b7abe3f6bd79f42f6caa294aec400bcc417f659dcb5b7bb82090d1"
+  },
+  "data/sources/cninfo/announcement_adapter.py": {
+   "size": 11348,
+   "mtime": "2026-12-17T12:27:23+08:00",
+   "sha256": "bfdb698e3524d946f77d20a271640b9b76c9e889796317d6b04d11e8487ed7ed"
+  },
+  "data/sources/comtrade/__init__.py": {
+   "size": 50,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "bb2424edbd13047fa78c1b66e27239113963a3c7a89496d2ce1391d6b5893f1a"
+  },
+  "data/sources/comtrade/adapter.py": {
+   "size": 7179,
+   "mtime": "2026-12-16T16:45:00+08:00",
+   "sha256": "d6b2b6ca2a4cefea71e94bb5b97c90efccad785e322a6392b96b1389fea822cf"
+  },
+  "data/sources/comtrade/cn-exports-to-sa-2020-2024.csv": {
+   "size": 3282,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "4c8a8c65c99c71d63ec15ad7c949b50fc65b81697675b239adaf242d2edb3c38"
+  },
+  "data/sources/comtrade/fetch_trade.py": {
+   "size": 7461,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "ef1583ce0c41c952ee0cabd3b2c1040af5b908f29c19a5696fb67c3d13479498"
+  },
+  "data/sources/comtrade/sa-imports-2020-2024.csv": {
+   "size": 23985,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "d42620d18f404e4b75fa09ac963993b21bcb2a582bd967653f41f6a0e99df78b"
+  },
+  "data/sources/dataroom/convert_xlsx.py": {
+   "size": 13933,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "694e4691e4d3c707bb73059e81324ddf94e5e703ff139f0801320b8e91b866d0"
+  },
+  "data/sources/directory/seed_8504_final.csv": {
+   "size": 31575,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "235fbbe4e74c43d71e4a421f3969b6c136751a08dbc6aa2a74ea7af824e37a60"
+  },
+  "data/sources/directory/seed_8504_transformer.csv": {
+   "size": 8830,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "dd7a9d66c8b4e0fe7784bc703aac8adeeb7cb568910147b4093b12a64e6f3610"
+  },
+  "data/sources/directory/seed_8544_cable.csv": {
+   "size": 10421,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "5aaf5628ab1f081a4f605fe64e410c971ba8989c8aa5ba568d560a65962e031c"
+  },
+  "data/sources/directory/seed_8544_final.csv": {
+   "size": 26544,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "83bf05fe202daeea4cffff9cc21ca3c73af69686964d3ff64a046f5784111e89"
+  },
+  "data/sources/importyeti/ingest_bl.py": {
+   "size": 6110,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "2269fb7cb55eb243e565873435f21e0b47299d34a8d330805fd6ce016beefee5"
+  },
+  "data/sources/README.md": {
+   "size": 6022,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "3d3ade2f8237bfdb96f056817fca940a4406925aa6d0072e555a22f1a2eec00b"
+  },
+  "data/sources/record_refusals.py": {
+   "size": 2519,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "ea9c6e06e9c5fa46c4eb37f60e8948681ca8974a2094a8d0ff792ecefb8c1e5d"
+  },
+  "data/sources/saber/ingest_query.py": {
+   "size": 7126,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "00c8659723011994560bd1ed762dd69c4ee9f8b8bfcfc92abcc1f4e89a8c5aac"
+  },
+  "data/sources/tariff/cn/cn_extract_8504_8544_pages.txt": {
+   "size": 17121,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "8747cf839fa125cbb2836e9847006127efd142cb84adda435e49483c1fcf6a8c"
+  },
+  "data/sources/tariff/cn/cn_extract_8504_8544_rows.csv": {
+   "size": 21193,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "78ed68857ba92b142b5655040bc17f630b5904c9911ba1aec7bbbf53a9f791fe"
+  },
+  "data/sources/tariff/cn/download_cn_tariff.py": {
+   "size": 1852,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "92a7be6f7e6263de6d2c70039921a4c16f385b6cfa01cafbd4e3793934a40ed2"
+  },
+  "data/sources/tariff/cn/download_cn_tariff_parallel.sh": {
+   "size": 1559,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "918b826afff1d791364f030507b0ca47f8386d405cae31aac3575389cd73385d"
+  },
+  "data/sources/tariff/cn/extract_cn_8504_8544.py": {
+   "size": 3189,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "ac0e3800691fa00e43c212a30eba1d5926421af76b6beb6e2bae7d9122fc70d4"
+  },
+  "data/sources/tariff/us/hts_ch84-85_2026-12-11.json": {
+   "size": 1394614,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "cf263b08d44f7c7d4e0581860503c6d3a0cbd7c3c778e68664110c5052699aba"
+  },
+  "data/sources/tariff/us/hts_releaseList.json": {
+   "size": 86052,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "4313bfdcf65a6beb8a0bd8363ae5b5cad316834561ca8c781841f7a619b89d8e"
+  },
+  "data/sources/tariff/us/normalize_8504_8544.py": {
+   "size": 2573,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "f68651e6044997977f5bc84057991e56346d4e16947d09fad50ea2ab1ccac295"
+  },
+  "data/sources/ted/__init__.py": {
+   "size": 39,
+   "mtime": "2026-12-16T16:32:35+08:00",
+   "sha256": "58955f7e720d31ee6597ca9eaff5cc56a396285c7619d2a7318398879d768a53"
+  },
+  "data/sources/ted/adapter.py": {
+   "size": 10191,
+   "mtime": "2026-12-16T16:33:13+08:00",
+   "sha256": "052d13d437349c2b3d547209dc6594d1dcf6639d467889aa3686285a482aaf3d"
+  },
+  "data/sources/un_sanctions/__init__.py": {
+   "size": 47,
+   "mtime": "2026-12-16T16:42:16+08:00",
+   "sha256": "0ea65ff5e5e361cb3871fcc1c4299d4170d4388e5a6976f2b01a1e4d6a25a7d7"
+  },
+  "data/sources/un_sanctions/adapter.py": {
+   "size": 7027,
+   "mtime": "2026-12-16T16:42:42+08:00",
+   "sha256": "ea1d0b64bb791fcb4a70bb1115351a4734300fae0a8eb2ebc79a1b05f5d574a9"
+  },
+  "data/sources/worldbank/__init__.py": {
+   "size": 47,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "0a77dc656fc77ebb28591b425067e6fd4dc486b1a0abfbec6c3097ec2994bfc3"
+  },
+  "data/sources/worldbank/adapter.py": {
+   "size": 8253,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "1aafbde9dbd9aa03e2a8e8e824718226ddcde67e5adb262cbc8d9dba6609b290"
+  },
+  "data/sources/zatca/import_tariff.py": {
+   "size": 11460,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "b48342f9088e4d35876a0da2ea4d2b8a9318b2196f87b6086afa55a22ed0c27c"
+  },
+  "docs/P0任务看板.md": {
+   "size": 5306,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "2e53431ec10e35c764a7dc7f4462ad6ec9651158a3f25fbf0d77b67f77bd3f55"
+  },
+  "docs/P2_8504_核查清单.md": {
+   "size": 3277,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "6ee4eecae4b1cf88a93b04c0a1ae3dfc5b769c39240beddb4de5651be51a38f2"
+  },
+  "docs/reports/comtrade-mirror-check.md": {
+   "size": 2168,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "3481172359672eb1ef0991883f3ec94bc47e5e3f5388dbe087ce8f0dccc7d360"
+  },
+  "docs/reports/comtrade-sa-imports.md": {
+   "size": 2827,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a26aeab55bc64d275cf4943bff934a26b21badf77d744171aac9fdfacd34a310"
+  },
+  "docs/reports/mvs-8504-demo.md": {
+   "size": 3266,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "11c0ef14fd494460a7de8638621116757358b20e157dd28962c9c37ec7aa4857"
+  },
+  "docs/reports/outreach-2026-12-14.md": {
+   "size": 59328,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "e528b359a57ea2101974b9c45acee72769fcc0f00bc919490385aa3fda002b4e"
+  },
+  "docs/reports/tender-watch-2026-12-14.md": {
+   "size": 28548,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "5cb80c0cbc530619c799f43ebd7fdc0c610e08ba2449d42041d6be219940dcaa"
+  },
+  "docs/reports/tender-watch-2026-12-15.md": {
+   "size": 11050,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "5f4b648dbb778f1655d10738cd879a27e888fec3fd118b98a9f66e8c16111396"
+  },
+  "docs/合作洽谈清单.md": {
+   "size": 6801,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "51dbe0147e58e2039e096fbb7178b4f0f54c7e3046408a8106a804334f1c53a2"
+  },
+  "docs/寻源智能体项目_需求方与供给方台账.xlsx": {
+   "size": 27209,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "0e6482a7d015e201b850b6a6dfc1c6356d659fbd1f6f64b6e2e832313ec56618"
+  },
+  "docs/寻源智能体项目_需求方与供给方条目与商家报告.docx": {
+   "size": 24050,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "178106779c47569acad3c7641d0aa0d6c6ba29482d61427453dbafc986429e27"
+  },
+  "docs/开发推进计划_v1.md": {
+   "size": 18005,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "6afe093eca0ff7296bd55eb3b9b6847aeca5103b91eba1ab6838b4729494e7e8"
+  },
+  "docs/数据与合规边界说明.md": {
+   "size": 5673,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "e1fa32cdde7b05807da0f36703f78049b1d93a964d4d54b3d9843691ce66555f"
+  },
+  "docs/数据扩充计划_2026-12-16.md": {
+   "size": 3297,
+   "mtime": "2026-12-16T16:31:03+08:00",
+   "sha256": "dd6f48deecdd3e414cde305c52a0cb5c0c877752ff91ebb4e9a310eb0daa5102"
+  },
+  "docs/触达与线索生成层设计_v1.md": {
+   "size": 12559,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "938df588fbe8b1be4351611c9f7e873b2de70675ad14dad10213fff6312545c8"
+  },
+  "docs/设计_供应链图谱与匹配_v2.md": {
+   "size": 6950,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "0570fc487e16c356f7368abb9cd59ec69d0918d89c93d3405a8af5aa6a95104b"
+  },
+  "docs/设计_供应链数据平台_v0.md": {
+   "size": 4986,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "4282373d115b6e7f1389000f85980a447daba84afe856a082fb342c9707c07c3"
+  },
+  "docs/评审_gemini-4-argon_2026-12-14.md": {
+   "size": 4001,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "0dc8b5a2fe8591bd4ec576c46805d8b844489843e408c7b3ed322507ceab12b7"
+  },
+  "docs/跨境寻源开源项目详尽介绍.docx": {
+   "size": 18562,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "af76bc5706a61dc98b3a428bcf79cbc500886ecc273b28c8d6c1d35ee14e2359"
+  },
+  "docs/路线图_下一阶段_2026-12-16.md": {
+   "size": 4121,
+   "mtime": "2026-12-16T15:41:34+08:00",
+   "sha256": "5523a7072747fe3801f00675e6fa7834489be92deec80d73737ee275e9e6804d"
+  },
+  "docs/迁移与存档说明.md": {
+   "size": 2448,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "0c1774f9d7d97a5b30ba686fb9e01f074f6bd1a95b8c68667c01ceac02742326"
+  },
+  "pipeline/__init__.py": {
+   "size": 74,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "e6f786942577ad8a75027770a4089768b4be61e27d3024dd136e2ee7d6537dd7"
+  },
+  "pipeline/compare/__init__.py": {
+   "size": 57,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a257016aefa4614254dce7c38074dadbd9acb6171b4eb6504ebddc060f24b792"
+  },
+  "pipeline/compare/landed_cost.py": {
+   "size": 9595,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "f5fd21a2ac3db7248ae2a4f313a0f967b35acc04c8e9bf8ce18f4ea795716d83"
+  },
+  "pipeline/discover/build_seed_csv.py": {
+   "size": 7183,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "34ab1cb819198e148c9597802df0022768f79a996b8cb287d1d28d49e2aff9c5"
+  },
+  "pipeline/discover/collect.py": {
+   "size": 6340,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "d68fef3f74ae88a0f53b6699cd9ba33a2593956963c192f0cb66f737b5db1478"
+  },
+  "pipeline/discover/harvest_from_search.py": {
+   "size": 4985,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "ac20759b82164238fe607d13ece80da9d31ceadd35ab34728bf4fc43a75ec6aa"
+  },
+  "pipeline/discover/README.md": {
+   "size": 2334,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "c07f9fc6c30f3ef039fc476f055365be37e4f91a3b98efc28813e94e03e3af06"
+  },
+  "pipeline/leads/companies_seed.csv": {
+   "size": 486,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "c007f4714f68564fbb2a85b51c5fef05a7a17332e72b97cf4fff7852a9766b56"
+  },
+  "pipeline/leads/discover.py": {
+   "size": 6452,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "3f0efef8f26896ca92b361d6699e34f569ac6b2852fac86788f26c4f68cc49ce"
+  },
+  "pipeline/leads/README.md": {
+   "size": 2360,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "a7f36ebc7e6d81c733aac731f91debd4f1e5eaac97910c8c4772cb7e6c8fbc32"
+  },
+  "pipeline/leads/role_mailboxes.json": {
+   "size": 1281,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "98b0c968c2c6e1eb1158bfd4ca0cd472b625b7ba56b2d27d1bed7182592f7b3c"
+  },
+  "pipeline/leads/verify.py": {
+   "size": 7842,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "78ddd5cacc0fe2a1c8480c39ca73d15eb5ab34e71f867d1395336aeda029f7a0"
+  },
+  "pipeline/match/__init__.py": {
+   "size": 65,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "151a93cf9b9032edad73e6189b5023479654ee37b079b87b14210e0a7b44d0f2"
+  },
+  "pipeline/match/engine.py": {
+   "size": 7901,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "cc68855904f5859915b50d14f97e84cc75b6a4915db521308a407276ca1d3418"
+  },
+  "pipeline/match/engine_v2.py": {
+   "size": 13704,
+   "mtime": "2026-12-17T12:29:43+08:00",
+   "sha256": "35e54332847a16369e2f6bc0956e843c96e678eab2a5f8e2dbea084bc591d463"
+  },
+  "pipeline/match/recall.py": {
+   "size": 5128,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "9938dc5d1862c7bf627f6fad07ce69fa3aa3851a5bd633455d99803f95f30483"
+  },
+  "pipeline/report/__init__.py": {
+   "size": 59,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "4120d510088e699cd636cd50c7f9a6924e291b29115a7e77ad218942b063fc68"
+  },
+  "pipeline/report/markdown.py": {
+   "size": 7505,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "8d609b183ef7f02653ca960575b0a4ba479d8ca3ac157bcd935d9255a37f50c0"
+  },
+  "pipeline/resolve/__init__.py": {
+   "size": 62,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "751cfad18e33c1342d36b52f4ae20065bb7f52eb197574e68798a96f54263675"
+  },
+  "pipeline/resolve/entities.py": {
+   "size": 7350,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "ee919cc95b45a1d2b39c6134f8208523598ccbf797e2eb827b309c304cee5528"
+  },
+  "pipeline/resolve/listed_link.py": {
+   "size": 4766,
+   "mtime": "2026-12-16T16:40:24+08:00",
+   "sha256": "b3bb203259421a6df9eb16ebe86b1508183f47f241b199506d05a4d0b6862378"
+  },
+  "pipeline/resolve/listed_profile.py": {
+   "size": 11477,
+   "mtime": "2026-12-17T12:35:29+08:00",
+   "sha256": "e45ab099d89107fb475f205d1558cf23dc4bca2028902b1aa11de5feaf138765"
+  },
+  "pipeline/resolve/loader.py": {
+   "size": 9918,
+   "mtime": "2026-12-16T15:54:36+08:00",
+   "sha256": "d9a0ff433c39dd5b1a0f348744b104103c289cb48fa66a92c8479aa6f60fe767"
+  },
+  "pipeline/resolve/track_record.py": {
+   "size": 4887,
+   "mtime": "2026-12-16T15:54:22+08:00",
+   "sha256": "9e00defdc79f8c4eddd374cbf39f3b93d11e428f8fec24cb5e9895448928ec4a"
+  },
+  "pipeline/run_mvs.py": {
+   "size": 10488,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "7097c1c8a4ebd76e264f8bffa7e3d3fb5392195e49131bed56fa805b785db1ab"
+  },
+  "pipeline/search/__init__.py": {
+   "size": 43,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "5cc407561c07e2e15f4f698eac4f269cb6c7c80ca1785af1d61b572221570522"
+  },
+  "pipeline/search/index.py": {
+   "size": 6232,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "43dbe4de4eb0938c10b08080ea31538b60fd1860f61c1db21daf4d1f0c9156cc"
+  },
+  "pipeline/tender/__init__.py": {
+   "size": 56,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "ef0439178bc89a030e8fa89f4cc2f47e468bdfb2434ad41c14b6a6fe55ac26b0"
+  },
+  "pipeline/tender/deadline.py": {
+   "size": 4451,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "d3f321fd2f4970e4a2d25b61ad287119fe9bcf17190c3e5221db0ada7a25a2d2"
+  },
+  "pipeline/tender/watch.py": {
+   "size": 3459,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "24ea594db54caaa9ed7127fcf97efc748743713bd66203f4d1b8898ae075cdb6"
+  },
+  "pipeline/update/__init__.py": {
+   "size": 32,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "17bbe36d54ddda1c5435f5fb274582d06457a084b8cd60ba93c3b20574003960"
+  },
+  "pipeline/update/scheduler.py": {
+   "size": 4338,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "13d5800fa7a7ca048aa50895c0686f12c99ece9f1f0b45b9482e9edbf184bf46"
+  },
+  "pipeline/verify/__init__.py": {
+   "size": 56,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "3a20e85c2e88f26f341a7a77a5791f9f18040a2b767aea739389dffd696220b1"
+  },
+  "pipeline/verify/aeo_batch.py": {
+   "size": 5323,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "5fc289f8562754aea16a39d8d59b22c5977997dd5f6fa951bd2b2966a6fb484e"
+  },
+  "pipeline/verify/cert_batch.py": {
+   "size": 6899,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "452ea54622e67298a963871954d7511a10d65585204edeadd24fc48ee932dc0d"
+  },
+  "pipeline/verify/sanctions.py": {
+   "size": 3759,
+   "mtime": "2026-12-17T12:24:58+08:00",
+   "sha256": "4d67ec5b3f15bbd35189899352f345772041a5500667366db2730ac2b9cb22e1"
+  },
+  "README.md": {
+   "size": 16891,
+   "mtime": "2026-12-17T12:32:22+08:00",
+   "sha256": "be516aeb78e930d7ba4f62cb5b91902715ab0ab573cd6c21927777bef008892a"
+  },
+  "research/ai-call-agents.md": {
+   "size": 4396,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "f72edd8f60baff7281f69cc560b925570e2834a05ec656ab775bb5a98a6463b3"
+  },
+  "research/leads-free-tier-test-2026-12-11.md": {
+   "size": 2842,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "d87156005ea09f0383dfc9ad0688d8b11d901be9d8a88859396d08561348bba2"
+  },
+  "research/open-source-components.md": {
+   "size": 3170,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "fc80cdf77a918d7ab1fee74905ef64cf56e678de8563b8b52456308cef2e9627"
+  },
+  "rules/dict/synonyms.json": {
+   "size": 547,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "f452fba78cfb03ca4bccd1d1fb54b2170aadc6023783ca603f97abeb7a7446fd"
+  },
+  "rules/hs-mapping/cn10-sa12.json": {
+   "size": 1859,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "3c8769c78244797ac9532efe73eb4f696c1e2cd8f6d84db3346006b825230d90"
+  },
+  "rules/hs-mapping/cn10-sa12.template.json": {
+   "size": 3442,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a19a283d7b588432363d536b1210075d4d5a0154284efbd60d8b163fd9d3c2e6"
+  },
+  "rules/hs-mapping/README.md": {
+   "size": 6195,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "6111a98a5c56e3e342d2999467b137b4c1f7f19708a7b55f78840ae3df0e0b16"
+  },
+  "rules/README.md": {
+   "size": 1548,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "0c88142080aff8e9c1ed1d1dde3320a23f5ccea9d5ed316a8c73677f11ae82f9"
+  },
+  "rules/sources/registry.json": {
+   "size": 12306,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "cf29d88a8d1f961995489c796afd011ebbf357183d520ff2da5448053f6c6ad1"
+  },
+  "rules/standards/8504.json": {
+   "size": 957,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "6b62dc23514aa69b2ded1fd262c62a2731bc740606949f2bddb7919ff67a25bb"
+  },
+  "rules/standards/standards.schema.json": {
+   "size": 6101,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "963b072a1912b23efc79f9b538e1e7a1485cdd249bb0f3ee3df10e2fcd843b38"
+  },
+  "rules/tariff/README.md": {
+   "size": 3608,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "c6cbbf21b926bd78ce68d91bd47ac6e408b88dcea6ca3d2d3c17459a4d4c8919"
+  },
+  "rules/tariff/us-hts-8504-8544.json": {
+   "size": 26999,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "53bf86b663364cb11b7031f7c4bad929e377425f596609f77176e3c512640fa8"
+  },
+  "skills/channel-research/references/source-reachability.md": {
+   "size": 2593,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "e7a6854fe6942e2adf8cc94f1a6657109ce5873e9053cffc7fc838a04fafb8b6"
+  },
+  "skills/channel-research/references/verification-caliber.md": {
+   "size": 3627,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "c86861adc9220fe42a5360c3c3098f323a8b79fa9fe1bc19b255e182bc339c7b"
+  },
+  "skills/channel-research/scripts/md_tables.py": {
+   "size": 4181,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "cde68e6b18fa95c7d36b9359cb59cbacb4959e33117acee5dff1e67682161d7d"
+  },
+  "skills/channel-research/scripts/verify_deliverables.py": {
+   "size": 3766,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "90f90fc1cdafe444444fb04ce5a68bf31eb2ecbfa56693d0ddf9036b8f4201da"
+  },
+  "skills/channel-research/SKILL.md": {
+   "size": 8356,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "e96eb8c1c19f3c595dc9d001acba9bd7d8a7a2bca692e08b86c7a2fd86d5ed60"
+  },
+  "skills/channel-research/templates/build_ledger.example.py": {
+   "size": 7526,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "04623dd6c0327a807048b3767bebeb1790b8f72efe56f4188b820f4141ea799b"
+  },
+  "skills/channel-research/templates/client-questions.md": {
+   "size": 2571,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "c5ab8cdf6793f3c1a781deabb5405ee856c2ea65845682f8eee5f8f95dc19642"
+  },
+  "skills/channel-research/templates/line-config.example.yaml": {
+   "size": 2280,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "c01199ba1e4b70cf8f71b6c0f2367d1384daec69b95d75655828f7e8111a0e3b"
+  },
+  "skills/channel-research/templates/report-outline.md": {
+   "size": 2727,
+   "mtime": "2026-12-14T14:55:52+08:00",
+   "sha256": "f2518847f8e0daf355f9aa011a177b5e1bf565aed4cfb294c4054cbeaf364fa2"
+  },
+  "tests/__init__.py": {
+   "size": 26,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "eb1ff04f2eda0ac4948cb3ec3a0450a28a8d0676ba92f5eb15dcdfd025cfab95"
+  },
+  "tests/fixtures/cninfo_announcements.json": {
+   "size": 2435,
+   "mtime": "2026-12-17T12:26:06+08:00",
+   "sha256": "a2657bbb8227debd6dd041036025af175ad96362bff7dddedf808177556d6503"
+  },
+  "tests/fixtures/cninfo_stocklist.json": {
+   "size": 833,
+   "mtime": "2026-12-16T16:29:36+08:00",
+   "sha256": "7a032fd5e569cb301d9e466d594e0490c7e58c7d57565595e12ef00dc19f7d93"
+  },
+  "tests/fixtures/comtrade_sample.csv": {
+   "size": 524,
+   "mtime": "2026-12-16T16:43:48+08:00",
+   "sha256": "32f82a760ff1e0f83efa9723597e4f1faa605f48349268a9650005c6654103de"
+  },
+  "tests/fixtures/ted_notices.json": {
+   "size": 6865,
+   "mtime": "2026-12-16T16:32:18+08:00",
+   "sha256": "84f31b4de0c868448613a1e1de44334d8b11bac4761f3e416ad676b6e60a3299"
+  },
+  "tests/fixtures/un_sanctions_sample.xml": {
+   "size": 1083,
+   "mtime": "2026-12-16T16:42:04+08:00",
+   "sha256": "d744a6fdd39c9fa3c2b7679ad3f373176f1076da8b16f6f6c173cf120c613307"
+  },
+  "tests/fixtures/wb_procnotices.json": {
+   "size": 41878,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "c07852b1eedecb6ecce41fa94505df3563e6a4962cffb2d2327c1a09cc8206dc"
+  },
+  "tests/support.py": {
+   "size": 1627,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "80269a5decf9e44ba6cd4d9cc4391c5340b6b95160bcfa385ae8906dbfba7138"
+  },
+  "tests/test_aeo_batch.py": {
+   "size": 8461,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "1a02244c15eefe8537c052f2e980471ac8f7dfd0fa3c90f1447a7b2a47ef4048"
+  },
+  "tests/test_cert_batch.py": {
+   "size": 11842,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "c2b468df6da6a2f901c3eea3dd15fea6796996cd784c9e5fae74f0eb01a7afd4"
+  },
+  "tests/test_cninfo_adapter.py": {
+   "size": 3361,
+   "mtime": "2026-12-16T16:29:41+08:00",
+   "sha256": "161a7f12602b910457271091d464c8b253a5987e9476a7d728f44df3656ef7e1"
+  },
+  "tests/test_cninfo_announcement_adapter.py": {
+   "size": 3901,
+   "mtime": "2026-12-17T12:26:15+08:00",
+   "sha256": "876ddd69ebce2715e1c5c20bdb9f43bed4907fdd02c66686fe3ec070e89f14f8"
+  },
+  "tests/test_comtrade.py": {
+   "size": 8884,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "b6f4be09d849efd4360cf0443c3363c8c94d3e62d16d02393812e2a801f79b6a"
+  },
+  "tests/test_comtrade_adapter.py": {
+   "size": 2913,
+   "mtime": "2026-12-16T16:43:51+08:00",
+   "sha256": "4206e798c05335418d7164bce59233b0f7f974a45d6a7b49f455a57d0e366216"
+  },
+  "tests/test_comtrade_mirror.py": {
+   "size": 1339,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "c8af5ede55fc06f313b9d8f7ee626f593e9e3f533b02b635faa1cf574ad85a17"
+  },
+  "tests/test_comtrade_report.py": {
+   "size": 1530,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "7de34dcb2f6cdf4cd07688942696620549084cf39c4adbd9dd0774826d1f994d"
+  },
+  "tests/test_dataroom_loader.py": {
+   "size": 6824,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "e4cb1de29316acbc2e2a496f34a9114cd9ad160ae0a450cfb02e88d5573e6a5b"
+  },
+  "tests/test_db_constraints.py": {
+   "size": 9806,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "694d668a2864e730373caacf5372165db33f2a17e87f2c53851e5e5eddfa95d9"
+  },
+  "tests/test_deadline.py": {
+   "size": 4374,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "14c9a2ffa49ad169460ff48ddbc044fa9aa046865e7c69aa45741bfc37ff4d8a"
+  },
+  "tests/test_entity_graph_v2.py": {
+   "size": 4633,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "44ccd7461a54b830bd9ecfdd13cf91fc557c006631f46c01e909ba8e17ca0616"
+  },
+  "tests/test_entity_loader.py": {
+   "size": 5500,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "2b517359f0afa8915b77af43d03f2142cdee98723051d1733c514c3864e8df7c"
+  },
+  "tests/test_entity_resolution.py": {
+   "size": 4355,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "a1d82bb70285e6142f767ee35986305148dce97112e06a6cc8bcc6900abd53da"
+  },
+  "tests/test_eval_match.py": {
+   "size": 3142,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "0222ec933cb4cae12f043682c419d14bac40f72c6a2eb509bf414b6a563a3f3f"
+  },
+  "tests/test_hs_mapping.py": {
+   "size": 11112,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "1e05f33cc61647b62c6f0ed9aceb6cdd8a90cba5208e277a8b199db62cfa969c"
+  },
+  "tests/test_landed_cost.py": {
+   "size": 5623,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "f64d05446594bcf46c1efd251d1be9598d07ae08090e904b6110b278409bf35e"
+  },
+  "tests/test_listed_link.py": {
+   "size": 3161,
+   "mtime": "2026-12-16T16:39:50+08:00",
+   "sha256": "fe3e733f67e4e80e10bbe1a91cd2eb755c63fb42d309ccf4bb28c2ad8a25c5bd"
+  },
+  "tests/test_listed_profile.py": {
+   "size": 8034,
+   "mtime": "2026-12-17T12:35:36+08:00",
+   "sha256": "a5c4644760f89b72685c763a828a64c472e9e1b16ecc53c895545129984c2377"
+  },
+  "tests/test_match_engine.py": {
+   "size": 8335,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "69f47f9fdf4d3a80ad1852540c8d2e0db762314457d98078bd335423c4d3f9cf"
+  },
+  "tests/test_match_eval_v2.py": {
+   "size": 2127,
+   "mtime": "2026-12-16T15:47:22+08:00",
+   "sha256": "9cef8eaac70d98acc4a2f0900c2d4eac5b1cbe3ef024e8ab70fc9a2c07d41325"
+  },
+  "tests/test_match_suppliers_cli.py": {
+   "size": 2608,
+   "mtime": "2026-12-16T15:54:45+08:00",
+   "sha256": "823e46bb8f258cb76ccfbfe5ef6c7ee24f096bd40bfefa04a1a1e69177591b25"
+  },
+  "tests/test_match_v2.py": {
+   "size": 16604,
+   "mtime": "2026-12-17T12:28:54+08:00",
+   "sha256": "9169825de69b4bb621c274b45271658cb121c9a1dec960b41e22863b516c7d6d"
+  },
+  "tests/test_outreach_list.py": {
+   "size": 4048,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "83edb09ce43e4ba4a6808719e00ceefcba172434c2c184b0aab3a7c59a5553cc"
+  },
+  "tests/test_pipeline_e2e.py": {
+   "size": 10330,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "ffaff64da5b731c9b47b50329454deb82e109c3eefcea1a6bf8892de4956b664"
+  },
+  "tests/test_rule_validation.py": {
+   "size": 13198,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "4183b150f00cabe2785a0cdab4400d3370397a73339e9758a4525bfa21905438"
+  },
+  "tests/test_rules_checklist.py": {
+   "size": 4966,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "4ffd268ac9b0653d4ef7188c8385260ac6ab1f1fc190fe0bbeccf1c2450a73df"
+  },
+  "tests/test_run_daily.py": {
+   "size": 4029,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "50b69f89d3fcaf3ee916a28ea84096e499f24a90b184390d4e83f92839eab7f2"
+  },
+  "tests/test_run_daily_cli.py": {
+   "size": 2430,
+   "mtime": "2026-12-16T15:55:43+08:00",
+   "sha256": "97c5f54db079152a78f207c7f81177d209588a1d19411bfbeb51857e33fc8d3b"
+  },
+  "tests/test_sanctions_screen.py": {
+   "size": 3430,
+   "mtime": "2026-12-17T12:24:29+08:00",
+   "sha256": "8482acaaa9595ebc88920bc67f77655405bd235d1d22e706796e933571bbb44f"
+  },
+  "tests/test_search.py": {
+   "size": 4185,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "3a7cf387bbb813a8e7d5e1c19e4a613625a43324180f0dfdc30d01f5f9c3257e"
+  },
+  "tests/test_source_registry.py": {
+   "size": 4304,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "44c5395547775202f63097fe9fdbb72cb099a861ea28643ed11e9842b8e5edf5"
+  },
+  "tests/test_ted_adapter.py": {
+   "size": 5134,
+   "mtime": "2026-12-16T16:33:20+08:00",
+   "sha256": "0d8ae47e0ff9e255b36650791f3feaf1d3cb7c6d2f6bc06c784bda7f404cf969"
+  },
+  "tests/test_tender_watch_cli.py": {
+   "size": 2442,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "b816a8f744a7645048ba2c41c408b3a5f1688d31d00f352cef6b3fbd54b9209e"
+  },
+  "tests/test_tokvilo_client.py": {
+   "size": 9809,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "6685a6593df5f3ed015af78011b87156d14a8c6b03182d06ca4ef684deb41f96"
+  },
+  "tests/test_track_record.py": {
+   "size": 4195,
+   "mtime": "2026-12-16T15:53:52+08:00",
+   "sha256": "82779364bb84c1ef731d1bd6ca4a90051f5144bb9c159e3cf4b45534dc6ebf9a"
+  },
+  "tests/test_un_sanctions_adapter.py": {
+   "size": 3722,
+   "mtime": "2026-12-16T16:42:08+08:00",
+   "sha256": "8f8d536563b208c636bb7c92fb755b2eefc3c855d648569af227861de5dc72c2"
+  },
+  "tests/test_update_scheduler.py": {
+   "size": 4296,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "8c05e21ea132b4f30f5c7c6281c03ed33a4d67de32281e7c9f074efc9f590958"
+  },
+  "tests/test_watch.py": {
+   "size": 6040,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "22825536b0c893771f59a18403d07acf5ae9ff8ed44202c033a80eed0b04f02f"
+  },
+  "tests/test_worldbank_adapter.py": {
+   "size": 9391,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "bb1bb0eccb30d3313a453f1434e344999da6c1eb94e529d4af99bbcf68d771f8"
+  },
+  "tools/__init__.py": {
+   "size": 26,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "38a18c540838863f449fc01bedbfb5402811f2640be9f7b883e56e690e94d9f7"
+  },
+  "tools/build_comtrade_mirror_report.py": {
+   "size": 4577,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "2929913a25dbfcd02245a18d0e4d6ac8090fac4397920f3e03183fa72ed28b77"
+  },
+  "tools/build_comtrade_report.py": {
+   "size": 4389,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "e4c7536fc5a435535796dd5f5bf4226d815540988a427960063521b767b9ff71"
+  },
+  "tools/build_outreach_list.py": {
+   "size": 10438,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "0c43d8020d9797d5dce0fb077373ed9b215ba7339e4692022822771b175dadef"
+  },
+  "tools/eval_match.py": {
+   "size": 8701,
+   "mtime": "2026-12-16T15:50:43+08:00",
+   "sha256": "dc2ba523963957f62ffee5ea59560853362b61ab5ad78ad80cb0ce1337792d17"
+  },
+  "tools/llm/__init__.py": {
+   "size": 75,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "f23bf07cb274f43705832a0b588ec84bbb18bec799bd47549b248ebee1c655b6"
+  },
+  "tools/llm/ask.py": {
+   "size": 6193,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a417217911af4929decc2f002ced7017bae64a16ee364d2834a26c87f48fe0e0"
+  },
+  "tools/llm/codegen.py": {
+   "size": 7500,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "179086e12de0ab43366a8f1083fb61667d0acc5827baff9d4ed79675dc26aea3"
+  },
+  "tools/llm/README.md": {
+   "size": 2911,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "81bddf0a5efc1b53991eada50d3b83e13eb9ef05c5d8861d325e0139c8f4b9a2"
+  },
+  "tools/llm/review.py": {
+   "size": 6092,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "25b0cfb0cb5dea744b80a99fa401b49833fbb0a0377632f685316dbeef5cf244"
+  },
+  "tools/llm/tokvilo_client.py": {
+   "size": 12047,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "5fbb919d971f089f12bdd60db1d8198c4ad90150f452c6f69f78574ad220896b"
+  },
+  "tools/match_suppliers.py": {
+   "size": 2747,
+   "mtime": "2026-12-16T15:55:03+08:00",
+   "sha256": "420db9c1abb2b27021928d9717352766cfcd8f7f4efdcfb67d8122f7fe4acbc9"
+  },
+  "tools/rules_checklist.py": {
+   "size": 9245,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "eadd4e36f01f043d1f997c95e410919808dd5eaa546b49113ff83b53dec6a7a0"
+  },
+  "tools/run_daily.py": {
+   "size": 6174,
+   "mtime": "2026-12-16T15:55:41+08:00",
+   "sha256": "ecba40c9d1a7ef752fd9eb7af8b2a9fd927fdbc4659482cc0546013ffe93add8"
+  },
+  "tools/supply_search.py": {
+   "size": 1842,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "60703755b59e7a71b3a66a87497c31dd33c24a62ace8aab3ccf7b4466643fa8b"
+  },
+  "tools/tender_watch.py": {
+   "size": 5329,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "2808abfbb136586ca676ccf91fe44d7a7cc3b16ffd6169c4b58dfac2c88505cf"
+  },
+  "tools/validate_hs_mapping.py": {
+   "size": 6680,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "e6c3b3d3858453e73b730f0bc230e6d22bfa013da6f1e8f54e03dd5ac1532be8"
+  },
+  "tools/validate_rules.py": {
+   "size": 17672,
+   "mtime": "2026-12-14T17:51:53+08:00",
+   "sha256": "a714b5a9f1655b790a65b47dbed45cd0d1297efbd5beae04cc987ed768012831"
+  },
+  "tools/validate_sources.py": {
+   "size": 7297,
+   "mtime": "2026-12-15T16:38:13+08:00",
+   "sha256": "7f1171233f4325fcbc673de60a758b1ef27879f6373197b5a9a72ece6ea63c18"
+  }
+ },
+ "last_sync": {
+  "at": "2026-12-17T12:37:48+08:00",
+  "tables": {
+   "ds_un_sanctions": 3665,
+   "ds_un_comtrade_sa": 120,
+   "ds_gulf_tender_estimate": 220,
+   "ds_gulf_estimate_anchor": 76,
+   "ds_gulf_sovereign_channel": 96,
+   "ds_gulf_source_portal": 257
+  }
+ }
+}

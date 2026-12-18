@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "policy": {
+    "note": "本表逐源标注获取方式与合规边界。任何「绕过验证码 / 轮换代理规避封禁 / 未授权批量抓取」都不在本项目允许范围内，不登记、不实现。",
+    "allowed_access": ["official_public", "open_data", "licensed_api", "public_web", "internal"],
+    "allowed_crawl_modes": ["api", "rss", "html_rate_limited", "manual", "export", "none"],
+    "storage_levels": ["allowed", "notice_only", "contract_only"],
+    "hard_rules": [
+      "official_public 且需要验证码/登录的源，只能 manual，不得自动化抓取",
+      "public_web 源只允许限速 html 抓取或人工，且不得转售",
+      "licensed_api 源必须有合同（auth=contract），存储与转售以合同为准",
+      "禁止全量爬取法定公示系统（gsxt / 海关信用公示），只做按主体定向核验",
+      "联系人数据只落本地库，不入 git，不转售"
+    ]
+  },
+  "sources": [
+    {
+      "id": "gsxt", "name": "国家企业信用信息公示系统", "category": "company_registry",
+      "url": "https://www.gsxt.gov.cn/", "access": "official_public",
+      "crawl_mode": "manual", "auth": "captcha", "update_cadence": "on_demand",
+      "store": "notice_only", "resale": false, "rate_limit": "逐条人工查询",
+      "terms": "有验证码、无批量 API；全量爬取违规。仅作定向核验，不作名录生产源。",
+      "fields": ["企业名称", "统一社会信用代码", "法定代表人", "注册资本", "成立日期", "经营状态"],
+      "priority": "P1", "notes": "只做单主体核验"
+    },
+    {
+      "id": "creditchina", "name": "信用中国", "category": "company_registry",
+      "url": "https://www.creditchina.gov.cn/", "access": "official_public",
+      "crawl_mode": "html_rate_limited", "auth": "none", "update_cadence": "weekly",
+      "store": "notice_only", "resale": false, "rate_limit": "低并发、可停",
+      "terms": "公开信用信息；按主体查询，控频，不做全量爬取。",
+      "fields": ["行政处罚", "失信被执行人", "经营异常", "严重违法失信"],
+      "priority": "P1", "notes": "只取公开页面"
+    },
+    {
+      "id": "customs_credit", "name": "海关企业进出口信用信息公示", "category": "customs",
+      "url": "http://credit.customs.gov.cn/", "access": "official_public",
+      "crawl_mode": "manual", "auth": "none", "update_cadence": "on_demand",
+      "store": "notice_only", "resale": false, "rate_limit": "实测 412 风控，禁止自动化",
+      "terms": "法定公示（海关总署 251 号令），按主体定向核验；不做全量爬取。",
+      "fields": ["AEO 认证等级", "海关注册编码", "注册有效期"],
+      "priority": "P0", "notes": "本机实测 HTTP 412 风控；只能人工"
+    },
+    {
+      "id": "cninfo", "name": "巨潮资讯网（上市公司公告）", "category": "company_registry",
+      "url": "http://www.cninfo.com.cn/", "access": "official_public",
+      "crawl_mode": "api", "auth": "none", "update_cadence": "daily",
+      "store": "allowed", "resale": false, "rate_limit": "公开接口，低并发",
+      "terms": "证监会指定披露网站；公告公开可存，注明来源。",
+      "fields": ["证券代码", "公司名称", "公告", "年报", "董监高", "联系邮箱"],
+      "priority": "P0", "notes": "上市公司基础信息与公告底座"
+    },
+    {
+      "id": "sse", "name": "上海证券交易所", "category": "company_registry",
+      "url": "https://www.sse.com.cn/", "access": "official_public",
+      "crawl_mode": "api", "auth": "none", "update_cadence": "daily",
+      "store": "allowed", "resale": false, "rate_limit": "公开接口，低并发",
+      "terms": "交易所公开披露；注明来源。",
+      "fields": ["证券代码", "公司全称", "行业分类", "公告"],
+      "priority": "P1", "notes": ""
+    },
+    {
+      "id": "szse", "name": "深圳证券交易所", "category": "company_registry",
+      "url": "https://www.szse.cn/", "access": "official_public",
+      "crawl_mode": "api", "auth": "none", "update_cadence": "daily",
+      "store": "allowed", "resale": false, "rate_limit": "公开接口，低并发",
+      "terms": "交易所公开披露；注明来源。",
+      "fields": ["证券代码", "公司全称", "行业分类", "公告"],
+      "priority": "P1", "notes": ""
+    },
+    {
+      "id": "cebpubservice", "name": "中国招标投标公共服务平台", "category": "bidding",
+      "url": "https://www.cebpubservice.com/", "access": "official_public",
+      "crawl_mode": "html_rate_limited", "auth": "none", "update_cadence": "daily",
+      "store": "notice_only", "resale": false, "rate_limit": "低并发、避开高峰",
+      "terms": "公开招标公告；只取公告级信息并注明来源，不做镜像站。",
+      "fields": ["标的编号", "标题", "业主", "截标日", "品类", "详情链接"],
+      "priority": "P0", "notes": "招标线索入口"
+    },
+    {
+      "id": "ted", "name": "TED（欧盟招标电子日报）", "category": "bidding",
+      "url": "https://ted.europa.eu/", "access": "official_public",
+      "crawl_mode": "api", "auth": "none", "update_cadence": "daily",
+      "store": "allowed", "resale": true, "rate_limit": "遵循官方 API 配额",
+      "terms": "OCDS/公开 API；欧盟公开数据。",
+      "fields": ["公告号", "采购方", "品类 CPV", "截标日", "金额"],
+      "priority": "P1", "notes": ""
+    },
+    {
+      "id": "worldbank_procnotices", "name": "世界银行 Procnotices", "category": "bidding",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement", "access": "official_public",
+      "crawl_mode": "api", "auth": "none", "update_cadence": "daily",
+      "store": "allowed", "resale": true, "rate_limit": "官方 API",
+      "terms": "公开采购公告；注明来源。",
+      "fields": ["公告号", "项目", "业主", "截标日", "金额", "中标人"],
+      "priority": "P0", "notes": "已有数据源"
+    },
+    {
+      "id": "un_comtrade", "name": "UN Comtrade", "category": "trade",
+      "url": "https://comtradeapi.un.org/", "access": "official_public",
+      "crawl_mode": "api", "auth": "none", "update_cadence": "weekly",
+      "store": "allowed", "resale": true, "rate_limit": "preview 每次 1 年，实测 429 需等 3 秒",
+      "terms": "公开统计；注明口径与年份。",
+      "fields": ["年份", "HS 编码", "伙伴国", "进口/出口", "CIF 金额", "净重"],
+      "priority": "P1", "notes": "已接入"
+    },
+    {
+      "id": "zatca_tariff", "name": "ZATCA 综合海关税则", "category": "customs",
+      "url": "https://zatca.gov.sa/en/eServices/Pages/eServices-220.aspx", "access": "official_public",
+      "crawl_mode": "export", "auth": "none", "update_cadence": "monthly",
+      "store": "allowed", "resale": true, "rate_limit": "人工导出 Excel",
+      "terms": "官方公开税则；每次引用带导出日期。",
+      "fields": ["12 位 HS", "关税税率", "监管要求", "程序码"],
+      "priority": "P0", "notes": "本机不可达，需海外网络导出"
+    },
+    {
+      "id": "saber", "name": "Saber（沙特认证平台）", "category": "certification",
+      "url": "https://saber.sa/", "access": "official_public",
+      "crawl_mode": "manual", "auth": "account", "update_cadence": "on_demand",
+      "store": "notice_only", "resale": false, "rate_limit": "账号仅沙特进口商可开",
+      "terms": "公开查询按 HS 查技术法规；账号视角需本地伙伴。",
+      "fields": ["受控类型", "技术法规", "证书状态", "PCoC/SCoC"],
+      "priority": "P0", "notes": "本机不可达"
+    },
+    {
+      "id": "openstd", "name": "国家标准全文公开系统", "category": "standards",
+      "url": "https://openstd.samr.gov.cn/", "access": "official_public",
+      "crawl_mode": "manual", "auth": "none", "update_cadence": "monthly",
+      "store": "notice_only", "resale": false, "rate_limit": "人工查询",
+      "terms": "标准文本公开预览；仅作标准号与名称核对。",
+      "fields": ["标准号", "标准名称", "实施日期", "状态"],
+      "priority": "P1", "notes": "标准映射核验用"
+    },
+    {
+      "id": "cnipa", "name": "国家知识产权局（专利）", "category": "patents",
+      "url": "https://www.cnipa.gov.cn/", "access": "official_public",
+      "crawl_mode": "api", "auth": "api_key", "update_cadence": "weekly",
+      "store": "allowed", "resale": false, "rate_limit": "官方接口配额",
+      "terms": "公开专利数据；注明来源。",
+      "fields": ["专利号", "申请人", "标题", "法律状态"],
+      "priority": "P2", "notes": "用于技术能力佐证"
+    },
+    {
+      "id": "alibaba_1688", "name": "1688 开放平台", "category": "business_directory",
+      "url": "https://open.1688.com/", "access": "licensed_api",
+      "crawl_mode": "api", "auth": "contract", "update_cadence": "realtime",
+      "store": "contract_only", "resale": false, "rate_limit": "企业开发者权限，初始 5000 流量",
+      "terms": "官方 API；禁止爬虫型 MCP；申请理由须写真实业务场景。",
+      "fields": ["商品", "供应商", "价格", "库存", "起订量"],
+      "priority": "P1", "notes": "需公司主体 + 商家认证支付宝"
+    },
+    {
+      "id": "qichacha", "name": "企查查", "category": "company_registry",
+      "url": "https://www.qcc.com/", "access": "licensed_api",
+      "crawl_mode": "api", "auth": "contract", "update_cadence": "daily",
+      "store": "contract_only", "resale": false, "rate_limit": "按合同",
+      "terms": "商用授权后使用；不得转售原始数据。",
+      "fields": ["企业基础信息", "股东", "对外投资", "司法风险", "资质"],
+      "priority": "P1", "notes": "待商务签约"
+    },
+    {
+      "id": "tianyancha", "name": "天眼查", "category": "company_registry",
+      "url": "https://www.tianyancha.com/", "access": "licensed_api",
+      "crawl_mode": "api", "auth": "contract", "update_cadence": "daily",
+      "store": "contract_only", "resale": false, "rate_limit": "按合同",
+      "terms": "商用授权后使用；不得转售原始数据。",
+      "fields": ["企业基础信息", "股权结构", "风险", "知识产权"],
+      "priority": "P2", "notes": "备选供应商"
+    },
+    {
+      "id": "made_in_china", "name": "中国制造网（Made-in-China）", "category": "business_directory",
+      "url": "https://www.made-in-china.com/", "access": "public_web",
+      "crawl_mode": "html_rate_limited", "auth": "none", "update_cadence": "weekly",
+      "store": "notice_only", "resale": false, "rate_limit": "控频，只取公开名录级信息",
+      "terms": "受站方 ToS 约束；不批量抓联系方式，不做转售。",
+      "fields": ["公司名", "产品目录", "地区", "目录页 URL"],
+      "priority": "P2", "notes": "已有种子来自公开目录页"
+    },
+    {
+      "id": "importyeti", "name": "ImportYeti（美国提单）", "category": "trade",
+      "url": "https://www.importyeti.com/", "access": "public_web",
+      "crawl_mode": "manual", "auth": "none", "update_cadence": "on_demand",
+      "store": "notice_only", "resale": false, "rate_limit": "人工查询",
+      "terms": "公开免费；仅美国进口提单，不能直接推论沙特实绩。",
+      "fields": ["供应商", "买家", "提单", "HS", "金额"],
+      "priority": "P2", "notes": "方法验证用"
+    },
+    {
+      "id": "internal_dataroom", "name": "内部 dataroom 台账", "category": "business_directory",
+      "url": "local", "access": "internal",
+      "crawl_mode": "manual", "auth": "none", "update_cadence": "on_demand",
+      "store": "allowed", "resale": false, "rate_limit": "本地文件",
+      "terms": "内部资料；联系人数据只落本地库，不转售。",
+      "fields": ["招标台账", "A股邮箱", "商会邮箱"],
+      "priority": "P0", "notes": "已导入 SQLite"
+    }
+  ]
+}

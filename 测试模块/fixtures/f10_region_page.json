@@ -1,0 +1,61 @@
+{
+  "result": {
+    "data": [
+      {
+        "SECUCODE": "000001.SZ",
+        "SECURITY_NAME_ABBR": "平安银行",
+        "REPORT_DATE": "2025-06-30 00:00:00",
+        "MAINOP_TYPE": "3",
+        "ITEM_NAME": "境外",
+        "MAIN_BUSINESS_INCOME": 8100000000,
+        "MAIN_BUSINESS_COST": 2100000000,
+        "MAIN_BUSINESS_RPOFIT": 6000000000,
+        "MBI_RATIO": 0.062
+      },
+      {
+        "SECUCODE": "000001.SZ",
+        "SECURITY_NAME_ABBR": "平安银行",
+        "REPORT_DATE": "2025-06-30 00:00:00",
+        "MAINOP_TYPE": "3",
+        "ITEM_NAME": "华东地区",
+        "MAIN_BUSINESS_INCOME": 62000000000,
+        "MAIN_BUSINESS_COST": 28000000000,
+        "MAIN_BUSINESS_RPOFIT": 34000000000,
+        "MBI_RATIO": 0.471
+      },
+      {
+        "SECUCODE": "000001.SZ",
+        "SECURITY_NAME_ABBR": "平安银行",
+        "REPORT_DATE": "2025-09-30 00:00:00",
+        "MAINOP_TYPE": "3",
+        "ITEM_NAME": "中国香港",
+        "MAIN_BUSINESS_INCOME": 4300000000,
+        "MAIN_BUSINESS_COST": 1300000000,
+        "MAIN_BUSINESS_RPOFIT": 3000000000,
+        "MBI_RATIO": 0.031
+      },
+      {
+        "SECUCODE": "000001.SZ",
+        "SECURITY_NAME_ABBR": "平安银行",
+        "REPORT_DATE": "2024-12-31 00:00:00",
+        "MAINOP_TYPE": "3",
+        "ITEM_NAME": "美国",
+        "MAIN_BUSINESS_INCOME": 1200000000,
+        "MAIN_BUSINESS_COST": 400000000,
+        "MAIN_BUSINESS_RPOFIT": 800000000,
+        "MBI_RATIO": 0.009
+      },
+      {
+        "SECUCODE": "000001.SZ",
+        "SECURITY_NAME_ABBR": "平安银行",
+        "REPORT_DATE": "2025-06-30 00:00:00",
+        "MAINOP_TYPE": "1",
+        "ITEM_NAME": "零售金融业务",
+        "MAIN_BUSINESS_INCOME": 50000000000,
+        "MAIN_BUSINESS_COST": 20000000000,
+        "MAIN_BUSINESS_RPOFIT": 30000000000,
+        "MBI_RATIO": 0.38
+      }
+    ]
+  }
+}

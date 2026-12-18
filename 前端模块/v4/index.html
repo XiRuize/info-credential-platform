@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出海罗盘 v4 · 产品与分析层</title>
+  <meta name="description" content="出海罗盘 v4 分域多库：A 股出海阶段、需求矩阵、机会池与证据链审计（只读）">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/overview" aria-label="出海罗盘 v4 首页">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-opacity=".3"/>
+          <path d="M31.7 16.3 27 27 16.3 31.7 21 21z" fill="currentColor"/>
+          <circle cx="24" cy="24" r="3" fill="#141922"/>
+          <path d="M24 2v5M24 41v5M2 24h5M41 24h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".6"/>
+        </svg>
+        <span>
+          <strong>出海罗盘</strong>
+          <small>GLOBAL REACH INTELLIGENCE · v4</small>
+        </span>
+      </a>
+      <nav class="nav" id="nav" aria-label="主导航"></nav>
+      <div class="side-foot">
+        <div class="chain-pill" id="sideChain"><span class="dot"></span><span>加载中…</span></div>
+        <div class="side-meta" id="sideMeta">正在读取 v4 快照…</div>
+        <a class="side-link" href="#/boundary">v4 口径与边界 →</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="heading">
+          <span class="kicker" id="pageKicker">OVERVIEW</span>
+          <h1 id="pageTitle">总览</h1>
+        </div>
+        <div class="top-right">
+          <span class="pill" id="topSource">数据源：数据存储模块/database v4</span>
+          <span class="pill" id="topGenerated">生成时间 —</span>
+          <span class="pill ok" id="topChain">证据链校验 —</span>
+        </div>
+      </header>
+
+      <main id="view" class="view">
+        <div class="loading">正在加载 v4 快照…</div>
+      </main>
+
+      <footer class="footer">
+        <span>出海罗盘 · v4 分域多库产品与分析层（只读）</span>
+        <span>只存证与分发 · 不持资金、不发起支付、不代持账户、不替人判责</span>
+        <span id="footMeta"></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="kicker">EVIDENCE · 证据下钻</span>
+      <button type="button" class="icon-btn" id="drawerClose" aria-label="关闭证据面板">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

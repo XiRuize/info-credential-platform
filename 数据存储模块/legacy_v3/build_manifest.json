@@ -1,0 +1,955 @@
+{
+  "name": "出海罗盘 Global Reach Intelligence",
+  "version": "3.0.0",
+  "as_of": "2026-12-15",
+  "started_at": "2026-12-15T09:34:51+00:00",
+  "finished_at": "2026-12-15T09:37:04+00:00",
+  "duration_seconds": 133.29,
+  "db": "C:\\Users\\生升\\Desktop\\花旗杯\\platform\\compass.sqlite3",
+  "db_sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977",
+  "counts": {
+    "datasets": 14,
+    "evidence": 38231,
+    "entities": 411,
+    "signals": 757,
+    "needs": 2466,
+    "tenders": 24171,
+    "wealth_people": 1327,
+    "wealth_periods": 1543,
+    "a_share_companies": 6193,
+    "contacts": 56,
+    "chambers": 57,
+    "channels": 185,
+    "gulf_suppliers": 221,
+    "tool_capabilities": 4,
+    "research_datasets": 217,
+    "research_sources": 14,
+    "research_runs": 212,
+    "analysis_artifacts": 8,
+    "quarantine": 21,
+    "data_gaps": 18,
+    "audit_events": 15,
+    "source_registry": 22,
+    "crawl_runs": 2,
+    "announcements": 675,
+    "overseas_entities": 107,
+    "risk_events": 15,
+    "patents": 61,
+    "job_signals": 0,
+    "mdb_notices": 5021,
+    "entity_aliases": 362,
+    "entity_links": 109,
+    "stage_events": 720,
+    "demand_scores": 2028
+  },
+  "datasets": [
+    {
+      "dataset_id": "a_share_contacts",
+      "name": "全量池 A 股公司邮箱（6193 家）",
+      "kind": "contact",
+      "path": "C:\\Users\\生升\\Desktop\\dataroom\\央企海外中标尽调\\出海企业邮箱台账\\全量池_A股公司邮箱_20261208.xlsx",
+      "sheet": "全量池",
+      "rows": 6193,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-08",
+      "sha256": "9d92859f2ca1adc5bb0a24c1b6f397011bab03ccce12e732af59b35bfe3ed406",
+      "confidence": "中",
+      "integration_mode": "bulk_xlsx",
+      "evidence_digest": "328ef9af21469599271a72e19a36dac564673ec8df43407e4833d7c86414885d",
+      "audit_event_id": "AUD_d0bf0472c2_6211d5c8e4",
+      "notes": ""
+    },
+    {
+      "dataset_id": "browser_tool",
+      "name": "dsh-browser-tool 浏览器采集通道",
+      "kind": "tool",
+      "path": "C:\\Users\\生升\\Desktop\\未来\\浏览器操作工具\\dsh-browser-tool",
+      "sheet": "package.json + README.md",
+      "rows": 18,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-15",
+      "sha256": "",
+      "confidence": "运行时能力（非离线数据）",
+      "integration_mode": "capability_registry",
+      "evidence_digest": "62ff0d8010e6c5d6e47e5b98325e71e73f46f1ac49a1656ce718e66a2bb8c1f4",
+      "audit_event_id": "AUD_715aa6e064_eb094820e3",
+      "notes": "运行时采集能力；不纳入离线数据快照，仅登记能力与版本"
+    },
+    {
+      "dataset_id": "chamber_ledger",
+      "name": "商会邮箱台账（国内 + 中东）",
+      "kind": "contact_channel",
+      "path": "C:\\Users\\生升\\Desktop\\dataroom\\央企海外中标尽调\\商会邮箱台账\\商会邮箱台账.xlsx",
+      "sheet": "国内商会+中东商会",
+      "rows": 57,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-08",
+      "sha256": "f78cfa103a2f66665ef34d70c656f0c109414f6a0fa7039f547e64189dfadc77",
+      "confidence": "高",
+      "integration_mode": "bulk_xlsx",
+      "evidence_digest": "6e9dbb1feaa0f124dede0d79e5ef94ebca4ad8b9f027d50e73a7bb919eca9a8d",
+      "audit_event_id": "AUD_d315e643b9_00225205c9",
+      "notes": ""
+    },
+    {
+      "dataset_id": "cninfo_ann",
+      "name": "巨潮资讯·上市公司公告标题流（出海相关）",
+      "kind": "announcement",
+      "path": "platform/cache/announcements.jsonl",
+      "sheet": "沪深A股,港股",
+      "rows": 675,
+      "captured_at": "2026-12-15T09:35:18+00:00",
+      "as_of": "2026-12-15",
+      "sha256": "",
+      "confidence": "高（L1 一手披露，标题级）",
+      "integration_mode": "live_api + landing_zone",
+      "evidence_digest": "406e6aadb2cd8562ffd12e91a650c99ce0815f4c146c57190ad6d6d3364b64cf",
+      "audit_event_id": "AUD_1606ea2bf3_eb97fe5df1",
+      "notes": "落地区保留全部标题 287701 条；入库为通过相关性闸门的 675 条。PDF 链接保留供二级深读。"
+    },
+    {
+      "dataset_id": "eu_ted",
+      "name": "欧盟公共采购公告（TED API）",
+      "kind": "tender",
+      "path": "platform/cache/ted_notices.jsonl",
+      "sheet": "EU 27+ 扩展国",
+      "rows": 3040,
+      "captured_at": "2026-12-15T09:37:04+00:00",
+      "as_of": "2026-12-15",
+      "sha256": "",
+      "confidence": "高（L1 官方结构化 API）",
+      "integration_mode": "live_api + landing_zone",
+      "evidence_digest": "64a660a788dbcfb577be21823843d0f0515194c3c3b5187cf8edade81ea38138",
+      "audit_event_id": "AUD_3ea1571777_6fc782877f",
+      "notes": "CPV 定向（施工/水务/能源装置/电气/机械）且只保留仍在招标的公告；原始响应在 platform/raw/eu_ted/。"
+    },
+    {
+      "dataset_id": "existing_channels",
+      "name": "中东炼糖厂在华采购渠道台账（171 条）",
+      "kind": "derived",
+      "path": "C:\\Users\\生升\\Desktop\\花旗杯\\product\\data\\channels.json",
+      "sheet": "channels.json",
+      "rows": 185,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-07",
+      "sha256": "f0ba032211337407a032b8b700df1ce1d72e301f4229c7dcce247b4deab87f8a",
+      "confidence": "已核验/部分核验/未核验",
+      "integration_mode": "derived_json",
+      "evidence_digest": "c7f7ee664c1b090a2a35f5f775dca75ee570037db152332154b8e149e87eb9fa",
+      "audit_event_id": "AUD_2b8acb7be6_9c66d28db7",
+      "notes": ""
+    },
+    {
+      "dataset_id": "existing_entities",
+      "name": "已有企业画像与项目证据（15 个集团 / 44 个项目）",
+      "kind": "derived",
+      "path": "C:\\Users\\生升\\Desktop\\花旗杯\\product\\data\\entities.json",
+      "sheet": "entities.json",
+      "rows": 15,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-11-29",
+      "sha256": "a16b0379beb27ab37424140bba3f6896a4aafcab869473232b6b126a5cfe6897",
+      "confidence": "高/中/低（逐条）",
+      "integration_mode": "derived_json",
+      "evidence_digest": "5cf5cdc5c9c1ffd30a52b2f1004987eebab2db1a7f22d62e19224852127121d5",
+      "audit_event_id": "AUD_26088d80cc_ceeb315873",
+      "notes": "由 product/build_entities.py 生成；保留 v0 的需求映射与证据文本"
+    },
+    {
+      "dataset_id": "gulf_sourcing",
+      "name": "gulf-sourcing-agent 候选供给池",
+      "kind": "tool",
+      "path": "C:\\Users\\生升\\Desktop\\dataroom\\gulf-sourcing-agent\\.repo-gulf-sourcing-agent\\data\\gulf_sourcing.sqlite3",
+      "sheet": "candidate_pool + audit_event",
+      "rows": 221,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-11",
+      "sha256": "d2be61fb86b7b76d8bc90a5b130d3c6e6c2c5b293a7a96d82db05b27321230e4",
+      "confidence": "候选池，逐条核验状态",
+      "integration_mode": "tool_db",
+      "evidence_digest": "aadab9f701dee3db55204af9f3f87216f096cd7123f036b38257c2225dc2e28b",
+      "audit_event_id": "AUD_485ebecc3b_703360be0d",
+      "notes": ""
+    },
+    {
+      "dataset_id": "outbound_email_ledger",
+      "name": "出海企业邮箱台账（已核验动态）",
+      "kind": "contact_signal",
+      "path": "C:\\Users\\生升\\Desktop\\dataroom\\央企海外中标尽调\\出海企业邮箱台账\\出海企业邮箱台账.xlsx",
+      "sheet": "邮箱台账+待核清单",
+      "rows": 56,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-08",
+      "sha256": "7d22832f8912f88696f08d176efee573b76e1a66bedee1ebdf598f3651f961b2",
+      "confidence": "高",
+      "integration_mode": "bulk_xlsx",
+      "evidence_digest": "53abc37a3ae13eb975c0b0e693575c972dbf8064dcb9a59081f07c86a4dbed44",
+      "audit_event_id": "AUD_362f805f21_d2cbaa1d41",
+      "notes": ""
+    },
+    {
+      "dataset_id": "qrg_governance",
+      "name": "quant-research-governance 数据集登记与数据湖",
+      "kind": "research",
+      "path": "C:\\Users\\生升\\Desktop\\未来\\量化研究\\数据源\\lake\\datasets.json",
+      "sheet": "datasets.json",
+      "rows": 217,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-08",
+      "sha256": "952eb7ec22575dc827772d0754001b11a147276a2362fe51a00ba4c553dcca91",
+      "confidence": "治理登记（口径另见 spec）",
+      "integration_mode": "research_registry",
+      "evidence_digest": "e5a578699130065b82544285467ae086b919dd0778cba04806171ce11de1f639",
+      "audit_event_id": "AUD_98fdbcafb3_bbab0ae6b0",
+      "notes": "只读接入 QRG 的数据集登记；物理文件与 spec 口径仍以外部治理库为准"
+    },
+    {
+      "dataset_id": "sovereign_tenders",
+      "name": "中东主权国家与主权基金招标扫描台账（26 国）",
+      "kind": "tender",
+      "path": "C:\\Users\\生升\\Desktop\\dataroom\\央企海外中标尽调\\03_交付物\\中东主权国家与主权基金在招标的扫描台账_2026-12-07.xlsx",
+      "sheet": "26 country sheets",
+      "rows": 24171,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-07",
+      "sha256": "366a49a953ec90359c38148d470233358f551734e7cebbb0a1e3ae4ec1d2289d",
+      "confidence": "高/中（逐条标注）",
+      "integration_mode": "bulk_xlsx",
+      "evidence_digest": "f617d92de1c1173208478d6a935367e58cdd43cf7e3ca17ca80ef179e2e51974",
+      "audit_event_id": "AUD_e754620d2d_72a7e9d510",
+      "notes": "按 (国别+标的编号+标题) 去重；重复行保留最优状态并计入 duplicate_rows；证据保存归一关键字段，原始整行可按 sheet+row 回查"
+    },
+    {
+      "dataset_id": "valuesight",
+      "name": "ValueSight V5.4.6 提示词体系与样例结论卡",
+      "kind": "research",
+      "path": "C:\\Users\\生升\\Desktop\\未来\\ValueSight提示词体系",
+      "sheet": "agents/index.json + eval/fixtures",
+      "rows": 8,
+      "captured_at": "2026-12-15",
+      "as_of": "2026-12-06",
+      "sha256": "",
+      "confidence": "样例演示数据",
+      "integration_mode": "prompt_registry",
+      "evidence_digest": "c15fe37cb2a8b404df8a87e85550b77afafff1755a23be6cd938e328e17fcb78",
+      "audit_event_id": "AUD_355133f9a9_d0e9e148c9",
+      "notes": "提示词体系与样例结论卡接入；样例为演示数据，不构成投资建议"
+    },
+    {
+      "dataset_id": "wealth_mapping",
+      "name": "全球富豪 Mapping（2000–2025）",
+      "kind": "wealth",
+      "path": "C:\\Users\\生升\\Desktop\\dataroom\\全球富豪mapping研究\\01_交付物\\全球富豪mapping_2000-2025.xlsx",
+      "sheet": "18 sheets",
+      "rows": 1545,
+      "captured_at": "2026-12-15",
+      "as_of": "2025-12-31",
+      "sha256": "d6108b83a0ed67d01076dc4556df25b564b40ce9a08294e82a08aec81893b4b1",
+      "confidence": "中",
+      "integration_mode": "bulk_xlsx",
+      "evidence_digest": "4938192d7a6897331dc346a22147a5994e61ed1a008a73686493b4d0112bf7e8",
+      "audit_event_id": "AUD_f42716ef2f_9d0c97fbfa",
+      "notes": "2016-2025 当前榜 + 2000-2015 历史轨迹；来源为研究整理，原始榜单需二次核验"
+    },
+    {
+      "dataset_id": "worldbank_proc",
+      "name": "世界银行·采购公告（定向监控）",
+      "kind": "mdb",
+      "path": "https://search.worldbank.org/api/v2/procnotices",
+      "sheet": "procnotices",
+      "rows": 1981,
+      "captured_at": "2026-12-15T09:37:03+00:00",
+      "as_of": "2026-12-15",
+      "sha256": "",
+      "confidence": "高（L1 官方 API）",
+      "integration_mode": "live_api",
+      "evidence_digest": "68e5dd9f61ecaf19a9676f17be04e6d3cf424a07b720d0db6f425f48aa6be8f6",
+      "audit_event_id": "AUD_01cf82627d_08342694bf",
+      "notes": "按 8 个行业词 × 30 个国别词定向检索，仅保留截标日落在未来 270 天内的公告；非全库"
+    }
+  ],
+  "data_gaps": [
+    {
+      "gap_id": "gap_cd5f218942",
+      "dataset_id": "sovereign_tenders",
+      "gap_type": "freshness",
+      "detail": "标为在招但截标日已早于数据基准日，可能已延期/已截标",
+      "affected_rows": 3091,
+      "action": "优先复扫门户；在界面标注 due_state=expired，不作为热线索"
+    },
+    {
+      "gap_id": "gap_500650c8cf",
+      "dataset_id": "eu_ted",
+      "gap_type": "coverage_partial",
+      "detail": "TED 仅按 CPV 定向并取最近 40 天窗口的 3040 条（其中在招 2369 条），非欧盟采购全量；咨询/医疗/软件/运输设备类未纳入检索",
+      "affected_rows": 3040,
+      "action": "机会池只用于方向判断；单项目投标仍需回到 TED 原件核对标段与资格条款"
+    },
+    {
+      "gap_id": "gap_845df13464",
+      "dataset_id": "sovereign_tenders",
+      "gap_type": "missing_deadline",
+      "detail": "在招标的中未披露可解析截标日",
+      "affected_rows": 2827,
+      "action": "保留为待核，不参与 30 天到期排序"
+    },
+    {
+      "gap_id": "gap_229cf2b447",
+      "dataset_id": "worldbank_proc",
+      "gap_type": "coverage_partial",
+      "detail": "世行/多边窗口内 1981 条，其中截标未到期 281 条；ADB/AfDB/EBRD/UNGM 均为 403/超时，未纳入",
+      "affected_rows": 1981,
+      "action": "多边机构逐家适配；被 403 的机构登记在信源健康页，不伪造覆盖"
+    },
+    {
+      "gap_id": "gap_1d7f73bf3f",
+      "dataset_id": "cninfo_ann",
+      "gap_type": "field_depth",
+      "detail": "公告为标题级入库（675 条），正文/金额未逐篇解析",
+      "affected_rows": 675,
+      "action": "PDF 全文抽取列为 P1；当前用标题+规则判定动作与阶段，口径在方法论文档中写明"
+    },
+    {
+      "gap_id": "gap_1037f78253",
+      "dataset_id": "cninfo_ann",
+      "gap_type": "missing_amount",
+      "detail": "出海相关公告标题未含可解析金额（金额多在 PDF 正文，需二级深读）",
+      "affected_rows": 651,
+      "action": "以条数计，不参与金额求和；需要金额时按 evidence 里的 pdf_url 做二级抽取"
+    },
+    {
+      "gap_id": "gap_32f6c19875",
+      "dataset_id": "sovereign_tenders",
+      "gap_type": "duplicate_rows",
+      "detail": "同一 (国别+标的编号+标题) 的重复行，已按状态择优",
+      "affected_rows": 427,
+      "action": "保留最优状态；原始行数计入 source_rows，避免重复计数"
+    },
+    {
+      "gap_id": "gap_8c325e3b31",
+      "dataset_id": "a_share_contacts",
+      "gap_type": "missing_contact",
+      "detail": "A 股全量池中无公开商务邮箱的主体",
+      "affected_rows": 254,
+      "action": "保持空值，不补猜；由客户经理走官网/公告二次核实"
+    },
+    {
+      "gap_id": "gap_0c15dfed48",
+      "dataset_id": "chamber_ledger",
+      "gap_type": "pending_verification",
+      "detail": "商会/贸促会待核渠道（未列公开邮箱）",
+      "affected_rows": 11,
+      "action": "只作为人工拓展线索，不进入联系方式主数据"
+    },
+    {
+      "gap_id": "gap_da222ca766",
+      "dataset_id": "outbound_email_ledger",
+      "gap_type": "pending_verification",
+      "detail": "一手披露待核的出海主体（有动态、无已核邮箱）",
+      "affected_rows": 5,
+      "action": "进入待核清单，不作为已触达客户"
+    },
+    {
+      "gap_id": "gap_38bc3ed449",
+      "dataset_id": "zxgk",
+      "gap_type": "source_blocked",
+      "detail": "中国执行信息公开网（被执行人/失信） 不可自动采集：查询表单提交携带 checkyzm 验证码校验；合规要求不绕过，改为人工/授权通道",
+      "affected_rows": 0,
+      "action": "登记为阻断；改人工/授权/采购通道，不在产品中伪造该维度数据"
+    },
+    {
+      "gap_id": "gap_7c696933b9",
+      "dataset_id": "creditchina",
+      "gap_type": "source_blocked",
+      "detail": "信用中国（行政处罚/失信） 不可自动采集：前置 WAF 返回 412，需浏览器指纹与 Cookie 会话",
+      "affected_rows": 0,
+      "action": "登记为阻断；改人工/授权/采购通道，不在产品中伪造该维度数据"
+    },
+    {
+      "gap_id": "gap_e75a93cb22",
+      "dataset_id": "gsxt",
+      "gap_type": "source_blocked",
+      "detail": "国家企业信用信息公示系统（工商） 不可自动采集：返回 521，Cloudflare 类挑战；需人工会话或采购接口",
+      "affected_rows": 0,
+      "action": "登记为阻断；改人工/授权/采购通道，不在产品中伪造该维度数据"
+    },
+    {
+      "gap_id": "gap_74e368e331",
+      "dataset_id": "customs_credit",
+      "gap_type": "source_blocked",
+      "detail": "中国海关企业进出口信用信息公示平台 不可自动采集：412 前置校验，需带 Cookie 的浏览器会话",
+      "affected_rows": 0,
+      "action": "登记为阻断；改人工/授权/采购通道，不在产品中伪造该维度数据"
+    },
+    {
+      "gap_id": "gap_f6726de31a",
+      "dataset_id": "mofcom_odi",
+      "gap_type": "source_blocked",
+      "detail": "商务部·境外投资企业(机构)名录 不可自动采集：域名 TLS 握手失败（旧版 TLS 套件），需降级代理或采购",
+      "affected_rows": 0,
+      "action": "登记为阻断；改人工/授权/采购通道，不在产品中伪造该维度数据"
+    },
+    {
+      "gap_id": "gap_da6fa11306",
+      "dataset_id": "job_51job",
+      "gap_type": "source_blocked",
+      "detail": "前程无忧（51job） 不可自动采集：阿里云 WAF：返回 _waf_ 挑战页，需 JS 执行",
+      "affected_rows": 0,
+      "action": "登记为阻断；改人工/授权/采购通道，不在产品中伪造该维度数据"
+    },
+    {
+      "gap_id": "gap_d1e21ec924",
+      "dataset_id": "job_zhipin",
+      "gap_type": "source_blocked",
+      "detail": "BOSS 直聘 不可自动采集：返回 code=37「您的环境存在异常」，风控拦截",
+      "affected_rows": 0,
+      "action": "登记为阻断；改人工/授权/采购通道，不在产品中伪造该维度数据"
+    },
+    {
+      "gap_id": "gap_975452c763",
+      "dataset_id": "job_signals",
+      "gap_type": "source_blocked",
+      "detail": "招聘通道 7 条全部被 WAF/验证码/区域限制拦截：BOSS直聘、前程无忧、猎聘、智联招聘、LinkedIn、Bayt.com（中东）、国聘（国资央企）",
+      "affected_rows": 0,
+      "action": "不绕过风控；以公告的境外主体设立/投产作落地深度代理，并预留授权 feed 接口"
+    }
+  ],
+  "chain": {
+    "ok": true,
+    "events_checked": 15,
+    "datasets_checked": 14,
+    "evidence_checked": 38231,
+    "problems": [],
+    "last_hash": "d567536c75beaadfff95d540facd335173e22c533b20b26b7a2ea28646bb76ce"
+  },
+  "module_stats": {
+    "wealth_mapping": {
+      "rows": 1545,
+      "current_records": 722,
+      "current_unique_names": 714,
+      "duplicate_current_records": 14,
+      "history_records": 823,
+      "legacy_people": 606,
+      "china_related_current": 156
+    },
+    "sovereign_tenders": {
+      "rows": 24171,
+      "source_rows": 24598,
+      "duplicate_rows": 427,
+      "quarantined": 5,
+      "active": 14650,
+      "awarded": 972,
+      "closed": 6555,
+      "history": 1926,
+      "other": 68,
+      "active_expired_due": 3091,
+      "countries": 26
+    },
+    "contacts": {
+      "a_share": {
+        "rows": 6193,
+        "with_email": 5939,
+        "no_email": 254,
+        "source_rows": 6193
+      },
+      "chambers": {
+        "rows": 57,
+        "pending": 11,
+        "domestic": 36,
+        "middle_east": 21
+      }
+    },
+    "targets": {
+      "existing_entities": {
+        "rows": 15,
+        "entities_total": 49,
+        "groups": 15,
+        "outbound_companies": 38,
+        "signals": 82,
+        "needs": 294
+      },
+      "outbound_email_ledger": {
+        "rows": 56,
+        "companies": 38,
+        "signals": 38,
+        "pending": 5,
+        "contacts": 56
+      }
+    },
+    "existing_channels": {
+      "rows": 185,
+      "channels": 171,
+      "excluded": 14
+    },
+    "gulf_sourcing": {
+      "rows": 221,
+      "candidate_pool": 221,
+      "audit_events": 223,
+      "refusals": 2,
+      "cert_status": 0,
+      "quote_compare": 0
+    },
+    "qrg_governance": {
+      "rows": 217,
+      "datasets": 217,
+      "sources": 14,
+      "runs": 212
+    },
+    "valuesight": {
+      "rows": 8,
+      "systems": 1,
+      "domains": 12,
+      "agents": 23,
+      "prompt_files": 36,
+      "sample_cards": 8,
+      "runnable": false
+    },
+    "browser_tool": {
+      "rows": 18,
+      "tools": 18,
+      "version": "0.9.1",
+      "mode": "runtime"
+    },
+    "tool_registry": {
+      "tools": 4
+    },
+    "cninfo_ann": {
+      "rows": 675,
+      "landing_rows": 287701,
+      "parsed_rows": 5205,
+      "dropped_risk_domestic": 4530,
+      "overseas_rows": 674,
+      "entities": 398,
+      "by_action": {
+        "invest": 179,
+        "risk": 15,
+        "contract": 67,
+        "patent": 61,
+        "award": 16,
+        "ma": 114,
+        "finance": 202,
+        "build": 10,
+        "operate": 11
+      },
+      "countries": 52,
+      "top_countries": {
+        "中国香港": 137,
+        "泰国": 37,
+        "美国": 34,
+        "越南": 24,
+        "新加坡": 22,
+        "马来西亚": 18,
+        "巴西": 11,
+        "印度尼西亚": 10,
+        "阿联酋": 8,
+        "埃及": 8,
+        "沙特阿拉伯": 8,
+        "俄罗斯": 7
+      },
+      "overseas_entities": 107,
+      "patents": 61,
+      "risk_events": 15,
+      "window": [
+        "2026-06-18",
+        "2026-12-15"
+      ]
+    },
+    "worldbank_proc": {
+      "rows": 1981,
+      "countries": 119,
+      "by_country": {
+        "智利": 257,
+        "墨西哥": 189,
+        "哈萨克斯坦": 120,
+        "摩洛哥": 114,
+        "埃及": 108,
+        "埃塞俄比亚": 90,
+        "Eastern and Southern Africa": 88,
+        "Bangladesh": 65,
+        "Tanzania": 50,
+        "巴基斯坦": 47,
+        "Western and Central Africa": 44,
+        "West Bank and Gaza": 39,
+        "乌兹别克斯坦": 35,
+        "尼日利亚": 35,
+        "肯尼亚": 27
+      }
+    },
+    "eu_ted": {
+      "rows": 3040,
+      "pages": null,
+      "total_available": null,
+      "requests": null,
+      "deadline_open": 2369,
+      "due_soon": 2362,
+      "countries": 33,
+      "query": "",
+      "source": "cache",
+      "error": ""
+    },
+    "entity": {
+      "links": 109,
+      "groups": 27,
+      "index_aliases": 11941,
+      "risk_high": 1,
+      "risk_watch": 3,
+      "risk_top": [
+        {
+          "entity_id": "ent_19ca2d",
+          "score": 75,
+          "level": "high",
+          "events": 7,
+          "latest": "2026-12-07",
+          "samples": [
+            "内幕消息有关俄罗斯采矿牌照之法律诉讼最新情况之补充公布",
+            "内幕消息有关俄罗斯采矿牌照之法律诉讼之最新情况",
+            "内幕消息有关俄罗斯采矿牌照之法律诉讼最新情况之补充公布"
+          ]
+        },
+        {
+          "entity_id": "ent_b79b7f",
+          "score": 39,
+          "level": "watch",
+          "events": 2,
+          "latest": "2026-07-13",
+          "samples": [
+            "关于收到佳沃品鲜（北京）企业管理有限公司《关于智利子公司国际商事仲裁进展的通知函》的公告",
+            "关于收到佳沃品鲜（北京）企业管理有限公司《关于其智利子公司国际商事仲裁进展的通知函》的公告"
+          ]
+        },
+        {
+          "entity_id": "ent_cdee6e",
+          "score": 39,
+          "level": "watch",
+          "events": 1,
+          "latest": "2026-07-03",
+          "samples": [
+            "内幕信息╱海外监管公告 - 关于参股公司之控股子公司收到法院受理破产清算裁定的公告"
+          ]
+        },
+        {
+          "entity_id": "ent_343b9f",
+          "score": 39,
+          "level": "watch",
+          "events": 1,
+          "latest": "2026-09-09",
+          "samples": [
+            "向美国纽约南区破产法院提交(I)认可境外主要程序、(II)认可境外代表及(III)若干相关济助之核证呈请通告"
+          ]
+        },
+        {
+          "entity_id": "ent_d56a0b",
+          "score": 22,
+          "level": "low",
+          "events": 1,
+          "latest": "2026-07-03",
+          "samples": [
+            "上海电气关于印度莎圣燃煤电站项目的重大仲裁进展公告"
+          ]
+        },
+        {
+          "entity_id": "ent_e99e52",
+          "score": 22,
+          "level": "low",
+          "events": 1,
+          "latest": "2026-06-24",
+          "samples": [
+            "浙江华海药业股份有限公司关于公司涉及仲裁案件的进展公告"
+          ]
+        },
+        {
+          "entity_id": "ent_58c73f",
+          "score": 18,
+          "level": "low",
+          "events": 1,
+          "latest": "2026-09-25",
+          "samples": [
+            "上海盟科药业股份有限公司关于美国子公司诉讼进展的公告"
+          ]
+        },
+        {
+          "entity_id": "ent_150b62",
+          "score": 18,
+          "level": "low",
+          "events": 1,
+          "latest": "2026-11-20",
+          "samples": [
+            "关于美国子公司涉及诉讼事项的提示性公告"
+          ]
+        }
+      ]
+    },
+    "needs_backfilled": {
+      "entities": 362
+    },
+    "progress": {
+      "entities": 433,
+      "funnel": {
+        "S0": 8,
+        "S1": 276,
+        "S2": 66,
+        "S3": 14,
+        "S4": 12,
+        "S5": 57
+      },
+      "transitions": 22,
+      "conversion": [
+        {
+          "from": "S0",
+          "to": "S1",
+          "from_n": 8,
+          "to_n": 276,
+          "rate": 3450.0
+        },
+        {
+          "from": "S1",
+          "to": "S2",
+          "from_n": 276,
+          "to_n": 66,
+          "rate": 23.9
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "from_n": 66,
+          "to_n": 14,
+          "rate": 21.2
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "from_n": 14,
+          "to_n": 12,
+          "rate": 85.7
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "from_n": 12,
+          "to_n": 57,
+          "rate": 475.0
+        }
+      ],
+      "moved_sample": [
+        {
+          "entity_id": "ent_0019ba",
+          "stage": "S1",
+          "fresh": 1,
+          "signals": 1,
+          "momentum": "持平",
+          "next": "S2",
+          "next_hint": "看是否中标或签约；对应投标保函 → 履约保函 → 信用证",
+          "watch": [
+            "资格预审通过",
+            "投标/中标公告",
+            "框架协议"
+          ],
+          "basis": "关于对外投资设立香港全资子公司及越南孙公司的公告"
+        },
+        {
+          "entity_id": "ent_00a808",
+          "stage": "S1",
+          "fresh": 2,
+          "signals": 2,
+          "momentum": "持平",
+          "next": "S2",
+          "next_hint": "看是否中标或签约；对应投标保函 → 履约保函 → 信用证",
+          "watch": [
+            "资格预审通过",
+            "投标/中标公告",
+            "框架协议"
+          ],
+          "basis": "关于香港联交所审议公司发行境外上市股份（H股）的公告"
+        },
+        {
+          "entity_id": "ent_0127c5",
+          "stage": "S1",
+          "fresh": 5,
+          "signals": 5,
+          "momentum": "持平",
+          "next": "S2",
+          "next_hint": "看是否中标或签约；对应投标保函 → 履约保函 → 信用证",
+          "watch": [
+            "资格预审通过",
+            "投标/中标公告",
+            "框架协议"
+          ],
+          "basis": "传音控股关于境外上市股份（H股）挂牌并上市交易的公告"
+        },
+        {
+          "entity_id": "ent_017b3f",
+          "stage": "S2",
+          "fresh": 5,
+          "signals": 5,
+          "momentum": "持平",
+          "next": "S3",
+          "next_hint": "看是否开工/发货；对应贸易融资、进度款、设备预付款",
+          "watch": [
+            "开工/首批发货",
+            "履约保函",
+            "信用证开立"
+          ],
+          "basis": "关于签署“沙特阿拉伯市政污水处理厂长期运维合同第10包（北部区域）”项目长期运营与维护协议的公告"
+        },
+        {
+          "entity_id": "ent_018693",
+          "stage": "S1",
+          "fresh": 1,
+          "signals": 1,
+          "momentum": "持平",
+          "next": "S2",
+          "next_hint": "看是否中标或签约；对应投标保函 → 履约保函 → 信用证",
+          "watch": [
+            "资格预审通过",
+            "投标/中标公告",
+            "框架协议"
+          ],
+          "basis": "关于对外投资在香港设立全资子公司及孙公司的公告"
+        }
+      ]
+    },
+    "demand": {
+      "rows": 2028,
+      "entities_covered": 283,
+      "countries": 64,
+      "top_countries": [
+        {
+          "country": "沙特",
+          "exposure_high": 51952.6
+        },
+        {
+          "country": "阿联酋",
+          "exposure_high": 28012.6
+        },
+        {
+          "country": "伊拉克",
+          "exposure_high": 19333.8
+        },
+        {
+          "country": "卡塔尔",
+          "exposure_high": 15145.2
+        },
+        {
+          "country": "科威特",
+          "exposure_high": 14101.1
+        },
+        {
+          "country": "巴西",
+          "exposure_high": 4790.5
+        },
+        {
+          "country": "埃及",
+          "exposure_high": 2800.0
+        },
+        {
+          "country": "沙特阿拉伯",
+          "exposure_high": 1585.8
+        },
+        {
+          "country": "新加坡",
+          "exposure_high": 1417.4
+        },
+        {
+          "country": "北美",
+          "exposure_high": 1400.0
+        },
+        {
+          "country": "中国香港",
+          "exposure_high": 1134.3
+        },
+        {
+          "country": "印尼",
+          "exposure_high": 1076.3
+        },
+        {
+          "country": "希腊",
+          "exposure_high": 980.0
+        },
+        {
+          "country": "泰国",
+          "exposure_high": 779.2
+        },
+        {
+          "country": "塞浦路斯",
+          "exposure_high": 336.0
+        }
+      ],
+      "by_line": [
+        {
+          "product_line": "settlement",
+          "exposure_high": 51967.2
+        },
+        {
+          "product_line": "fx",
+          "exposure_high": 41573.7
+        },
+        {
+          "product_line": "ma_project",
+          "exposure_high": 28581.9
+        },
+        {
+          "product_line": "trade_finance",
+          "exposure_high": 15590.1
+        },
+        {
+          "product_line": "guarantee",
+          "exposure_high": 7795.1
+        },
+        {
+          "product_line": "cash_mgmt",
+          "exposure_high": 0.0
+        }
+      ]
+    },
+    "source_registry": {
+      "total": 22,
+      "by_grade": {
+        "L1": 9,
+        "L2": 6,
+        "L4": 4,
+        "L3": 3
+      },
+      "by_status": {
+        "unknown": 15,
+        "blocked": 7
+      },
+      "live": [],
+      "blocked": [
+        "zxgk",
+        "creditchina",
+        "gsxt",
+        "customs_credit",
+        "mofcom_odi",
+        "job_51job",
+        "job_zhipin"
+      ]
+    },
+    "jobs": {
+      "channels": 7,
+      "rows": 0
+    }
+  },
+  "source_summary": {
+    "total": 22,
+    "by_grade": {
+      "L1": 9,
+      "L2": 6,
+      "L4": 4,
+      "L3": 3
+    },
+    "by_status": {
+      "unknown": 15,
+      "blocked": 7
+    },
+    "live": [],
+    "blocked": [
+      "zxgk",
+      "creditchina",
+      "gsxt",
+      "customs_credit",
+      "mofcom_odi",
+      "job_51job",
+      "job_zhipin"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": "abc",
+  "result": {
+    "pages": 1,
+    "data": [
+      {
+        "SECUCODE": "000001.SZ",
+        "SECURITY_CODE": "000001",
+        "SECURITY_NAME_ABBR": "平安银行",
+        "ORG_NAME": "平安银行股份有限公司",
+        "ORG_NAME_EN": "Ping An Bank Co.,Ltd",
+        "REG_NUM": "91440300192185379H",
+        "REG_CAPITAL": 19405918198,
+        "CURRENCY": "人民币",
+        "FOUND_DATE": "1987-12-22 00:00:00",
+        "LISTING_DATE": "1991-04-03 00:00:00",
+        "LEGAL_PERSON": "谢永林",
+        "CHAIRMAN": "谢永林",
+        "PRESIDENT": "冀光恒",
+        "SECRETARY": "周强",
+        "INDEDIRECTORS": "无",
+        "REG_ADDRESS": "广东省深圳市罗湖区深南东路5047号",
+        "ADDRESS": "广东省深圳市罗湖区深南东路5047号",
+        "ADDRESS_POSTCODE": "518001",
+        "ORG_WEB": "http://bank.pingan.com",
+        "ORG_EMAIL": "pab_db@pingan.com.cn",
+        "ORG_TEL": "0755-82080387",
+        "EMP_NUM": 41000,
+        "BUSINESS_SCOPE": "吸收公众存款；发放短期、中期和长期贷款",
+        "MAIN_BUSINESS": "商业银行业务",
+        "EM2016": "金融-银行-股份制银行",
+        "INDUSTRYCSRC1": "金融业",
+        "PROVINCE": "广东",
+        "TRADE_MARKET": "深圳证券交易所",
+        "ACTUAL_HOLDER": "中国平安保险(集团)股份有限公司",
+        "LAW_FIRM": "广东信达律师事务所",
+        "ACCOUNTFIRM_NAME": "安永华明会计师事务所",
+        "ORG_PROFILE": "平安银行股份有限公司是一家股份制商业银行。",
+        "FORMERNAME": "深发展A"
+      }
+    ]
+  }
+}

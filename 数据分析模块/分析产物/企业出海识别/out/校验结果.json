@@ -1,0 +1,91 @@
+{
+  "n": 6193,
+  "auc_norev_vs_overseas_ratio10pct": 0.568,
+  "auc_nobeh_vs_has_overseas_signal": 0.687,
+  "auc_nodeal_vs_has_inv_doc": 0.559,
+  "positives_ratio10": 1915,
+  "positives_signal": 722,
+  "positives_inv_doc": 1374,
+  "strategy_stats": {
+    "产能出海型": {
+      "n": 587,
+      "oei_mean": 20.76,
+      "odr_mean": 7.73,
+      "occ_mean": 51.53,
+      "overseas_ratio_mean": 0.145
+    },
+    "市场开拓型": {
+      "n": 1360,
+      "oei_mean": 24.62,
+      "odr_mean": 8.01,
+      "occ_mean": 64.86,
+      "overseas_ratio_mean": 0.399
+    },
+    "弱信号/待验证": {
+      "n": 958,
+      "oei_mean": 7.71,
+      "odr_mean": 8.59,
+      "occ_mean": 46.45,
+      "overseas_ratio_mean": 0.051
+    },
+    "未出海/无证据": {
+      "n": 2727,
+      "oei_mean": 5.14,
+      "odr_mean": 10.45,
+      "occ_mean": 42.71,
+      "overseas_ratio_mean": 0.002
+    },
+    "贸易/渠道型": {
+      "n": 288,
+      "oei_mean": 16.21,
+      "odr_mean": 8.75,
+      "occ_mean": 51.94,
+      "overseas_ratio_mean": 0.072
+    },
+    "资本出海型": {
+      "n": 273,
+      "oei_mean": 35.8,
+      "odr_mean": 4.95,
+      "occ_mean": 60.57,
+      "overseas_ratio_mean": 0.244
+    }
+  },
+  "score_quantiles": {
+    "oei": [
+      4.17,
+      8.28,
+      18.62,
+      29.61,
+      51.47
+    ],
+    "odr": [
+      0.0,
+      0.0,
+      9.77,
+      31.58,
+      86.88
+    ],
+    "occ": [
+      44.98,
+      46.58,
+      55.96,
+      71.09,
+      83.65
+    ]
+  },
+  "counts": {
+    "legal_events_total": 7371,
+    "companies_with_legal": 1821,
+    "companies_with_severe": 69,
+    "companies_with_overseas_legal": 10,
+    "companies_with_inv_docs": 1374,
+    "companies_with_overseas_revenue": 3284,
+    "companies_with_pccz_direct": 5,
+    "companies_with_pccz_related": 86,
+    "companies_with_auction": 990,
+    "companies_with_auction_equity": 403,
+    "companies_with_csrc_penalty": 92,
+    "companies_with_sse_measure": 1411
+  },
+  "sanctions_exact_hits": {}
+}

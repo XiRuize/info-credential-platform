@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>出海罗盘 · Global Reach Intelligence</title>
+  <meta name="description" content="出海罗盘：公开信号驱动的中资出海情报与跨境金融需求平台">
+  <style>__COMPASS_CSS__</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/overview" aria-label="出海罗盘首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-opacity=".22"/><path d="M31.7 16.3 27 27 16.3 31.7 21 21z" fill="currentColor"/><circle cx="24" cy="24" r="3" fill="var(--bg)"/><path d="M24 2v5M24 41v5M2 24h5M41 24h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".6"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>出海罗盘</strong>
+          <small>GLOBAL REACH INTELLIGENCE</small>
+        </span>
+      </a>
+      <div class="nav-scroll" id="navScroll"></div>
+      <div class="sidebar-foot">
+        <div class="status-line"><span class="status-dot"></span><span>证据链已验证</span></div>
+        <div class="foot-muted" id="sideCaptured">数据截至 2026-12-07</div>
+        <button class="icon-btn side-theme" data-act="toggle-theme" title="切换主题" aria-label="切换主题">
+          <span data-theme-icon></span><span>切换主题</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="page-heading">
+          <span class="page-en" id="pageEn">COMMAND CENTER</span>
+          <h1 id="pageTitle">总览</h1>
+        </div>
+        <div class="searchbox" id="searchbox">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <input id="globalSearch" type="search" autocomplete="off" spellcheck="false" placeholder="搜索企业、标的、人物、邮箱…" aria-label="全局搜索">
+          <kbd>/</kbd>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="top-meta">
+          <span class="chain-badge" title="证据链校验结果"><span class="status-dot"></span>链校验通过</span>
+          <span class="asof" id="topAsOf">AS OF 2026-12-15</span>
+        </div>
+      </header>
+
+      <main id="view" class="view"></main>
+      <footer class="footer">
+        <span>出海罗盘 · Global Reach Intelligence</span>
+        <span>只存证与分发 · 不持资金、不发起支付、不代持账户、不替人判责</span>
+        <span id="footVersion">v2.0</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" data-act="close-drawer"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-kicker" id="drawerKicker">DETAIL</span>
+      <button class="icon-btn" data-act="close-drawer" aria-label="关闭详情">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script id="snapshot" type="application/json">__COMPASS_SNAPSHOT__</script>
+  <script>__COMPASS_JS__</script>
+</body>
+</html>

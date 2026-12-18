@@ -1,0 +1,39 @@
+{
+  "result": {
+    "data": [
+      {
+        "SECUCODE": "000001.SZ",
+        "END_DATE": "2025-09-30 00:00:00",
+        "HOLDER_RANK": 1,
+        "HOLDER_NAME": "中国平安保险(集团)股份有限公司-集团本级-自有资金",
+        "HOLDER_CODE": "10000001",
+        "IS_HOLDORG": 1,
+        "HOLD_NUM_RATIO": 49.56,
+        "HOLD_NUM": 9618540000,
+        "SHARES_TYPE": "A股"
+      },
+      {
+        "SECUCODE": "000001.SZ",
+        "END_DATE": "2025-06-30 00:00:00",
+        "HOLDER_RANK": 1,
+        "HOLDER_NAME": "中国平安保险(集团)股份有限公司-集团本级-自有资金",
+        "HOLDER_CODE": "10000001",
+        "IS_HOLDORG": 1,
+        "HOLD_NUM_RATIO": 49.56,
+        "HOLD_NUM": 9618540000,
+        "SHARES_TYPE": "A股"
+      },
+      {
+        "SECUCODE": "000001.SZ",
+        "END_DATE": "2025-09-30 00:00:00",
+        "HOLDER_RANK": 2,
+        "HOLDER_NAME": "香港中央结算有限公司",
+        "HOLDER_CODE": "10000002",
+        "IS_HOLDORG": 1,
+        "HOLD_NUM_RATIO": 6.15,
+        "HOLD_NUM": 1193500000,
+        "SHARES_TYPE": "A股"
+      }
+    ]
+  }
+}

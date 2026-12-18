@@ -1,0 +1,19 @@
+{
+ "generated_at": "2026-12-17T17:09:00+08:00",
+ "data_as_of": {
+  "prices": "2026M11",
+  "flows": "2024 年度（China, partner=World）"
+ },
+ "fx_usd_cny_assumed": 7.1,
+ "crude_benchmark_usd_t_2024": 591.59,
+ "crude_landed_usd_t_base": 699.1,
+ "rows": {
+  "品质价差": 8,
+  "成本曲线": 11,
+  "到岸溢价": 11,
+  "敏感性": 20,
+  "压力测试": 6,
+  "套利方向": 11
+ },
+ "note": "运费/关税/保险费/港杂为参数假设，非实测；见 params.csv 与报告第 5 节"
+}

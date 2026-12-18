@@ -1,0 +1,27 @@
+{
+  "totalAnnouncement": 2,
+  "totalpages": 1,
+  "hasMore": false,
+  "announcements": [
+    {
+      "announcementId": "1225723508",
+      "secCode": "600267",
+      "secName": "海正药业",
+      "announcementTitle": "关于<em>境外投资</em>设立全资子公司的公告",
+      "announcementTime": 1765296000000,
+      "adjunctUrl": "finalpage/2026-12-10/1225723508.PDF",
+      "announcementType": "01010503||010113||",
+      "columnId": "szse"
+    },
+    {
+      "announcementId": "1225723509",
+      "secCode": "000001",
+      "secName": "平安银行",
+      "announcementTitle": "关于<em>中标</em>重大合同的公告",
+      "announcementTime": 1765382400000,
+      "adjunctUrl": "finalpage/2026-12-11/1225723509.PDF",
+      "announcementType": "01010503||",
+      "columnId": "szse"
+    }
+  ]
+}
