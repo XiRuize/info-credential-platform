@@ -5,6 +5,14 @@
 > 本仓库为参赛主仓。当前版本：README v6（2026-12-18）；**现行数据版本为 v4「分域多库」**（v3 数据中枢已冻结为历史承接）。
 > 2026-12-17 已按功能模块重组目录（数据获取 / 数据存储 / 数据分析 / 智能体 / 前端 / 测试 / 临时工作目录），2026-12-18 将产品级报告独立到 `产品开发报告与调研/`，新增 v4「港航地图」视图与 `数据分析模块/analysis/shipping.py` 专题分析层；同日晚间再升级为多模态分析层：`analysis/enterprise.py`（出海意愿 OEI/ODR/OCC）、`analysis/flows.py`（物流·资金流·信息流）、`analysis/network.py`（企业关联图谱 + 供应链上下游链条），前端新增 4 个视图（08 出海意愿 / 09 三流总览 / 10 供应链链条 / 11 企业关联图谱）；详见「三、仓库结构」。
 
+**2026-12-18 存证内核并入（历史分支 `origin/feat/c1-jcs-hash`）**
+
+- **数据存储模块下属功能** `数据存储模块/attestation/`：C1 RFC 8785 JCS/ULID/Envelope/4 份 JSON Schema、C2 SD-JWT Node 凭证服务（`credential/`）、C3 追加式哈希链 + RFC 6962 Merkle 包含证明 + 本地 HMAC 锚点、C4 三分区 SQLite Store（Blob/对象/链，决策与证据同事务）。
+- **数据分析模块下属功能** `数据分析模块/verification/`：C5 角色裁剪披露（regulator/buyer/competitor/public + 字段承诺 + manifest HMAC）、C6 Python 离线验证器、CLI 与纯前端网页验真。
+- **与现有 v4 证据链的分工**：`数据存储模块/database/06_evidence.sqlite3` 仍是全量数据仓库的证据台账与 59 项 `verify` 自检；`attestation` 负责把单个归一对象导出为**离开平台可离线验真**的证据包。二者并存，不替换。
+- **未迁入**：旧 `face_b` B1–B4 采集/实体/需求流水线（当前 `数据获取模块`、`数据分析模块` 已有 v4 实现）；A2 确认闸门仅有设计稿，归档于 `数据存储模块/文档/存证-A2确认闸门设计.md`。
+- **验证**：新增 `测试模块/test_attestation_*.py` 66 项，Python 全量与 Node 凭证服务 5 项均通过；详见 `数据存储模块/attestation/README.md` 与 `数据分析模块/verification/README.md`。
+
 ### 2026-12-16 更新：v4 分域多库定为现行版本 + 一致性修复（v4.1）
 
 **现行版本：v4 分域多库。** 全部数据代码在 `数据存储模块/warehouse/`，数据字典见 [`数据存储模块/文档/数据仓库分域多库-设计与字典.md`](数据存储模块/文档/数据仓库分域多库-设计与字典.md)。
@@ -23,7 +31,7 @@ python -m 数据存储模块.warehouse.build      # 重建 8 个域库 + 物化�
 python -m 数据存储模块.warehouse.verify     # 只读自检：一致性检查 + 证据链逐条哈希
 .\run_compass.cmd build                # 同上（已转发到 v4）
 .\run_compass.cmd verify               # 同上
-python -m unittest discover -s 测试模块 -q   # 165 个用例（覆盖 v3 冻结库、v4 应用层、港航地图、出海意愿/三流/图谱/链条契约；v4 另有 verify 守门）
+python -m unittest discover -s 测试模块 -q   # 231 个用例（覆盖 v3 冻结库、v4 应用层、港航地图、出海意愿/三流/图谱/链条契约、存证内核与离线验真；v4 另有 verify 守门）
 ```
 
 **本期实测（v4 现行，2026-12-18 重建，以 `数据存储模块/database/build_manifest.json` 与 `数据存储模块/database/verify.json` 为准；数据层在持续采集重建，具体数字以这两个文件为准）**：
@@ -37,7 +45,7 @@ python -m unittest discover -s 测试模块 -q   # 165 个用例（覆盖 v3 冻
 - **分析层**：`数据分析模块/analysis/enterprise.py`（OEI 出海意愿指数 100 分 + ODR 需求强度 + OCC 合规信用，读 `数据分析模块/分析产物/企业出海识别/out/企业出海评分_全量.csv`，6,193 家 × 57 字段）；`analysis/flows.py`（物流·资金流·信息流「三流」载荷）；`analysis/network.py`（企业关联图谱 `company_graph` 与 12 个商品的全球供应链链条 `supply_chain_payload`）。
 - **应用层**：`app/serve.py` 新增 `GET /api/v4/enterprise`、`/api/v4/enterprise/{company_id}`、`/api/v4/flows`、`/api/v4/graph/company/{company_id}?limit=`、`/api/v4/supply-chain`；`app/export.py` 快照新增顶层键 `enterprise` / `flows` / `supply_chain`；`app/queries.py` 的 `company_detail` 增加 `enterprise_score`。
 - **前端（v4 单页应用，11 个主视图）**：新增 08 `#/enterprise` 出海意愿（KPI、六档战略分布、OEI/ODR/OCC 分位、筛选榜单、OEI×OCC 四象限散点、收敛效度）；09 `#/flows` 三流总览（咽喉异动/CCFI 分航线、SAFE 分地区跨境收支与结售汇、汇率利率、ODI、事件/政策/招标，点击条目展开明细）；10 `#/chain` 供应链链条（12 个商品「上游资源国 → 进口规模 → 政策监管 → 物流节点 → 下游出口/相关行业企业」可点击节点链）；11 `#/graph` 企业关联图谱（股东/兄弟公司/海外国家/行业节点，点击节点右侧明细）；企业 360 详情页新增「出海意愿评分」卡片与「查看关联图谱 →」入口。
-- **测试**：新增 `测试模块/test_app_v4_views.py`（8 项契约测试：OEI 与 CSV/库对账、三流与库对账、供应链与库对账、图谱节点/边完整性、前端路由与无 CDN），全量 165 项通过。
+- **测试**：新增 `测试模块/test_app_v4_views.py`（8 项契约测试：OEI 与 CSV/库对账、三流与库对账、供应链与库对账、图谱节点/边完整性、前端路由与无 CDN），当时全量 165 项通过（并入存证内核后现为 231 项）。
 
 **v4.1 历史修复（2026-12-16，保留备查）**
 
@@ -163,16 +171,18 @@ B 情报流（门户·公告·台账）
 ├─ 数据存储模块/
 │  ├─ warehouse/                        v4 分域多库构建 build.py 与自检 verify.py
 │  ├─ database/                         v4 现行库：01–08 域库、物化总库 compass.sqlite3、sql/、manifest、verify
+│  ├─ attestation/                      存证内核（历史分支 C1–C4）：JCS/ULID/Envelope、哈希链/Merkle/锚点、三分区 Store、SD-JWT 凭证服务（credential/）
 │  ├─ legacy_v3/                        v3 冻结库 compass.sqlite3、schema.sql、旧 build_manifest.json
 │  ├─ raw/                              原始响应与规范落盘（运行生成，git 忽略）
 │  ├─ cache/                            断点状态、并发锁、日志、探针/注册表缓存（运行生成）
 │  ├─ exports/                          v3 快照与运行摘要 runs/（运行生成）
-│  └─ 文档/                             分域多库设计与字典、v3 架构与口径、v3 运行说明
+│  └─ 文档/                             分域多库设计与字典、v3 架构与口径、v3 运行说明、存证-A2确认闸门设计
 │
 ├─ 数据分析模块/
 │  ├─ core/                             规则/认知/查询引擎与 v3 只读 API（原 compass/*.py）
 │  ├─ app/                              v4 只读应用层：db / queries / export / serve（已接入 08_chain 港航 API、出海意愿、三流、图谱、供应链链条 API）
 │  ├─ analysis/                         专题分析层：shipping.py（港航地图载荷）；enterprise.py（出海意愿 OEI/ODR/OCC）；flows.py（物流·资金流·信息流）；network.py（企业关联图谱 + 供应链上下游链条）
+│  ├─ verification/                     存证验真与披露（历史分支 C5–C6）：证据包导出、Python 离线验证、角色裁剪披露、CLI 与纯前端网页验真
 │  ├─ product_builders/                 企业实体层、渠道台账、联系与触达层构建器
 │  ├─ data/                             派生数据：entities/channels/contacts/market 与 v4 快照（生成物）
 │  └─ 文档/                             v3 验收说明、产品与洞察等历史文档
@@ -195,7 +205,7 @@ B 情报流（门户·公告·台账）
 │  ├─ v0_demo/                          v0 离线 demo：index.html
 │  └─ 文档/                             演示脚本-5分钟、页面截图、产品层历史说明
 │
-├─ 测试模块/                             单元 / 数据契约 / 页面契约测试（165 项）与 fixtures/
+├─ 测试模块/                             单元 / 数据契约 / 页面契约 / 存证测试（231 项）与 fixtures/
 │
 └─ 临时工作目录/                         整理过程保留的旧 outputs、data_expansion 草稿、preview、测试临时文件（可删可并）
 ```
@@ -219,6 +229,8 @@ B 情报流（门户·公告·台账）
 | **C4** | 存储 | Postgres schema + 原始载体对象存储 | 决策与证据**同事务**提交；故障注入后不出现"有日志无记录" |
 | **C5** | 分发与披露 | 角色裁剪、阈值释放、证据包导出（Sigstore 结构） | 同一交易导出 4 个角色版本，交叉泄漏为 0 |
 | **C6** | 离线验证器 | CLI + 网页：输入证据包→输出 pass/fail 与失败原因 | **断网状态下能验**；这是"不必信任平台"的证明 |
+
+> 并入状态（2026-12-18）：C1–C4 已从 `origin/feat/c1-jcs-hash` 迁入 `数据存储模块/attestation/`（C0 schema 在 `attestation/schemas/`，C2 Node 服务在 `attestation/credential/`）；C5–C6 已迁入 `数据分析模块/verification/`。旧 `face_b` B1–B4 未重复迁入（当前 v4 数据获取/分析模块已有实现）；A2 仅保留设计稿。
 
 ### 面 A（商业流）
 
